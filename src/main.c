@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/03/07 12:43:12 by blessed          ###   ########.fr       */
+/*   Updated: 2025/03/07 13:30:27 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ int main (int ac, char **av, char **envp)
 	(void)av;
 	(void)envp;
 	t_list *list;
+	(void)list;
 	while (1)
 	{
 		char *lines = readline("minishell> ");
