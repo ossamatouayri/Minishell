@@ -6,13 +6,13 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/03/07 15:23:37 by blessed          ###   ########.fr       */
+/*   Updated: 2025/03/07 15:41:20 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
-void	b_exit()
+void	b_exit(void)
 {
 	exit (EXIT_SUCCESS);
 }

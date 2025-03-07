@@ -6,8 +6,8 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:31:33 by blessed           #+#    #+#             */
-/*   Updated: 2025/03/07 15:31:47 by blessed          ###   ########.fr       */
+/*   Updated: 2025/03/07 15:42:10 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	is_builtin
+#include "../includes/minishell.h"
