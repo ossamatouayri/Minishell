@@ -6,9 +6,11 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/12 18:25:47 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/03/07 15:21:39 by blessed          ###   ########.fr       */
+/*   Updated: 2025/03/07 17:43:03 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "libft.h"
 
 void	ft_free_matrix(char **matrix)
 {

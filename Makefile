@@ -3,16 +3,16 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
+#    By: blessed <blessed@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/07 01:19:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/03/07 03:16:48 by ostouayr         ###   ########.fr        #
+#    Updated: 2025/03/07 17:45:04 by blessed          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 SRC_DIR = src
 OBJ_DIR = obj
-FILES = main.c
+FILES = main.c builtins1.c libft/libft.a
 
 SOURCES = $(FILES:%=$(SRC_DIR)/%)
 OBJECTS = $(FILES:%.c=$(OBJ_DIR)/%.o)
@@ -34,12 +34,22 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
 $(NAME): $(OBJECTS)
 	$(CC) $(CFLAGS) $(OBJECTS) $(READLINE) -o $(NAME)
 
+libft/libft.a:
+	make -C libft
+
 clean:
 	$(RM) $(OBJ_DIR)
+	make clean -C libft
 
 fclean: clean
 	$(RM) $(NAME)
+	make fclean -C libft
 
 re: fclean all
 
-.PHONY: all clean fclean re
+easy: re
+	$(RM) $(OBJ_DIR)
+	make clean -C libft
+	clear
+
+.PHONY: all clean fclean re easy
