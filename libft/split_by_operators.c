@@ -6,13 +6,13 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/08 13:36:40 by blessed           #+#    #+#             */
-/*   Updated: 2025/03/08 17:22:27 by blessed          ###   ########.fr       */
+/*   Updated: 2025/03/08 17:56:26 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-size_t	find_op(char *line)
+static size_t	find_op(char *line)
 {
 	size_t	idx;
 
@@ -25,23 +25,25 @@ size_t	find_op(char *line)
 			return (idx);
 		idx++;
 	}
+	return (NOT_FOUND);
 }
 
 t_cmdl	*ft_split_by_op(char *line)
 {
 	char	*cmd;
 	int		pos;
-	t_cmdl *cmds;
+	t_cmdl	*cmds;
 
 	pos = find_op(line);
-	while (pos)
+	while (pos != NOT_FOUND)
 	{
 		cmd = ft_substr(line, 0, pos);
-		if (*cmd != 0)
+		if (*cmd != '\0')
 			ft_lstadd_back(&cmds, ft_lstnew(ft_split(line, ' '), 0, 0));
 		ft_erase(line, 0, pos + 4);
+		pos = find_op(line);
 	}
-	if (*line != 0)
+	if (*line != '\0')
 		ft_lstadd_back(&cmds, ft_lstnew(ft_split(line, ' '), 0, 0));
 	return (cmds);
 }

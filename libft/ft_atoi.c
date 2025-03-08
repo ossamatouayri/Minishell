@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/26 18:32:36 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/10/26 18:32:36 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/10/21 14:04:45 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/11/04 10:15:38 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,26 +14,34 @@
 
 int	ft_atoi(const char *str)
 {
-	int	i;
+	int	nbr;
 	int	sign;
-	int	rest;
 
-	i = 0;
+	if (!str)
+		return (0);
+	nbr = 0;
 	sign = 1;
-	rest = 0;
-	while (str[i] == ' ' || (str[i] >= 9 && str[i] <= 13))
-		i++;
-	if (str[i] == '-')
+	while (*str == 32 || (*str >= 9 && *str <= 13))
+		str++;
+	if (*str == '-')
 	{
-		sign = -1;
-		i++;
+		sign *= -1;
+		str++;
 	}
-	else if (str[i] == '+')
-		i++;
-	while (str[i] && (str[i] >= '0' && str[i] <= '9'))
+	else if (*str == '+')
+		str++;
+	while (*str >= '0' && *str <= '9')
 	{
-		rest = rest * 10 + str[i] - '0';
-		i++;
+		nbr = (nbr * 10) + *str - '0';
+		str++;
 	}
-	return (rest * sign);
+	return (nbr * sign);
 }
+/*
+int	main(void)
+{
+	printf ("%d\n", ft_atoi("-1337"));
+	printf ("%d\n", atoi("-1337"));
+	return (0);
+}
+*/

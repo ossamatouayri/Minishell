@@ -3,40 +3,46 @@
 /*                                                        :::      ::::::::   */
 /*   ft_substr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/28 12:40:52 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/10/28 12:40:52 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/10/25 15:53:01 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/11/07 10:13:59 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-char	*ft_substr(char const *s, unsigned int start, size_t len)
+static char	*strndup(const char *s1, size_t len)
 {
-	size_t	i;
-	size_t	size;
 	char	*ptr;
-	size_t	slen;
 
-	if (!s)
-		return (NULL);
-	i = 0;
-	slen = ft_strlen(s);
-	if (start >= slen)
-		size = 0;
-	else if (slen - start < len)
-		size = slen - start;
-	else
-		size = len;
-	ptr = malloc(size * sizeof(char) + 1);
+	ptr = (char *)malloc(len + 1);
 	if (!ptr)
 		return (NULL);
-	while (i < size)
-	{
-		ptr[i] = s[start + i];
-		i++;
-	}
-	ptr[i] = '\0';
+	ft_strlcpy(ptr, s1, len + 1);
 	return (ptr);
 }
+
+char	*ft_substr(const char *s, unsigned int start, size_t len)
+{
+	size_t	s_len;
+
+	s_len = ft_strlen (s);
+	if (!s)
+		return (NULL);
+	if (start >= s_len)
+		return (ft_strdup (""));
+	if (len > s_len - start)
+		len = s_len - start;
+	return (my_strdup(&(s[start]), len));
+}
+// int	main(void)
+// {
+// 	char	*ptr;
+// 	char	*sup;
+
+// 	ptr = "kjhkjhkj";
+// 	sup = ft_substr(ptr, 1, 3);
+// 	printf ("%s\n", sup);
+// 	return (0);
+// }

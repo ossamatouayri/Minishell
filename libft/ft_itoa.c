@@ -3,57 +3,62 @@
 /*                                                        :::      ::::::::   */
 /*   ft_itoa.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/30 09:31:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/10/30 09:31:35 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/10/31 09:35:44 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/11/04 20:45:53 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static size_t	len(int n)
+static int	number_len(int n)
 {
-	size_t	count;
+	int	number_len;
 
-	count = 0;
+	number_len = 1;
 	if (n < 0)
-	{
-		n *= -1;
-		count++;
-	}
-	while (n > 0)
+		number_len = 2;
+	while (n / 10)
 	{
 		n /= 10;
-		count++;
+		number_len++;
 	}
-	return (count);
+	return (number_len);
 }
 
 char	*ft_itoa(int n)
 {
-	size_t	size;
-	char	*str;
+	int		n_len;
+	char	*number;
+	int		first_index;
 
-	size = len(n);
-	if (n == 0)
-		return (ft_strdup("0"));
 	if (n == -2147483648)
 		return (ft_strdup("-2147483648"));
-	str = malloc(size + 1);
-	if (!str)
+	n_len = number_len(n);
+	number = (char *)malloc(n_len + 1);
+	if (!number)
 		return (NULL);
+	first_index = 0;
 	if (n < 0)
 	{
-		str[0] = '-';
 		n *= -1;
+		number[0] = '-';
+		first_index++;
 	}
-	str[size] = '\0';
-	while (n > 0)
+	number[n_len--] = '\0';
+	while (n_len >= first_index)
 	{
-		size--;
-		str[size] = n % 10 + '0';
+		number[n_len] = n % 10 + '0';
 		n /= 10;
+		n_len--;
 	}
-	return (str);
+	return (number);
 }
+/*
+int	main(void)
+{
+	printf ("\n%s\n\n", ft_itoa(-133742));
+	return (0);
+}
+*/

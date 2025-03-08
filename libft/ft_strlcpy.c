@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strlcpy.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/24 22:53:07 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/10/24 22:53:07 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/07/01 16:17:07 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/11/04 21:07:46 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,17 +15,32 @@
 size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 {
 	size_t	i;
-	size_t	src_len;
 
-	src_len = ft_strlen(src);
+	if (!dst || !src)
+		return (0);
 	i = 0;
-	if (size == 0)
-		return (src_len);
-	while (src[i] && i < size -1)
+	if (size != 0)
 	{
-		dst[i] = src[i];
-		i++;
+		while (src[i] && i < size - 1)
+		{
+			dst[i] = src[i];
+			i++;
+		}
+		dst[i] = '\0';
 	}
-	dst[i] = '\0';
-	return (src_len);
+	return (ft_strlen(src));
 }
+/*
+int	main(void)
+{
+	int	arr[2] = {1, 2};
+
+	ft_strlcpy ((char *)arr, "Name\0ess", 9);
+	printf ("%d\n", arr[0]);
+	printf ("%d\n", arr[1]);
+	ft_memcpy (arr, "N\0me\0ll", 8);
+	printf ("%d\n", arr[0]);
+	printf ("%d\n", arr[1]);
+	return (0);
+}
+*/

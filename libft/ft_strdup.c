@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strdup.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/27 12:11:23 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/10/27 14:58:01 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/10/31 09:36:34 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/11/04 20:52:38 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,20 +14,27 @@
 
 char	*ft_strdup(const char *s1)
 {
-	size_t	i;
-	size_t	all_bytes;
+	char	*ptr;
+	size_t	len;
+
+	if (!s1)
+		return (NULL);
+	len = ft_strlen(s1);
+	ptr = (char *)malloc(len + 1);
+	if (!ptr)
+		return (NULL);
+	ft_strlcpy(ptr, s1, len + 1);
+	return (ptr);
+}
+/*
+int	main(void)
+{
+	char	*ptr;
 	char	*dup;
 
-	i = 0;
-	all_bytes = ft_strlen(s1);
-	dup = (char *) malloc(all_bytes * sizeof(char) + 1);
-	if (!dup)
-		return (NULL);
-	while (i < all_bytes)
-	{
-		dup[i] = s1[i];
-		i++;
-	}
-	dup[i] = '\0';
-	return (dup);
+	ptr = "Nameless";
+	dup = ft_strdup(ptr);
+	printf ("%s\n", dup);
+	return (0);
 }
+*/

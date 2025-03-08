@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isalnum.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/22 10:20:43 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/10/22 10:34:00 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/10/22 07:03:23 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/11/08 09:32:01 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,7 @@
 
 int	ft_isalnum(int c)
 {
-	if ((c >= 'A' && c <= 'Z')
-		|| (c >= 'a' && c <= 'z')
-		|| (c >= '0' && c <= '9'))
-	{
-		return (1);
-	}
-	else
-		return (0);
+	if (ft_isalpha (c) || ft_isdigit (c))
+		return (c);
+	return (0);
 }

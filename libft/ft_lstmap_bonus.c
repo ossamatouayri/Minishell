@@ -3,36 +3,68 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstmap_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/01 19:01:32 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/11/05 10:51:26 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/11/06 18:38:10 by aabouriz          #+#    #+#             */
+/*   Updated: 2025/03/08 17:54:31 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-
-t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
+/*
+void	*f(void *content)
 {
-	t_list	*new_list;
-	void	*new_content;
-	t_list	*new_node;
+	content = malloc (4);
+	if (!content)
+		return (NULL);
+	return (content);
+}
+
+void	del(void *content)
+{
+	free(content);
+}
+*/
+t_cmdl	*ft_lstmap(t_cmdl *lst, void *(*f)(void *), void (*del)(void *))
+{
+	t_cmdl	*head;
+	t_cmdl	*new_node;
 
 	if (!lst || !f || !del)
 		return (NULL);
-	new_list = NULL;
+	head = NULL;
 	while (lst)
 	{
-		new_content = f(lst->content);
-		new_node = ft_lstnew(new_content);
+		new_node = ft_lstnew(f(lst->content), 0, 0);
 		if (!new_node)
 		{
-			del(new_content);
-			ft_lstclear(&new_list, del);
+			ft_lstclear(&head, del);
 			return (NULL);
 		}
-		ft_lstadd_back(&new_list, new_node);
+		ft_lstadd_back(&head, new_node);
 		lst = lst->next;
 	}
-	return (new_list);
+	return (head);
 }
+/*
+int	main(void)
+{
+	t_list	*head;
+	t_list	*new_list;
+	t_list	*current;
+
+	head = NULL;
+	ft_lstadd_back (&head, ft_lstnew(NULL));
+	ft_lstadd_back (&head, ft_lstnew(NULL));
+	ft_lstadd_back (&head, ft_lstnew(NULL));
+	new_list = ft_lstmap (head, f, del);
+	current = new_list;
+	while (current)
+	{
+		*((int *)current->content) = 20;
+		printf ("%d\n", *((int *)current->content));
+		current = current->next;
+	}
+	return (0);
+}
+*/

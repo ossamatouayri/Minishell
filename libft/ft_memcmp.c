@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_memcmp.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/26 09:36:54 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/10/26 09:36:54 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/10/25 09:47:27 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/11/04 20:26:18 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,29 @@
 
 int	ft_memcmp(const void *s1, const void *s2, size_t n)
 {
-	size_t				i;
-	const unsigned char	*str1;
-	const unsigned char	*str2;
+	unsigned char	*sr1;
+	unsigned char	*sr2;
+	size_t			i;
 
-	i = 0;
-	str1 = (const unsigned char *)s1;
-	str2 = (const unsigned char *)s2;
-	if (n == 0)
+	if (!s1 || !s2)
 		return (0);
-	while (i < n && str1[i] == str2[i])
+	sr1 = (unsigned char *)s1;
+	sr2 = (unsigned char *)s2;
+	i = 0;
+	while (i < n)
+	{
+		if (sr1[i] != sr2[i])
+			break ;
 		i++;
+	}
 	if (i == n)
 		return (0);
-	return (str1[i] - str2[i]);
+	return (sr1[i] - sr2[i]);
 }
+/*
+int	main(void)
+{
+	printf ("%d\n", ft_memcmp("aymbn", "aymaa", 4));
+	return (0);
+}
+*/

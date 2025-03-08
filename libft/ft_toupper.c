@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_toupper.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/25 11:56:31 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/10/25 12:30:36 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/10/25 10:04:32 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/10/31 09:38:05 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,12 @@
 int	ft_toupper(int c)
 {
 	if (c >= 'a' && c <= 'z')
-	{
 		return (c - 32);
-	}
-	else
-		return (c);
+	return (c);
 }
+/*
+int	main(void)
+{
+	return (0);
+}
+*/

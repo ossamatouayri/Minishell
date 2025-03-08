@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strrchr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/25 14:19:08 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/11/05 18:34:56 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/10/25 10:04:42 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/10/26 15:34:55 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,22 @@
 
 char	*ft_strrchr(const char *s, int c)
 {
-	size_t	i;
+	int		i;
+	char	*p;
+	char	*last;
 
-	i = ft_strlen(s);
-	if ((char)c == '\0')
-		return ((char *)(s + i));
-	while (i > 0)
+	i = 0;
+	if (!s)
+		return (NULL);
+	p = (char *)s;
+	last = NULL;
+	while (p[i])
 	{
-		i--;
-		if (s[i] == (char)c)
-			return ((char *)(s + i));
+		if ((char)c == p[i])
+			last = &p[i];
+		i++;
 	}
-	return (NULL);
+	if ((char)c == '\0')
+		return (&p[i]);
+	return (last);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_tolower.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/25 12:35:10 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/10/25 12:44:18 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/10/25 10:04:25 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/10/25 10:04:26 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,6 @@
 int	ft_tolower(int c)
 {
 	if (c >= 'A' && c <= 'Z')
-	{
 		return (c + 32);
-	}
-	else
-		return (c);
+	return (c);
 }

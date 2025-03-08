@@ -3,36 +3,48 @@
 /*                                                        :::      ::::::::   */
 /*   ft_memmove.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/23 18:36:20 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/11/04 16:05:20 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/10/31 09:36:04 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/10/31 09:36:05 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	*ft_memmove(void *dest, const void *src, size_t n)
+void	*ft_memmove(void *dst, const void *src, size_t len)
 {
-	size_t	i;
+	unsigned char	*dst_tmp;
+	unsigned char	*src_tmp;
 
-	i = 0;
-	if (!dest && !src)
-		return (NULL);
-	if (dest > src)
+	if (!dst || !src)
+		return (dst);
+	dst_tmp = (unsigned char *)dst;
+	src_tmp = (unsigned char *)src;
+	if (dst > src)
 	{
-		while (n--)
+		while (len)
 		{
-			((unsigned char *)dest)[n] = ((unsigned char *)src)[n];
+			len--;
+			dst_tmp[len] = src_tmp[len];
 		}
 	}
 	else
-	{
-		while (i < n)
-		{
-			((unsigned char *)dest)[i] = ((unsigned char *)src)[i];
-			i++;
-		}
-	}
-	return (dest);
+		ft_memcpy(dst, src, len);
+	return (dst);
 }
+/*
+int	main(void)
+{
+	char	s[10] = "abcdefghe\0";
+	char	p[10] = "abcdefghe\0";
+	char	*t;
+
+	t = "anweffew";
+	//printf ("%s\n", (char *)ft_memcpy(s + 2, s, 5));
+	printf ("%s\n", (char *)ft_memmove(p + 2, p, 5));
+	printf ("%c\n", t[3]);
+	//printf ("%d\n", a[1]);
+	return (0);
+}
+*/

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putstr_fd.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/30 13:45:23 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/10/30 13:45:23 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/11/05 10:58:25 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/11/05 10:58:26 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,21 @@
 
 void	ft_putstr_fd(char *s, int fd)
 {
-	size_t	i;
-
 	if (!s)
 		return ;
-	i = 0;
-	while (s[i])
+	while (*s)
 	{
-		ft_putchar_fd(s[i], fd);
-		i++;
+		ft_putchar_fd(*s, fd);
+		s++;
 	}
 }
+/*
+int	main(void)
+{
+	int	fd;
+
+	fd = open ("file.txt", O_RDWR | O_CREAT, 0600);
+	ft_putstr_fd ("ABCD\n", fd);
+	return (0);
+}
+*/

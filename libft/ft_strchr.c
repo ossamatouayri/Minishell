@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strchr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/25 12:48:05 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/11/05 18:32:19 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/10/25 09:48:17 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/10/26 15:32:07 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,30 @@
 
 char	*ft_strchr(const char *s, int c)
 {
-	size_t	i;
+	int		i;
+	char	*p;
 
 	i = 0;
-	while (s[i])
+	if (!s)
+		return (NULL);
+	p = (char *)s;
+	while (p[i])
 	{
-		if (s[i] == (char)c)
-			return ((char *)(s + i));
+		if ((char)c == p[i])
+			return (&p[i]);
 		i++;
 	}
 	if ((char)c == '\0')
-		return ((char *)(s + i));
+		return (&p[i]);
 	return (NULL);
 }
+/*
+int	main(void)
+{
+	char	s[9] = "Nameless";
+
+	printf ("%p\n", ft_strchr(s, 'e'));
+	printf ("%p\n", ft_strchr(s, '\0'));
+	return (0);
+}
+*/

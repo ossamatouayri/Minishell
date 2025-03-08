@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstnew_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/30 15:17:03 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/10/30 15:17:03 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/11/05 10:57:24 by aabouriz          #+#    #+#             */
+/*   Updated: 2025/03/08 17:45:30 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,3 +23,26 @@ t_cmdl	*ft_lstnew(char **content, char pre_op, char next_op)
 	new->next = NULL;
 	return (new);
 }
+/*
+int	main(void)
+{
+	t_list	*head;
+	t_list	*current;
+	int		arr[4] = {42, 1337, 21, 1336};
+
+	head = (t_list *)malloc (sizeof (t_list));
+	head->next = (t_list *)malloc (sizeof (t_list));
+	head->next->next = (t_list *)malloc (sizeof (t_list));
+	head->next->next->next = ft_lstnew(&arr[3]);
+	head->content = &arr[0];
+	head->next->content = &arr[1];
+	head->next->next->content = &arr[2];
+	current = head;
+	while (current && current->content)
+	{
+		printf ("%d\n", *((int *)(current->content)));
+		current = current->next;
+	}
+	return (0);
+}
+*/

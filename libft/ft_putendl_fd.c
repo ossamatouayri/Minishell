@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putendl_fd.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/30 13:48:38 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/10/30 13:48:38 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/11/05 10:58:18 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/11/06 18:37:23 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,19 @@
 
 void	ft_putendl_fd(char *s, int fd)
 {
-	ft_putstr_fd(s, fd);
-	ft_putchar_fd('\n', fd);
+	if (s)
+	{
+		ft_putstr_fd(s, fd);
+		ft_putchar_fd('\n', fd);
+	}
 }
+/*
+int	main(void)
+{
+	int	fd;
+
+	fd = open ("file.txt", O_RDWR | O_CREAT, 0600);
+	ft_putendl_fd ("ABCD\n", fd);
+	return (0);
+}
+*/

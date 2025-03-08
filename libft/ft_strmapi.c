@@ -3,33 +3,56 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strmapi.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/30 10:06:19 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/10/30 10:06:19 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/10/31 09:34:51 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/11/05 09:34:06 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
+/*
+char	tolower_toupper(unsigned int index, char c)
+{
+	if (ft_isalpha (c))
+	{
+		if(index % 2 == 0)
+		{
+			if (c <= 'z' && c >= 'a')
+				return (c - 32);
+		}
+		if (c <= 'Z' && c >= 'A')
+			return (c + 32);
+	}
+	return (c);
+}
+*/
 char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 {
-	size_t	i;
-	char	*new_string;
-	size_t	size;
+	char			*dup;
+	unsigned int	index;
 
 	if (!s || !f)
 		return (NULL);
-	i = 0;
-	size = ft_strlen(s);
-	new_string = malloc(size + 1);
-	if (!new_string)
+	dup = (char *)ft_strdup(s);
+	if (!dup)
 		return (NULL);
-	while (i < size)
+	index = 0;
+	while (dup[index])
 	{
-		new_string[i] = (*f)((unsigned)i, s[i]);
-		i++;
+		dup[index] = f(index, dup[index]);
+		index++;
 	}
-	new_string[i] = '\0';
-	return (new_string);
+	return (dup);
 }
+/*
+int	main(void)
+{
+	char	*str;
+
+	str = ft_strmapi ("iergiaer'giaerigj'e;awrog rawopg", tolower_toupper);
+	printf ("\n%s\n\n", str);
+	return (0);
+}
+*/

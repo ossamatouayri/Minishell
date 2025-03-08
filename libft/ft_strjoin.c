@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strjoin.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/27 18:25:45 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/10/27 18:25:45 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/10/31 09:36:41 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/11/08 12:43:52 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,28 +14,28 @@
 
 char	*ft_strjoin(char const *s1, char const *s2)
 {
-	size_t	i;
-	size_t	s1len;
-	size_t	s2len;
-	size_t	j;
-	char	*ptr;
+	char	*join;
+	size_t	s1_len;
+	size_t	s2_len;
 
-	j = 0;
-	i = 0;
 	if (!s1 || !s2)
 		return (NULL);
-	s1len = ft_strlen(s1);
-	s2len = ft_strlen(s2);
-	ptr = malloc((s1len + s2len + 1) * sizeof(char));
-	if (!ptr)
+	s1_len = ft_strlen(s1);
+	s2_len = ft_strlen(s2);
+	join = (char *)malloc(s1_len + s2_len + 1);
+	if (!join)
 		return (NULL);
-	while (s1[i])
-	{
-		ptr[i] = s1[i];
-		i++;
-	}
-	while (s2[j])
-		ptr[i++] = s2[j++];
-	ptr[i] = '\0';
-	return (ptr);
+	ft_strlcpy(join, s1, s1_len + 1);
+	ft_strlcat(join, s2, s1_len + s2_len + 1);
+	return (join);
 }
+/*
+int	main(void)
+{
+	char	*ptr;
+
+	ptr = ft_strjoin ("Ayman ", "Abourizq");
+	printf ("%s\n", ptr);
+	return (0);
+}
+*/

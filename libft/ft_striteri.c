@@ -3,25 +3,53 @@
 /*                                                        :::      ::::::::   */
 /*   ft_striteri.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/30 11:05:59 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/10/30 11:05:59 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/10/31 10:03:58 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/11/04 20:52:59 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_striteri(char *s, void (*f)(unsigned int, char*))
+/*
+void	tolower_toupper(unsigned int index, char *c)
 {
-	size_t	i;
+	if (ft_isalpha (*c))
+	{
+		if(index % 2 == 0)
+		{
+			if (*c <= 'z' && *c >= 'a')
+				*c -= 32;
+		}
+		else
+		{
+			if (*c <= 'Z' && *c >= 'A')
+				*c += 32;
+		}
+	}
+}
+*/
+void	ft_striteri(char *s, void (*f)(unsigned int, char *))
+{
+	unsigned int	index;
 
 	if (!s || !f)
 		return ;
-	i = 0;
-	while (s[i])
+	index = 0;
+	while (s[index])
 	{
-		(*f)((unsigned)i, &s[i]);
-		i++;
+		f(index, &(s[index]));
+		index++;
 	}
 }
+/*
+int	main(void)
+{
+	char	str[33] = "iergiaer'SRFRFEFG'e;awrog rawopg\0";
+
+	ft_striteri (str, tolower_toupper);
+	printf ("\n%s\n\n", str);
+	return (0);
+}
+*/

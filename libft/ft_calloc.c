@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_calloc.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/26 20:29:02 by ostouayr          #+#    #+#             */
-/*   Updated: 2024/10/26 20:29:02 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/10/31 09:35:27 by aabouriz          #+#    #+#             */
+/*   Updated: 2024/11/09 18:36:59 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,23 @@
 
 void	*ft_calloc(size_t nmemb, size_t size)
 {
-	size_t	all_bytes;
-	void	*ptr;
+	unsigned char	*ptr;
 
-	all_bytes = nmemb * size;
-	if (nmemb != 0 && all_bytes / nmemb != size)
-		return (0);
-	ptr = malloc(all_bytes);
+	if (nmemb && size > (size_t)-1 / nmemb)
+		return (NULL);
+	ptr = (unsigned char *)malloc(size * nmemb);
 	if (!ptr)
 		return (NULL);
-	ft_bzero (ptr, all_bytes);
-	return (ptr);
+	ft_bzero(ptr, size * nmemb);
+	return ((void *)ptr);
 }
+// int	main(void)
+// {
+// 	int	*ptr;
+
+// 	ptr = malloc (0);
+// 	printf ("%p\n", ptr);
+// 	printf ("%zu\n", sizeof (*malloc (0)));
+
+// 	free (ptr);
+// }
