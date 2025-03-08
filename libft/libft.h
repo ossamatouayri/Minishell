@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 09:31:44 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/03/07 23:58:05 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/03/08 14:33:30 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,17 @@
 
 typedef struct s_list
 {
-	void			*content;
-	struct s_list	*next;
+	char			**content;
+	struct s_cmdl	*next;
 }	t_list;
+
+typedef struct s_cmdl
+{
+	char			**content;
+	char			next_op;
+	char			pre_op;
+	struct s_cmdl	*next;
+}	t_cmdl;
 
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);
@@ -58,14 +66,14 @@ void	ft_putendl_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
 void	ft_free_matrix(char **matrix);
 
-t_list	*ft_lstnew(void *content);
-void	ft_lstadd_front(t_list **lst, t_list *new);
-int		ft_lstsize(t_list *lst);
-t_list	*ft_lstlast(t_list *lst);
-void	ft_lstadd_back(t_list **lst, t_list *new);
-void	ft_lstdelone(t_list *lst, void (*del)(void *));
-void	ft_lstclear(t_list **lst, void (*del)(void *));
-void	ft_lstiter(t_list *lst, void (*f)(void *));
-t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
+t_cmdl	*ft_lstnew(char **content, char pre_op, char next_op);
+void	ft_lstadd_front(t_cmdl **lst, t_cmdl *new);
+int		ft_lstsize(t_cmdl *lst);
+t_cmdl	*ft_lstlast(t_cmdl *lst);
+void	ft_lstadd_back(t_cmdl **lst, t_cmdl *new);
+void	ft_lstdelone(t_cmdl *lst, void (*del)(void *));
+void	ft_lstclear(t_cmdl **lst, void (*del)(void *));
+void	ft_lstiter(t_cmdl *lst, void (*f)(void *));
+t_cmdl	*ft_lstmap(t_cmdl *lst, void *(*f)(void *), void (*del)(void *));
 
 #endif

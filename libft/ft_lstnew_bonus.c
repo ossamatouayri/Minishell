@@ -12,11 +12,11 @@
 
 #include "libft.h"
 
-t_list	*ft_lstnew(void **content)
+t_cmdl	*ft_lstnew(char **content, char pre_op, char next_op)
 {
-	t_list	*new;
+	t_cmdl	*new;
 
-	new = (t_list *) malloc(sizeof(t_list));
+	new = (t_cmdl *) malloc(sizeof(t_cmdl));
 	if (!new)
 		return (NULL);
 	new->content = content;

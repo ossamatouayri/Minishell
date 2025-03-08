@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/03/08 05:43:25 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/03/08 14:32:55 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,7 @@ int count_operations(char *line)
 	}
 	return (count); // dont worry about norminet we will fix it later
 }
+
 char *split_to_cmd(char *line)
 {
 	int i;
@@ -113,10 +114,12 @@ char **split_by_operators(char *line)
 	while (*line)
 	{
 		if (*line == '|' || *line == '&' || *line == '>'|| *line == '<')
-			ft_add_to_array(cmd_args, i, line)
+			ft_add_to_array(cmd_args, i, line);
 	}
 	return (cmd_args);
 }
+
+// take a look at split by operators in the libft directory
 
 int	main(int ac, char **av, char **envp)
 {
