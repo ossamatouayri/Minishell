@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/03/07 17:55:32 by blessed          ###   ########.fr       */
+/*   Updated: 2025/03/08 05:35:20 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,13 +25,14 @@
 # include <readline/readline.h>
 # include <readline/history.h>
 # include "../libft/libft.h"
-/*
-typedef struct s_list
+
+typedef struct s_cmdl
 {
 	char			**content;
-	struct s_list	*next;
-}	t_list;
-*/
+	char			op;
+	struct s_cmdl	*next;
+}	t_cmdl;
+
 
 typedef struct s_builtins
 {
@@ -41,5 +42,6 @@ typedef struct s_builtins
 
 void	b_pwd(void);
 void	b_exit(int is_there_stat, int status);
+void ft_check_operator(char **cmd_args, int i, char *line);
 
 #endif
