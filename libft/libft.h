@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/03/08 17:55:10 by blessed          ###   ########.fr       */
+/*   Updated: 2025/03/08 18:49:16 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,7 @@ void	ft_putstr_fd(char *s, int fd);
 void	ft_putendl_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
 void	ft_free_matrix(char **matrix);
+t_cmdl	*ft_split_by_op(char *line);
 
 t_cmdl	*ft_lstnew(char **content, char pre_op, char next_op);
 void	ft_lstadd_front(t_cmdl **lst, t_cmdl *new);
@@ -78,5 +79,5 @@ void	ft_lstadd_back(t_cmdl **lst, t_cmdl *new);
 void	ft_lstdelone(t_cmdl *lst, void (*del)(char **));
 void	ft_lstclear(t_cmdl **lst, void (*del)(char **));
 void	ft_lstiter(t_cmdl *lst, void (*f)(void *));
-t_cmdl	*ft_lstmap(t_cmdl *lst, void *(*f)(void *), void (*del)(void *));
+t_cmdl	*ft_lstmap(t_cmdl *lst, void *(*f)(void *), void (*del)(char **));
 #endif

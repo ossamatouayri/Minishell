@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/03/08 14:32:55 by blessed          ###   ########.fr       */
+/*   Updated: 2025/03/08 18:38:07 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,57 +96,61 @@ char *split_to_cmd(char *line)
 	return (cmd);
 }
 
-char **split_by_operators(char *line)
-{
-	char **cmd_args;
-	int count;
-	int cmd_count;
-	int i;
-	int j;
+// char **split_by_operators(char *line)
+// {
+// 	char **cmd_args;
+// 	int count;
+// 	int cmd_count;
+// 	int i;
+// 	int j;
 
-	j = 0;
-	i = 0;
-	cmd_count = count_operations(line) + 1;
-	count = count_operations(line);
-	cmd_args = malloc((count + cmd_count + 1) * sizeof(char *));
-	if (!cmd_args)
-		return (NULL);
-	while (*line)
-	{
-		if (*line == '|' || *line == '&' || *line == '>'|| *line == '<')
-			ft_add_to_array(cmd_args, i, line);
-	}
-	return (cmd_args);
-}
+// 	j = 0;
+// 	i = 0;
+// 	cmd_count = count_operations(line) + 1;
+// 	count = count_operations(line);
+// 	cmd_args = malloc((count + cmd_count + 1) * sizeof(char *));
+// 	if (!cmd_args)
+// 		return (NULL);
+// 	while (*line)
+// 	{
+// 		if (*line == '|' || *line == '&' || *line == '>'|| *line == '<')
+// 			ft_add_to_array(cmd_args, i, line);
+// 	}
+// 	return (cmd_args);
+// }
 
 // take a look at split by operators in the libft directory
 
 int	main(int ac, char **av, char **envp)
 {
 	char	*line;
-	char	**cmd_args;
+	//char	**cmd_args;
+	t_cmdl	*cmds;
 	(void)ac;
 	(void)av;
 	(void)envp;
 	while (1)
 	{
-		line = readline("minishell$");
+		line = readline("minishell$ ");
 		if (!line)
 		{
 			rl_clear_history(); // clear the history
 			exit(EXIT_SUCCESS);
 		}
 		add_history(line); // will make you able to navegate the previous cmds through up and down arrows
-		cmd_args = split_by_operators(line); // this function is used to split the line based on the operators
-		int i = 0;
-		while (i < count_operations(line))
-		{
-			printf("%s\n", cmd_args[i]);
-			i++;
-		}
-		handdle_builtins(cmd_args);
+		//cmd_args = split_by_operators(line); // this function is used to split the line based on the operators
+		cmds = ft_split_by_op(line);
+
+		// int i = 0;
+		// while (i < count_operations(line))
+		// {
+		// 	printf("%s\n", cmds->content[i]);
+		// 	i++;
+		// }
+		printf("%s\n", cmds->content[0]);
+		handdle_builtins(cmds->content);
 		free(line);
-		ft_free_matrix(cmd_args);
+		ft_free_matrix(cmds->content);
 	}
 	return (0);
 }

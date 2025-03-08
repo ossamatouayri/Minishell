@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/08 13:36:40 by blessed           #+#    #+#             */
-/*   Updated: 2025/03/08 17:56:26 by blessed          ###   ########.fr       */
+/*   Updated: 2025/03/08 18:30:20 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ t_cmdl	*ft_split_by_op(char *line)
 	char	*cmd;
 	int		pos;
 	t_cmdl	*cmds;
+	char	*saver;
 
 	pos = find_op(line);
 	while (pos != NOT_FOUND)
@@ -40,8 +41,11 @@ t_cmdl	*ft_split_by_op(char *line)
 		cmd = ft_substr(line, 0, pos);
 		if (*cmd != '\0')
 			ft_lstadd_back(&cmds, ft_lstnew(ft_split(line, ' '), 0, 0));
-		ft_erase(line, 0, pos + 4);
+		saver = line;
+		line = ft_substr(line, pos + 4, ft_strlen(line));
 		pos = find_op(line);
+		free(cmd);
+		free (saver);
 	}
 	if (*line != '\0')
 		ft_lstadd_back(&cmds, ft_lstnew(ft_split(line, ' '), 0, 0));

@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 18:38:10 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/03/08 17:54:31 by blessed          ###   ########.fr       */
+/*   Updated: 2025/03/08 18:48:45 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	del(void *content)
 	free(content);
 }
 */
-t_cmdl	*ft_lstmap(t_cmdl *lst, void *(*f)(void *), void (*del)(void *))
+t_cmdl	*ft_lstmap(t_cmdl *lst, void *(*f)(void *), void (*del)(char **))
 {
 	t_cmdl	*head;
 	t_cmdl	*new_node;

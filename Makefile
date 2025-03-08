@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
+#    By: blessed <blessed@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/03/08 01:25:21 by ostouayr         ###   ########.fr        #
+#    Updated: 2025/03/08 18:46:17 by blessed          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -32,10 +32,11 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(NAME): $(OBJECTS)
-	$(CC) $(CFLAGS) $(OBJECTS) $(READLINE) -o $(NAME)
+	$(CC) $(CFLAGS) libft/split_by_operators.c libft/ft_free_matrix.c $(OBJECTS) $(READLINE) -o $(NAME)
 
 libft/libft.a:
 	make -C libft
+	make bonus -C libft
 
 clean:
 	$(RM) $(OBJ_DIR)

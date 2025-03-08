@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_substr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/25 15:53:01 by aabouriz          #+#    #+#             */
-/*   Updated: 2024/11/07 10:13:59 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/03/08 18:41:08 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static char	*strndup(const char *s1, size_t len)
+static char	*ft_strndup(const char *s1, size_t len)
 {
 	char	*ptr;
 
@@ -34,7 +34,7 @@ char	*ft_substr(const char *s, unsigned int start, size_t len)
 		return (ft_strdup (""));
 	if (len > s_len - start)
 		len = s_len - start;
-	return (my_strdup(&(s[start]), len));
+	return (ft_strndup(&(s[start]), len));
 }
 // int	main(void)
 // {
