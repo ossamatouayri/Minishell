@@ -3,16 +3,16 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: blessed <blessed@student.42.fr>            +#+  +:+       +#+         #
+#    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/03/08 18:46:17 by blessed          ###   ########.fr        #
+#    Updated: 2025/03/09 00:31:17 by ostouayr         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 SRC_DIR = src
 OBJ_DIR = obj
-FILES = main.c builtins1.c libft/libft.a
+FILES = main.c builtins1.c libft/libft.a utils.c
 
 SOURCES = $(FILES:%=$(SRC_DIR)/%)
 OBJECTS = $(FILES:%.c=$(OBJ_DIR)/%.o)
