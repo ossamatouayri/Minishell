@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:31:33 by blessed           #+#    #+#             */
-/*   Updated: 2025/03/09 05:37:58 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/03/09 20:14:21 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,28 +32,25 @@ int	count_words(char *str, char *charset)
 {
 	int	i;
 	int	len;
+	int k;
 
-	int k = 0;
+	k = 0;
 	i = 0;
 	len = 0;
 	while (str[i] != '\0')
 	{
 		while (str[i] != '\0' && checksep(str[i], charset))
 		{
-			if (k == 0)
+			if (checksep(str[i + 1], charset) && str[i] != str[i + 1])
+				return (-1);
+			if (k++ == 0)
 				len++;
-			k++;
 			i++;
 		}
 		if (k > 2)
-		{
-			printf("syntax error\n");
-			return (0);
-		}
+			return (-1);
 		if (str[i] != '\0')
-		{
 			len++;
-		}
 		while (str[i] != '\0' && !checksep(str[i], charset))
 			i++;
 		k = 0;
@@ -135,6 +132,8 @@ char	**split(char *str, char *charset)
 	i = 0;
 	j = 0;
 	len = count_words(str, charset);
+	if (len ==  -1)
+		return (ft_putstr_fd("syntax error\n", 1), NULL);
 	result = (char **)malloc(sizeof(char *) * (len + 1));
 	if (!result)
 		return (0);
