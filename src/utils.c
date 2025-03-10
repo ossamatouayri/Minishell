@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:31:33 by blessed           #+#    #+#             */
-/*   Updated: 2025/03/09 20:14:21 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/03/10 16:08:40 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,6 +131,8 @@ char	**split(char *str, char *charset)
 
 	i = 0;
 	j = 0;
+	(void)i;
+	(void)j;
 	len = count_words(str, charset);
 	if (len ==  -1)
 		return (ft_putstr_fd("syntax error\n", 1), NULL);
