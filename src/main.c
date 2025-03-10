@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/03/09 19:49:29 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/03/10 20:00:02 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,11 +41,11 @@ int	main(int ac, char **av, char **envp)
 			exit(EXIT_SUCCESS);
 		}
 		add_history(line); // will make you able to navegate the previous cmds through up and down arrows
-		cmd_args = split(line, "&|<>"); // this function is used to split the line based on the operators
+		cmd_args = split(line, "&|<>()"); // this function is used to split the line based on the operators
 		if (cmd_args)
 		{
 			int i = 0;
-			while (i < count_words(line , "&|<>"))
+			while (i < count_words(line , "&|<>()"))
 			{
 				printf("-%s-\n",cmd_args[i]); // this for debug if it store in the 2d array
 				i++;
