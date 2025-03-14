@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/03/09 01:05:41 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/03/13 21:12:51 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,12 +25,6 @@
 # include <readline/readline.h>
 # include <readline/history.h>
 # include "../libft/libft.h"
-
-typedef struct s_builtins
-{
-	char	*cmd;
-	char	*option;
-}	t_builtins;
 
 void	b_pwd(void);
 void	b_exit(int is_there_stat, int status);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstmap_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 18:38:10 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/03/08 18:48:45 by blessed          ###   ########.fr       */
+/*   Updated: 2025/03/13 22:52:26 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ t_cmdl	*ft_lstmap(t_cmdl *lst, void *(*f)(void *), void (*del)(char **))
 	head = NULL;
 	while (lst)
 	{
-		new_node = ft_lstnew(f(lst->content), 0, 0);
+		new_node = ft_lstnew(f(lst->content));
 		if (!new_node)
 		{
 			ft_lstclear(&head, del);

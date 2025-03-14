@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/03/13 20:15:59 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/03/13 22:52:42 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,17 +20,9 @@
 
 # define NOT_FOUND -1
 
-typedef struct s_list
-{
-	char			**content;
-	struct s_cmdl	*next;
-}	t_list;
-
 typedef struct s_cmdl
 {
 	char			**content;
-	char			next_op;
-	char			pre_op;
 	struct s_cmdl	*next;
 }	t_cmdl;
 
@@ -69,9 +61,8 @@ void	ft_putstr_fd(char *s, int fd);
 void	ft_putendl_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
 void	ft_free_matrix(char **matrix);
-t_cmdl	*ft_split_by_op(char *line);
 
-t_cmdl	*ft_lstnew(char **content, char pre_op, char next_op);
+t_cmdl	*ft_lstnew(char **content);
 void	ft_lstadd_front(t_cmdl **lst, t_cmdl *new);
 int		ft_lstsize(t_cmdl *lst);
 t_cmdl	*ft_lstlast(t_cmdl *lst);

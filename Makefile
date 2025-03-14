@@ -6,7 +6,7 @@
 #    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/03/09 00:31:17 by ostouayr         ###   ########.fr        #
+#    Updated: 2025/03/13 22:52:55 by ostouayr         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -32,7 +32,7 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(NAME): $(OBJECTS)
-	$(CC) $(CFLAGS) libft/split_by_operators.c libft/ft_free_matrix.c $(OBJECTS) $(READLINE) -o $(NAME)
+	$(CC) $(CFLAGS)  libft/ft_free_matrix.c $(OBJECTS) $(READLINE) -o $(NAME)
 
 libft/libft.a:
 	make -C libft
