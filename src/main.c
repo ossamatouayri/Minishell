@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/03/14 16:41:36 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/03/15 00:57:48 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,11 +40,31 @@ void creat_linked_list(t_cmdl **list,char **cmd_args,  char *line)
 	}
 }
 
-// int count_array_elements(char **array)
-// {
-// 	int i = 0;
-// 	while ()
-// }
+int	is_valid_place(char *operator)
+{
+	if (ft_strncmp(operator, "&&", 2) && ft_strncmp(operator, "||", 2) && ft_strncmp(operator, "|", 1))
+		return (1);
+	return (0);
+}
+
+int check_syntax(t_cmdl **cmds)
+{
+	t_cmdl *node;
+	node = *cmds;
+	if (!is_valid_place(node->content[0]))
+		return (ft_putstr_fd("syntax error\n", 1), 0);
+	while (node)
+	{
+		if (node->next == NULL)
+		{
+			if (!is_valid_place(node->content[0]))
+				return (ft_putstr_fd("syntax error\n", 1), 0);
+		}
+		node = node->next;
+	}
+	return (1);
+}
+
 int	main(int ac, char **av, char **envp)
 {
 	char	*line;
@@ -60,23 +80,17 @@ int	main(int ac, char **av, char **envp)
 		line = readline("minishell$ ");
 		if (!line)
 		{
-			rl_clear_history(); // clear the history
+			rl_clear_history();
 			exit(EXIT_SUCCESS);
 		}
-		add_history(line); // will make you able to navegate the previous cmds through up and down arrows
-		cmd_args = split(line, "&|<>()"); // this function is used to split the line based on the operators
+		add_history(line);
+		cmd_args = split(line, "&|<>()");
 		if (cmd_args)
 		{
 			creat_linked_list(&cmds, cmd_args, line);
-			while (cmds)
+			if (check_syntax(&cmds))
 			{
-				int j = 0;
-				while (cmds->content[j])
-				{
-					printf("|%s|\n",cmds->content[j]); // this is for debug code
-					j++;
-				}
-				cmds = cmds->next;
+				printf("work\n");
 			}
 		}
 		// handdle_builtins(cmds->content);
