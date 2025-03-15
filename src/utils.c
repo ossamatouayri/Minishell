@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:31:33 by blessed           #+#    #+#             */
-/*   Updated: 2025/03/10 16:08:40 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/03/15 17:49:11 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,9 +32,9 @@ int	count_words(char *str, char *charset)
 {
 	int	i;
 	int	len;
-	int k;
+	int	op;
 
-	k = 0;
+	op = 0;
 	i = 0;
 	len = 0;
 	while (str[i] != '\0')
@@ -43,17 +43,21 @@ int	count_words(char *str, char *charset)
 		{
 			if (checksep(str[i + 1], charset) && str[i] != str[i + 1])
 				return (-1);
-			if (k++ == 0)
+			if (str[i] == '&' && str[i + 1] != '&')
+				return (-1);
+			else if (str[i] == '&' && str[i + 1] == '&')
+				i++;
+			if (op++ == 0)
 				len++;
 			i++;
 		}
-		if (k > 2)
+		if (op > 2)
 			return (-1);
 		if (str[i] != '\0')
 			len++;
 		while (str[i] != '\0' && !checksep(str[i], charset))
 			i++;
-		k = 0;
+		op = 0;
 	}
 	return (len);
 }
@@ -122,7 +126,7 @@ void complete_split(char **result, char *str, char *charset)
 	}
 	result[j] = 0;
 }
-char	**split(char *str, char *charset)
+char	**advanced_split(char *str, char *charset)
 {
 	int		i;
 	char	**result;
