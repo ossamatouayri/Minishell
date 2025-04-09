@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/03/15 17:48:29 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/09 20:05:20 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,8 +39,17 @@ void creat_linked_list(t_cmdl **list,char **cmd_args,  char *line)
 		i++;
 	}
 }
+int is_valid_place_last(char *operator)
+{
+	if (ft_strncmp(operator, "&&", 2) && ft_strncmp(operator, "||", 2) \
+	&& ft_strncmp(operator, "|", 1) && ft_strncmp(operator, "&", 1)
+	&& ft_strncmp(operator, ">", 1) && ft_strncmp(operator, ">>", 1)
+	&& ft_strncmp(operator, "<", 1) && ft_strncmp(operator, "<<", 1))
+		return (1);
+	return (0);
+}
 
-int	is_valid_place(char *operator)
+int	is_valid_place_first(char *operator)
 {
 	if (ft_strncmp(operator, "&&", 2) && ft_strncmp(operator, "||", 2) \
 	&& ft_strncmp(operator, "|", 1) && ft_strncmp(operator, "&", 1))
@@ -53,13 +62,13 @@ int check_syntax(t_cmdl **cmds)
 	t_cmdl *node;
 
 	node = *cmds;
-	if (!is_valid_place(node->content[0]))
+	if (!is_valid_place_first(node->content[0]))
 		return (ft_putstr_fd("syntax error\n", 1), 0);
 	while (node)
 	{
 		if (node->next == NULL)
 		{
-			if (!is_valid_place(node->content[0]))
+			if (!is_valid_place_last(node->content[0]))
 				return (ft_putstr_fd("syntax error\n", 1), 0);
 		}
 		node = node->next;
