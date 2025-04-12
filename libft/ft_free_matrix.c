@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_free_matrix.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/12 18:25:47 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/03/07 17:43:03 by blessed          ###   ########.fr       */
+/*   Updated: 2025/04/11 19:31:32 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ void	ft_free_matrix(char **matrix)
 {
 	char	**saver;
 
+	if(!matrix || !*matrix)
+		return;
 	saver = matrix;
 	while (*matrix)
 	{

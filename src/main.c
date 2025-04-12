@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/09 20:05:20 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/12 17:50:22 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,11 @@ void creat_linked_list(t_cmdl **list,char **cmd_args,  char *line)
 	while (i < count_words(line , "&|<>()"))
 	{
 		arr = ft_split(cmd_args[i], ' '); // a add a linked list and then i advanced_split command by spaces so
-		node = ft_lstnew(arr);
-		ft_lstadd_back(list, node);
+		if (*arr)
+		{
+			node = ft_lstnew(arr);
+			ft_lstadd_back(list, node);
+		}
 		i++;
 	}
 }
@@ -57,7 +60,7 @@ int	is_valid_place_first(char *operator)
 	return (0);
 }
 
-int check_syntax(t_cmdl **cmds)
+int	is_place(t_cmdl **cmds)
 {
 	t_cmdl *node;
 
@@ -66,13 +69,27 @@ int check_syntax(t_cmdl **cmds)
 		return (ft_putstr_fd("syntax error\n", 1), 0);
 	while (node)
 	{
-		if (node->next == NULL)
+		if (node->next != NULL)
+		{
+			if (!is_valid_place_last(node->content[0]) && !is_valid_place_last(node->next->content[0]))
+			{
+				return (ft_putstr_fd("syntax error\n", 1), 0);
+			}
+		}
+		else if (node->next == NULL)
 		{
 			if (!is_valid_place_last(node->content[0]))
 				return (ft_putstr_fd("syntax error\n", 1), 0);
 		}
 		node = node->next;
 	}
+	return (1);
+}
+
+int check_syntax_error(t_cmdl **cmds)
+{
+	if (!is_place(cmds))
+		return (0);
 	return (1);
 }
 
@@ -96,13 +113,31 @@ int	main(int ac, char **av, char **envp)
 		}
 		add_history(line);
 		cmd_args = advanced_split(line, "&|<>()");
+		// int i = 0;
+		// while (cmd_args[i])
+		// {
+		// 	printf("-%s-\n", cmd_args[i]);
+		// 	i++;
+		// }
 		if (cmd_args)
 		{
 			creat_linked_list(&cmds, cmd_args, line);
-			if (cmds && check_syntax(&cmds))
-			{
-				printf("work\n");
-			}
+			// t_cmdl *node = cmds;
+			// while (node)
+			// {
+			// 	int j = 0;
+			// 	while (node->content[j])
+			// 	{
+			// 		printf("-%s-\n", node->content[j]);
+			// 		j++;
+
+			// 	}
+			// 	node = node->next;
+			// }
+			// if (cmds && check_syntax_error(&cmds))
+			// {
+			// 	printf("work\n");
+			// }
 		}
 		// handdle_builtins(cmds->content);
 		free(line);

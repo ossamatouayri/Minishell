@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/03/15 17:26:19 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/11 15:07:44 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,13 +29,18 @@
 void	b_pwd(void);
 void	b_exit(int is_there_stat, int status);
 
-//  this added today
+//  this for parsing part
+
 void	ft_check_operator(char **cmd_args, int i, char *line);
 char	**advanced_split(char *str, char *charset);
 char	*copy_word(char *str, char *charset, int status);
-int	lentosep(char *str, char *charset);
-int	count_words(char *str, char *charset);
-int	checksep(char c, char *charset);
+int		lentosep(char *str, char *charset);
+int		count_words(char *str, char *charset);
+int		checksep(char c, char *charset);
+
+
+
+// this for execution part
 
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:31:33 by blessed           #+#    #+#             */
-/*   Updated: 2025/03/15 17:49:11 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/12 20:18:21 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ int	count_words(char *str, char *charset)
 	len = 0;
 	while (str[i] != '\0')
 	{
+
 		while (str[i] != '\0' && checksep(str[i], charset))
 		{
 			if (checksep(str[i + 1], charset) && str[i] != str[i + 1])
@@ -47,6 +48,8 @@ int	count_words(char *str, char *charset)
 				return (-1);
 			else if (str[i] == '&' && str[i + 1] == '&')
 				i++;
+			if (str[i] != str[i - 1])
+				op = 0;
 			if (op++ == 0)
 				len++;
 			i++;
@@ -110,8 +113,8 @@ void complete_split(char **result, char *str, char *charset)
 	{
 		while (*str != '\0' && checksep(*str, charset))
 		{
-			if (i == 0)
-			result[j++] = copy_word(str, charset, 0);
+			if (i == 0 || checksep(*str, charset))
+				result[j++] = copy_word(str, charset, 0);
 			if (checksep(str[i + 1], charset))
 				str = str + 2;
 			else if (!checksep(str[i + 1], charset))
@@ -138,6 +141,7 @@ char	**advanced_split(char *str, char *charset)
 	(void)i;
 	(void)j;
 	len = count_words(str, charset);
+	printf("%d\n", len);
 	if (len ==  -1)
 		return (ft_putstr_fd("syntax error\n", 1), NULL);
 	result = (char **)malloc(sizeof(char *) * (len + 1));
