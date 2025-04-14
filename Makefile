@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
+#    By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/04/14 18:41:16 by ostouayr         ###   ########.fr        #
+#    Updated: 2025/04/14 18:58:49 by aabouriz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -54,3 +54,7 @@ fclean: clean
 	@echo "# $(NAME) removed."
 
 re: fclean all
+
+easy: fclean all
+	@make clean
+	@clear
