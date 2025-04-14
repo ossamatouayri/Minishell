@@ -6,11 +6,11 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:31:33 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/12 20:18:21 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/14 18:09:07 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/minishell.h"
+#include "minishell.h"
 
 int	checksep(char c, char *charset)
 {
@@ -39,8 +39,7 @@ int	count_words(char *str, char *charset)
 	len = 0;
 	while (str[i] != '\0')
 	{
-
-		while (str[i] != '\0' && checksep(str[i], charset))
+		while ((str[i] != '\0' && checksep(str[i], charset)))
 		{
 			if (checksep(str[i + 1], charset) && str[i] != str[i + 1])
 				return (-1);
@@ -58,8 +57,16 @@ int	count_words(char *str, char *charset)
 			return (-1);
 		if (str[i] != '\0')
 			len++;
-		while (str[i] != '\0' && !checksep(str[i], charset))
+		while ((str[i] != '\0' && !checksep(str[i], charset)))
+		{
+			if (str[i] != '\0' && (str[i] == '"' || str[i] == '\''))
+			{
+				i++;
+				while (str[i] != '\0' && (str[i] != '"' || str[i] != '\''))
+					i++;
+			}
 			i++;
+		}
 		op = 0;
 	}
 	return (len);
@@ -70,8 +77,14 @@ int	lentosep(char *str, char *charset)
 	int	i;
 
 	i = 0;
-	while (str[i] != '\0' && !checksep(str[i], charset))
+	while ((str[i] == '"' || str[i] == '\'') || (str[i] != '\0' && !checksep(str[i], charset)))
 	{
+		if (str[i] != '\0' && (str[i] == '"' || str[i] == '\''))
+		{
+			i++;
+			while (str[i] != '\0' && (str[i] != '"' || str[i] != '\''))
+			i++;
+		}
 		i++;
 	}
 	return (i);
@@ -124,7 +137,15 @@ void complete_split(char **result, char *str, char *charset)
 		if (*str != '\0')
 			result[j++] = copy_word(str, charset, 1);
 		while (*str != '\0' && !checksep(*str, charset))
+		{
+			if (*str != '\0' && (*str == '"' || *str == '\''))
+			{
+				str++;
+				while (*str != '\0' && (*str != '"' || *str != '\''))
+					str++;
+			}
 			str++;
+		}
 		i = 0;
 	}
 	result[j] = 0;

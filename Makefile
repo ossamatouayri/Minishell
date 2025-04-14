@@ -6,51 +6,51 @@
 #    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/03/13 22:52:55 by ostouayr         ###   ########.fr        #
+#    Updated: 2025/04/14 18:41:16 by ostouayr         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-SRC_DIR = src
-OBJ_DIR = obj
-FILES = main.c builtins1.c libft/libft.a utils.c
+# Compiler and flags
+NAME        = minishell
+CC          = cc
+CFLAGS      = -Wall -Wextra -Werror -I.
 
-SOURCES = $(FILES:%=$(SRC_DIR)/%)
-OBJECTS = $(FILES:%.c=$(OBJ_DIR)/%.o)
+# Directories
+BUILTINS_DIR     = ./src/builtins
+PARSER_DIR   = ./src/parsing
 
-NAME = minishell
-CC = cc
-CFLAGS = -Wall -Wextra -Werror
-RM = rm -rf
-READLINE = -lreadline
+# Files and objects
+SRCS        = main.c   $(PARSER_DIR)/utils.c $(PARSER_DIR)/utils1.c $(BUILTINS_DIR)/builtins1.c
+OBJS        = $(SRCS:.c=.o)
 
+# Libraries
+LIBFT       = libft/libft.a
+
+# Cleanup
+RM          = rm -f
+
+# Targets
 all: $(NAME)
 
-$(OBJ_DIR):
-	mkdir -p $(OBJ_DIR)
+$(NAME): $(OBJS) $(LIBFT)
+	@echo "- Compiling $(NAME)..."
+	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -lreadline -o $(NAME)
+	@echo "# $(NAME) compiled successfully!"
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
-	$(CC) $(CFLAGS) -c $< -o $@
-
-$(NAME): $(OBJECTS)
-	$(CC) $(CFLAGS)  libft/ft_free_matrix.c $(OBJECTS) $(READLINE) -o $(NAME)
-
-libft/libft.a:
-	make -C libft
-	make bonus -C libft
+$(LIBFT):
+	@echo "- Building libft..."
+	@make bonus -s -C libft
 
 clean:
-	$(RM) $(OBJ_DIR)
-	make clean -C libft
+	@echo "- Cleaning object files..."
+	@$(MAKE) clean -s -C libft
+	@$(RM) $(OBJS)
+	@echo "# Object files cleaned."
 
 fclean: clean
-	$(RM) $(NAME)
-	make fclean -C libft
+	@echo "- Removing $(NAME)..."
+	@$(MAKE) fclean -s -C libft
+	@$(RM) $(NAME)
+	@echo "# $(NAME) removed."
 
 re: fclean all
-
-easy: re
-	$(RM) $(OBJ_DIR)
-	make clean -C libft
-	clear
-
-.PHONY: all clean fclean re easy
