@@ -6,7 +6,7 @@
 #    By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/04/14 19:05:26 by aabouriz         ###   ########.fr        #
+#    Updated: 2025/04/14 19:10:56 by aabouriz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -32,9 +32,9 @@ RM          = rm -f
 # Targets
 all: $(NAME)
 
-$(NAME): $(OBJS) $(LIBFT)
+$(NAME): $(SRCS) $(LIBFT)
 	@echo "- Compiling $(NAME)..."
-	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -lreadline -o $(NAME)
+	@$(CC) $(CFLAGS) $(SRCS) $(LIBFT) -lreadline -o $(NAME)
 	@echo "# $(NAME) compiled successfully!"
 
 $(LIBFT):
@@ -44,7 +44,6 @@ $(LIBFT):
 clean:
 	@echo "- Cleaning object files..."
 	@$(MAKE) clean -s -C libft
-	@$(RM) $(OBJS)
 	@echo "# Object files cleaned."
 
 fclean: clean
@@ -54,3 +53,7 @@ fclean: clean
 	@echo "# $(NAME) removed."
 
 re: fclean all
+
+easy: re
+	clear
+	@./minishell
