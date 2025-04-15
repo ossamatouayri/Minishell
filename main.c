@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/14 18:17:00 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/15 21:22:40 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,12 +33,6 @@ int	main(int ac, char **av, char **envp)
 		add_history(line);
 		// check_for_unclosed_quote(line);
 		cmd_args = advanced_split(line, "&|<>()");
-		// int i = 0;
-		// while (cmd_args[i])
-		// {
-		// 	printf("-%s-\n", cmd_args[i]);
-		// 	i++;
-		// }
 		if (cmd_args)
 		{
 			creat_linked_list(&cmds, cmd_args, line);

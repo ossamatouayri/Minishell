@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/14 18:11:01 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/15 17:24:40 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void creat_linked_list(t_cmdl **list,char **cmd_args,  char *line)
 	i = 0;
 	while (i < count_words(line , "&|<>()"))
 	{
-		arr = ft_split(cmd_args[i], ' '); // a add a linked list and then i advanced_split command by spaces so
+		arr = ft_split_with_quotes(cmd_args[i], ' ');
 		if (*arr)
 		{
 			node = ft_lstnew(arr);

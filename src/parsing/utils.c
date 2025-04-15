@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:31:33 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/14 18:09:07 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/15 15:11:11 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -162,7 +162,6 @@ char	**advanced_split(char *str, char *charset)
 	(void)i;
 	(void)j;
 	len = count_words(str, charset);
-	printf("%d\n", len);
 	if (len ==  -1)
 		return (ft_putstr_fd("syntax error\n", 1), NULL);
 	result = (char **)malloc(sizeof(char *) * (len + 1));
