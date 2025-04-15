@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/15 15:45:35 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/15 20:35:34 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,6 @@ void	b_echo(char **args)
 		ft_putendl_fd("", 1);
 	while (is_option && *args)
 	{
-		
+		if ()
 	}
 }
