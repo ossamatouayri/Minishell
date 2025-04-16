@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/15 18:40:27 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/16 10:31:38 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static int	is_numeric(char *number)
 		number++;
 	if (ft_isdigit(*number) == FALSE)
 		return (FALSE);
-	if (strlen(number) > 19)
+	if (ft_strlen(number) > 19)
 		return (FALSE);
 	while (*number)
 	{
@@ -76,4 +76,6 @@ void	b_exit(char **args, int global_statue)
 		ft_putendl_fd("Error: exit: too many arguments", 2);
 		// set exit statue to 1
 	}
+	// free all
+	exit ((unsigned char)number);
 }
