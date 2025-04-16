@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/15 16:11:39 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/16 18:11:53 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,8 @@ void	free_strings(char **strings, size_t i);
 char	*copy_words(char *s, char c);
 int	count_words_with_quotes(char *s, char c);
 int len_to_separator(char *s, char c);
+int check_for_unclosed_quote(char *str);
+void creat_env(char **envp, t_envp **list_envs);
 
 // this for execution part
 

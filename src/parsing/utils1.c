@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/15 17:24:40 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/16 19:01:16 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,15 +92,38 @@ int check_syntax_error(t_cmdl **cmds)
 		return (0);
 	return (1);
 }
-// int check_for_unclosed_quote(char *line)
-// {
-// 	int i;
-// 	int quote;
+int check_for_unclosed_quote(char *str)
+{
+	int i;
+	char quote;
 
-// 	i = 0;
-// 	quote = 0;
-// 	while (line[i] != '\0')
-// 	{
+	i = 0;
+	while (str[i] != '\0')
+	{
+		if (str[i] == '"' || str[i] == '\'')
+		{
+			quote = str[i];
+			i++;
+			while (str[i] && str[i] != quote)
+				i++;
+			if(str[i] != quote)
+				return (0);
+		}
+		i++;
+	}
+	return (1);
+}
 
-// 	}
-// }
+void creat_env(char **envp, t_envp **list_envs)
+{
+	int i;
+	t_envp *node;
+
+	i = 0;
+	while (envp[i])
+	{
+		node = ft_lstnew_v2(envp[i]);
+		 ft_lstadd_back_v2(list_envs, node);
+		i++;
+	}
+}

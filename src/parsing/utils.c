@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:31:33 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/15 15:11:11 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/16 17:19:39 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ int	checksep(char c, char *charset)
 	}
 	return (0);
 }
+
 
 int	count_words(char *str, char *charset)
 {
@@ -62,7 +63,7 @@ int	count_words(char *str, char *charset)
 			if (str[i] != '\0' && (str[i] == '"' || str[i] == '\''))
 			{
 				i++;
-				while (str[i] != '\0' && (str[i] != '"' || str[i] != '\''))
+				while (str[i] != '\0' && (str[i] != '"' && str[i] != '\''))
 					i++;
 			}
 			i++;
@@ -82,7 +83,7 @@ int	lentosep(char *str, char *charset)
 		if (str[i] != '\0' && (str[i] == '"' || str[i] == '\''))
 		{
 			i++;
-			while (str[i] != '\0' && (str[i] != '"' || str[i] != '\''))
+			while (str[i] != '\0' && (str[i] != '"' && str[i] != '\''))
 			i++;
 		}
 		i++;
@@ -119,7 +120,6 @@ void complete_split(char **result, char *str, char *charset)
 {
 	int i;
 	int j;
-
 	i = 0;
 	j = 0;
 	while (*str != '\0')
@@ -141,7 +141,7 @@ void complete_split(char **result, char *str, char *charset)
 			if (*str != '\0' && (*str == '"' || *str == '\''))
 			{
 				str++;
-				while (*str != '\0' && (*str != '"' || *str != '\''))
+				while (*str != '\0' && (*str != '"' && *str != '\''))
 					str++;
 			}
 			str++;
