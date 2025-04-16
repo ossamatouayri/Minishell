@@ -6,12 +6,11 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/16 15:49:46 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/16 17:05:06 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
 
 void	b_echo(char **args)
 {
@@ -21,7 +20,7 @@ void	b_echo(char **args)
 	int	c;
 
 	is_option = TRUE;
-	put_new_line = TRUE;
+	put_new_line = FALSE;
 	s = 0;
 	if (args[0] == NULL)
 		printf ("\n");
@@ -30,15 +29,17 @@ void	b_echo(char **args)
 		c = 0;
 		if (args[s][c] == '-')
 			c++;
+		if (s == 0 && args[s][c] != 'n')
+		{
+			put_new_line = TRUE;
+			break ;
+		}
 		while (args[s][c] == 'n')
 			c++;
-		if (args[s][c] == '\0')
+		if (args[s][c] != '\0')
 		{
-			if (s == 1)
+			if (s == 0)
 				put_new_line = FALSE;
-		}
-		else
-		{
 			is_option = FALSE;
 			break ;
 		}

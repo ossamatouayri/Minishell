@@ -14,7 +14,7 @@ void	b_echo(char **args)
 	int	c;
 
 	is_option = TRUE;
-	put_new_line = TRUE;
+	put_new_line = FALSE;
 	s = 0;
 	if (args[0] == NULL)
 		printf ("\n");
@@ -23,15 +23,17 @@ void	b_echo(char **args)
 		c = 0;
 		if (args[s][c] == '-')
 			c++;
+		if (s == 0 && args[s][c] != 'n')
+		{
+			put_new_line = TRUE;
+			break ;
+		}
 		while (args[s][c] == 'n')
 			c++;
-		if (args[s][c] == '\0')
+		if (args[s][c] != '\0')
 		{
 			if (s == 0)
 				put_new_line = FALSE;
-		}
-		else
-		{
 			is_option = FALSE;
 			break ;
 		}
