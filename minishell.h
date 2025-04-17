@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/17 13:17:20 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/17 16:13:18 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@
 # include "libft/libft.h"
 
 void	b_pwd(void);
-void	b_exit(int is_there_stat, int status);
+void	b_exit(char **args, int global_statue);
 
 typedef struct s_global_ob
 {

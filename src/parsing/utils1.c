@@ -6,24 +6,24 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/17 13:19:48 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/17 16:14:45 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	handdle_builtins(char **cmd_args)
-{
-	if (ft_strncmp(cmd_args[0], "pwd", 4) == EQUAL)
-		b_pwd();
-	if (ft_strncmp(cmd_args[0], "exit", 5) == EQUAL)
-	{
-		if (cmd_args[1] != NULL)
-			b_exit(TRUE, ft_atoi(cmd_args[1]));
-		else
-			b_exit(FALSE, 0);
-	}
-}
+// void	handdle_builtins(char **cmd_args)
+// {
+// 	if (ft_strncmp(cmd_args[0], "pwd", 4) == EQUAL)
+// 		b_pwd();
+// 	if (ft_strncmp(cmd_args[0], "exit", 5) == EQUAL)
+// 	{
+// 		if (cmd_args[1] != NULL)
+// 			b_exit(TRUE, ft_atoi(cmd_args[1]));
+// 		else
+// 			b_exit(FALSE, 0);
+// 	}
+// }
 void creat_linked_list(t_cmdl **list,char **cmd_args,  char *line)
 {
 	int i;
