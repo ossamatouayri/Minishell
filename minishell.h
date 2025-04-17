@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/17 16:13:18 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/17 16:30:32 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,10 +28,13 @@
 
 void	b_pwd(void);
 void	b_exit(char **args, int global_statue);
+void	b_echo(char **args);
+void	b_cd(char **args);
 
 typedef struct s_global_ob
 {
 	t_envp *list_envs;
+	int		exit_statu;
 
 }	t_global_ob;
 

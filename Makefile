@@ -6,7 +6,7 @@
 #    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/04/17 16:03:32 by ostouayr         ###   ########.fr        #
+#    Updated: 2025/04/17 16:31:24 by ostouayr         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,7 +20,7 @@ BUILTINS_DIR     = ./src/builtins
 PARSER_DIR   = ./src/parsing
 
 # Files and objects
-SRCS        = main.c   $(PARSER_DIR)/utils.c $(PARSER_DIR)/utils1.c $(BUILTINS_DIR)/builtins1.c $(PARSER_DIR)/utils2.c \
+SRCS        = main.c   $(PARSER_DIR)/utils.c $(PARSER_DIR)/utils1.c $(PARSER_DIR)/utils2.c \
 						$(BUILTINS_DIR)/b_echo.c $(BUILTINS_DIR)/b_exit.c
 OBJS        = $(SRCS:.c=.o)
 
