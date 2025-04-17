@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+         #
+#    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/04/14 19:15:54 by aabouriz         ###   ########.fr        #
+#    Updated: 2025/04/15 15:01:59 by ostouayr         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,7 +20,7 @@ BUILTINS_DIR     = ./src/builtins
 PARSER_DIR   = ./src/parsing
 
 # Files and objects
-SRCS        = main.c   $(PARSER_DIR)/utils.c $(PARSER_DIR)/utils1.c $(BUILTINS_DIR)/builtins1.c
+SRCS        = main.c   $(PARSER_DIR)/utils.c $(PARSER_DIR)/utils1.c $(BUILTINS_DIR)/builtins1.c $(PARSER_DIR)/utils2.c
 OBJS        = $(SRCS:.c=.o)
 
 # Libraries

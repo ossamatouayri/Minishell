@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/14 18:15:42 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/17 13:17:20 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,14 @@
 void	b_pwd(void);
 void	b_exit(int is_there_stat, int status);
 
+typedef struct s_global_ob
+{
+	t_envp *list_envs;
+
+}	t_global_ob;
+
+extern t_global_ob	global_ob; // to be understood
+
 //  this for parsing part
 
 void	ft_check_operator(char **cmd_args, int i, char *line);
@@ -37,9 +45,16 @@ char	*copy_word(char *str, char *charset, int status);
 int		lentosep(char *str, char *charset);
 int		count_words(char *str, char *charset);
 int		checksep(char c, char *charset);
-void creat_linked_list(t_cmdl **list,char **cmd_args,  char *line);
-
-
+void	creat_linked_list(t_cmdl **list,char **cmd_args,  char *line);
+int		check_syntax_error(t_cmdl **cmds);
+char	**ft_split_with_quotes(char const *s, char c);
+char	**filler(char const *s, char c, size_t word_len);
+void	free_strings(char **strings, size_t i);
+char	*copy_words(char *s, char c);
+int	count_words_with_quotes(char *s, char c);
+int len_to_separator(char *s, char c);
+int check_for_unclosed_quote(char *str);
+void creat_env(char **envp, t_envp **list_envs);
 
 // this for execution part
 

@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/03/13 22:52:42 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/16 21:39:25 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,15 @@ typedef struct s_cmdl
 	char			**content;
 	struct s_cmdl	*next;
 }	t_cmdl;
+
+typedef struct s_envp
+{
+	char *key;
+	char *value;
+	struct s_envp *next;
+}	t_envp;
+
+extern t_envp env;
 
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);
@@ -62,6 +71,9 @@ void	ft_putendl_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
 void	ft_free_matrix(char **matrix);
 
+t_envp	*ft_lstlast_v2(t_envp *lst);
+void	ft_lstadd_back_v2(t_envp **lst, t_envp *new);
+t_envp	*ft_lstnew_v2(char *key, char *value);
 t_cmdl	*ft_lstnew(char **content);
 void	ft_lstadd_front(t_cmdl **lst, t_cmdl *new);
 int		ft_lstsize(t_cmdl *lst);
