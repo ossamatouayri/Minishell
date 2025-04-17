@@ -1,0 +1,81 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   b_exit.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
+/*   Updated: 2025/04/17 13:34:56 by ostouayr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minishell.h"
+
+static int	is_numeric(char *number)
+{
+	if (*number == '-' || *number == '+')
+		number++;
+	if (ft_isdigit(*number) == FALSE)
+		return (FALSE);
+	if (ft_strlen(number) > 19)
+		return (FALSE);
+	while (*number)
+	{
+		if (ft_isdigit(*number) == FALSE)
+			return (FALSE);
+		number++;
+	}
+	return (TRUE);
+}
+
+static unsigned long	ft_atoul(const char *str)
+{
+	unsigned long	nbr;
+	int	sign;
+
+	if (!str)
+		return (0);
+	nbr = 0;
+	sign = 1;
+	while (*str == 32 || (*str >= 9 && *str <= 13))
+		str++;
+	if (*str == '-')
+	{
+		sign *= -1;
+		str++;
+	}
+	else if (*str == '+')
+		str++;
+	while (*str >= '0' && *str <= '9')
+	{
+		nbr = (nbr * 10) + *str - '0';
+		str++;
+	}
+	return (nbr * sign);
+}
+
+void	b_exit(char **args, int global_statue)
+{
+	unsigned long	number;
+
+	if (!args[0])
+	{
+		// free all
+		exit (global_statue);
+	}
+	number = ft_atoul(args[0]);
+	if (is_numeric(args[0]) == FALSE || number > 9223372036854775807UL)
+	{
+		ft_putendl_fd("Error: exit: numeric argument required", 2);
+		// free all
+		exit (2);
+	}
+	if (args[1])
+	{
+		ft_putendl_fd("Error: exit: too many arguments", 2);
+		// set exit statue to 1
+	}
+	// free all
+	exit ((unsigned char)number);
+}
