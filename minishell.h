@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/16 18:11:53 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/17 13:17:20 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,14 @@
 
 void	b_pwd(void);
 void	b_exit(int is_there_stat, int status);
+
+typedef struct s_global_ob
+{
+	t_envp *list_envs;
+
+}	t_global_ob;
+
+extern t_global_ob	global_ob; // to be understood
 
 //  this for parsing part
 
