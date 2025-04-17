@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/17 13:17:20 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/17 15:56:19 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,11 +27,14 @@
 # include "libft/libft.h"
 
 void	b_pwd(void);
-void	b_exit(int is_there_stat, int status);
+void	b_exit(char **args, int global_statue);
+void	b_echo(char **args);
+void	b_cd(char **args);
 
 typedef struct s_global_ob
 {
 	t_envp *list_envs;
+	int		exit_statu;
 
 }	t_global_ob;
 
