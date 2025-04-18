@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/17 16:14:45 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/18 11:03:16 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,7 @@ int	is_place(t_cmdl **cmds)
 		{
 			if (!is_valid_place_last(node->content[0]) && !is_valid_place_last(node->next->content[0]))
 			{
+				printf("%s - %s\n", node->content[0], node->next->content[0]);
 				return (ft_putstr_fd("syntax error\n", 1), 0);
 			}
 		}
@@ -85,10 +86,30 @@ int	is_place(t_cmdl **cmds)
 	}
 	return (1);
 }
+int check_closed_parentheses(t_cmdl **cmds)
+{
+	int check;
+	t_cmdl *node;
 
+	node = *cmds;
+	check  = 0;
+	while (node)
+	{
+		if (!ft_strncmp(node->content[0], "(", 1))
+			check++;
+		else if (!ft_strncmp(node->content[0], ")", 1))
+			check--;
+		node = node->next;
+	}
+	if (check)
+		return (ft_putstr_fd("syntax error\n", 1), 0);
+	return (1);
+}
 int check_syntax_error(t_cmdl **cmds)
 {
 	if (!is_place(cmds))
+		return (0);
+	if (!check_closed_parentheses(cmds))
 		return (0);
 	return (1);
 }

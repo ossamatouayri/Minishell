@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/17 13:16:30 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/18 11:09:47 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,11 +26,6 @@ int	main(int ac, char **av, char **envp)
 	cmds = NULL;
 	global_ob.list_envs = NULL;
 	creat_env(envp, &global_ob.list_envs);
-	while (global_ob.list_envs->next)
-	{
-		printf("%s\n", global_ob.list_envs->key);
-		global_ob.list_envs = global_ob.list_envs->next;
-	}
 	while (1)
 	{
 		line = readline("minishell$ ");
