@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/17 19:31:00 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/18 13:53:42 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	swap_env_wd()
 {
 	char	*temp;
 
-
+	
 }
 
 void	b_cd(char **args)
@@ -49,12 +49,27 @@ void	b_cd(char **args)
 			return ;
 		}
 	}
-	if (ft_strncmp(args[0], "-") == 0)
+	else if (ft_strncmp(args[0], "-") == 0)
 	{
 		path = get_env_value("OLDPWD");
 		if (path == NULL)
 		{
 			ft_putendl_fd("Error: cd: OLDPWD is unsat", 2);
+			global_ob.exit_statu = 1;
+			return ;
+		}
+		if (chdir(path) == 0)
+		{
+			ft_putendl_fd("Error: cd: old path not found", 2);
+			global_ob.exit_statu = 1;
+			return ;
+		}
+	}
+	else
+	{
+		if (chdir(args[0]) == 0)
+		{
+			ft_putendl_fd("Error: cd: path not found", 2);
 			global_ob.exit_statu = 1;
 			return ;
 		}
