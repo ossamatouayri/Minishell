@@ -6,25 +6,32 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/18 13:53:42 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/18 18:33:31 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
 char	*get_env_value(char *key);
+t_envp	*get_env_node(char *key);
 
-void	swap_env_wd()
+void	swap_env_wd(char *save)
 {
-	char	*temp;
+	t_envp	*node;
+	char	*cwd;
 
-	
+	cwd = getcwd(NULL, 0);
+	node = get_env_node("OLDPWD");
+	node->value = save;
+	node = get_env_node("PWD");
+	node->value = cwd;
+	free (cwd);
 }
 
 void	b_cd(char **args)
 {
-	char	*cwd;
 	char	*path;
+	char	*cwd;
 
 	cwd = getcwd(NULL, 0);
 	if (args[1] != NULL)
@@ -64,6 +71,7 @@ void	b_cd(char **args)
 			global_ob.exit_statu = 1;
 			return ;
 		}
+		swap_env_wd(cwd);
 	}
 	else
 	{
@@ -73,5 +81,6 @@ void	b_cd(char **args)
 			global_ob.exit_statu = 1;
 			return ;
 		}
+		swap_env_wd(cwd);
 	}
 }
