@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/04/16 21:39:25 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/19 14:57:30 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,8 +72,10 @@ void	ft_putnbr_fd(int n, int fd);
 void	ft_free_matrix(char **matrix);
 
 t_envp	*ft_lstlast_v2(t_envp *lst);
+void	ft_lstclear_v2(t_envp **lst);
 void	ft_lstadd_back_v2(t_envp **lst, t_envp *new);
 t_envp	*ft_lstnew_v2(char *key, char *value);
+void	ft_lstdelone_v2(t_envp *lst);
 t_cmdl	*ft_lstnew(char **content);
 void	ft_lstadd_front(t_cmdl **lst, t_cmdl *new);
 int		ft_lstsize(t_cmdl *lst);
