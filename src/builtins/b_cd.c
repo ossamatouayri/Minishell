@@ -6,25 +6,83 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/17 15:45:09 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/19 11:50:31 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
+char	*get_env_value(char *key);
+t_envp	*get_env_node(char *key);
 
-
-void	swap_env_wd()
+void	swap_env_wd(char *save)
 {
-	char	*temp;
+	t_envp	*node;
+	char	*cwd;
 
-
+	cwd = getcwd(NULL, 0);
+	node = get_env_node("OLDPWD");
+	node->value = save;
+	node = get_env_node("PWD");
+	node->value = cwd;
+	free (cwd);
 }
 
 void	b_cd(char **args)
 {
+	char	*path;
+	char	*cwd;
+
+	cwd = getcwd(NULL, 0);
+	if (args[1] != NULL)
+	{
+		ft_putendl_fd("Error: cd: too many arguments", 2);
+		global_ob.exit_statu = 1;
+		return ;
+	}
 	if (args[0] == NULL)
 	{
-
+		path = get_env_value("HOME");
+		if (path == NULL)
+		{
+			ft_putendl_fd("Error: cd: HOME is unsat", 2);
+			global_ob.exit_statu = 1;
+			return ;
+		}
+		if (chdir(path) < 0)
+		{
+			ft_putendl_fd("Error: cd: HOME path not found", 2);
+			global_ob.exit_statu = 1;
+			return ;
+		}
+		swap_env_wd(cwd);
 	}
+	else if (ft_strncmp(args[0], "-", 2) == 0)
+	{
+		path = get_env_value("OLDPWD");
+		if (path == NULL)
+		{
+			ft_putendl_fd("Error: cd: OLDPWD is unsat", 2);
+			global_ob.exit_statu = 1;
+			return ;
+		}
+		if (chdir(path) < 0)
+		{
+			ft_putendl_fd("Error: cd: old path not found", 2);
+			global_ob.exit_statu = 1;
+			return ;
+		}
+		swap_env_wd(cwd);
+	}
+	else
+	{
+		if (chdir(args[0]) < 0)
+		{
+			ft_putendl_fd("Error: cd: path not found", 2);
+			global_ob.exit_statu = 1;
+			return ;
+		}
+		swap_env_wd(cwd);
+	}
+	free (cwd);
 }

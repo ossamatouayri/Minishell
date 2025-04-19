@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_exit.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/17 13:34:56 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/04/17 17:49:37 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,14 +55,14 @@ static unsigned long	ft_atoul(const char *str)
 	return (nbr * sign);
 }
 
-void	b_exit(char **args, int global_statue)
+void	b_exit(char **args)
 {
 	unsigned long	number;
 
 	if (!args[0])
 	{
 		// free all
-		exit (global_statue);
+		exit (global_ob.exit_statu);
 	}
 	number = ft_atoul(args[0]);
 	if (is_numeric(args[0]) == FALSE || number > 9223372036854775807UL)
@@ -74,7 +74,7 @@ void	b_exit(char **args, int global_statue)
 	if (args[1])
 	{
 		ft_putendl_fd("Error: exit: too many arguments", 2);
-		// set exit statue to 1
+		global_ob.exit_statu = 1;
 	}
 	// free all
 	exit ((unsigned char)number);

@@ -50,11 +50,16 @@ void	b_echo(char **args)
 		printf ("\n");
 }
 
+int x;
+
+void change_x();
 
 int	main(int argc, char **argv)
 {
 	unsigned long	number;
 
-	b_echo(argv + 1);
+	x = 5;
+	change_x();
+	cout << x << endl;
 	return (0);
 }
