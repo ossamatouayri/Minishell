@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/18 18:33:31 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/19 11:50:31 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,14 +49,15 @@ void	b_cd(char **args)
 			global_ob.exit_statu = 1;
 			return ;
 		}
-		if (chdir(path) == 0)
+		if (chdir(path) < 0)
 		{
 			ft_putendl_fd("Error: cd: HOME path not found", 2);
 			global_ob.exit_statu = 1;
 			return ;
 		}
+		swap_env_wd(cwd);
 	}
-	else if (ft_strncmp(args[0], "-") == 0)
+	else if (ft_strncmp(args[0], "-", 2) == 0)
 	{
 		path = get_env_value("OLDPWD");
 		if (path == NULL)
@@ -65,7 +66,7 @@ void	b_cd(char **args)
 			global_ob.exit_statu = 1;
 			return ;
 		}
-		if (chdir(path) == 0)
+		if (chdir(path) < 0)
 		{
 			ft_putendl_fd("Error: cd: old path not found", 2);
 			global_ob.exit_statu = 1;
@@ -75,7 +76,7 @@ void	b_cd(char **args)
 	}
 	else
 	{
-		if (chdir(args[0]) == 0)
+		if (chdir(args[0]) < 0)
 		{
 			ft_putendl_fd("Error: cd: path not found", 2);
 			global_ob.exit_statu = 1;
@@ -83,4 +84,5 @@ void	b_cd(char **args)
 		}
 		swap_env_wd(cwd);
 	}
+	free (cwd);
 }

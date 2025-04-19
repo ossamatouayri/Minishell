@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/18 18:58:55 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/19 11:44:11 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,8 @@ static void	print_env()
 	temp = global_ob.list_envs;
 	while (temp)
 	{
-		printf ("%s=%s\n", temp->key, temp->value);
+		if (temp->value != NULL)
+			printf ("%s=%s\n", temp->key, temp->value);
 		temp = temp->next;
 	}
 }

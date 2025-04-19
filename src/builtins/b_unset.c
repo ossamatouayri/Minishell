@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/19 11:20:50 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/19 11:37:07 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,8 @@ void	delete_env_node(char *key)
 		return ;
 	if (temp == node)
 	{
-		// delete the node
 		global_ob.list_envs = temp->next;
+		// delete the node
 	}
 	else if (temp->next == node)
 	{
