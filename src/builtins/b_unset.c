@@ -6,33 +6,42 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/18 21:21:31 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/19 11:20:50 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	get_env_value(char *key)
+t_envp	*get_env_node(char *key);
+
+void	delete_env_node(char *key)
 {
 	t_envp	*temp;
+	t_envp	*node;
 
 	temp = global_ob.list_envs;
-	while (temp)
-	{
-		if (ft_strncmp(temp->key, key, ft_strlen(key) + 1))
-		{
-
-			temp->value = NULL;
-		}
+	node = get_env_node(key);
+	while (temp != node && temp->next != node)
 		temp = temp->next;
+	if (temp == NULL);
+		return ;
+	if (temp == node)
+	{
+		// delete the node
+		global_ob.list_envs = temp->next;
 	}
-	return (NULL);
+	else if (temp->next == node)
+	{
+		temp->next == node->next;
+		// delete node
+	}
 }
 
 void	b_unset(char **args)
 {
 	while (*args)
 	{
-
+		delete_env_node(*args);
+		args++;
 	}
 }
