@@ -34,6 +34,7 @@ int	count_words(char *str, char *charset)
 	int	i;
 	int	len;
 	int	op;
+	char quote;
 
 	op = 0;
 	i = 0;
@@ -62,8 +63,9 @@ int	count_words(char *str, char *charset)
 		{
 			if (str[i] != '\0' && (str[i] == '"' || str[i] == '\''))
 			{
+				quote = str[i];
 				i++;
-				while (str[i] != '\0' && (str[i] != '"' && str[i] != '\''))
+				while (str[i] != '\0' && str[i] != quote)
 					i++;
 			}
 			i++;
@@ -76,14 +78,16 @@ int	count_words(char *str, char *charset)
 int	lentosep(char *str, char *charset)
 {
 	int	i;
+	char quote;
 
 	i = 0;
 	while ((str[i] == '"' || str[i] == '\'') || (str[i] != '\0' && !checksep(str[i], charset)))
 	{
 		if (str[i] != '\0' && (str[i] == '"' || str[i] == '\''))
 		{
+			quote = str[i];
 			i++;
-			while (str[i] != '\0' && (str[i] != '"' && str[i] != '\''))
+			while (str[i] != '\0' && str[i] != quote)
 			i++;
 		}
 		i++;
@@ -120,6 +124,8 @@ void complete_split(char **result, char *str, char *charset)
 {
 	int i;
 	int j;
+	char quote;
+
 	i = 0;
 	j = 0;
 	while (*str != '\0')
@@ -140,8 +146,9 @@ void complete_split(char **result, char *str, char *charset)
 		{
 			if (*str != '\0' && (*str == '"' || *str == '\''))
 			{
+				quote = *str;
 				str++;
-				while (*str != '\0' && (*str != '"' && *str != '\''))
+				while (*str != '\0' && *str != quote)
 					str++;
 			}
 			str++;

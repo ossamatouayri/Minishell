@@ -95,16 +95,19 @@ int check_closed_parentheses(t_cmdl **cmds)
 	check  = 0;
 	while (node)
 	{
-		if (!ft_strncmp(node->content[0], "(", 1))
+		if (!ft_strncmp(node->content[0], "(", 2))
 			check++;
-		else if (!ft_strncmp(node->content[0], ")", 1))
+		else if (!ft_strncmp(node->content[0], ")", 2) && check)
 			check--;
+		else if (!ft_strncmp(node->content[0], ")", 2) && !check)
+			return (ft_putstr_fd("syntax error\n", 1), 0);
 		node = node->next;
 	}
 	if (check)
 		return (ft_putstr_fd("syntax error\n", 1), 0);
 	return (1);
 }
+
 int check_syntax_error(t_cmdl **cmds)
 {
 	if (!is_place(cmds))
