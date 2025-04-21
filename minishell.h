@@ -49,7 +49,7 @@ int		lentosep(char *str, char *charset);
 int		count_words(char *str, char *charset);
 int		checksep(char c, char *charset);
 void	creat_linked_list(t_cmdl **list,char **cmd_args,  char *line);
-int		check_syntax_error(t_cmdl **cmds);
+int		check_syntax_error(t_cmdl **cmds, char *line);
 char	**ft_split_with_quotes(char const *s, char c);
 char	**filler(char const *s, char c, size_t word_len);
 void	free_strings(char **strings, size_t i);

@@ -35,8 +35,6 @@ int	main(int ac, char **av, char **envp)
 			exit(EXIT_SUCCESS);
 		}
 		add_history(line);
-		if (!check_for_unclosed_quote(line))
-			ft_putstr_fd("syntax error\n", 2);
 		cmd_args = advanced_split(line, "&|<>()");
 		if (cmd_args)
 		{
@@ -52,7 +50,7 @@ int	main(int ac, char **av, char **envp)
 				}
 				node = node->next;
 			}
-			if (cmds && check_syntax_error(&cmds))
+			if (cmds && check_syntax_error(&cmds, line))
 			{
 				printf("work\n");
 			}
