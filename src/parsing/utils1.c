@@ -66,20 +66,20 @@ int	is_place(t_cmdl **cmds)
 
 	node = *cmds;
 	if (!is_valid_place_first(node->content[0]))
-		return (printf("syntax error near unexpected token `%s'\n", node->content[0]), 1);
+		return (printf("syntax error near unexpected token `%s'\n", node->content[0]), 0);
 	while (node)
 	{
 		if (node->next != NULL)
 		{
 			if (!is_valid_place_last(node->content[0]) && !is_valid_place_last(node->next->content[0]))
 			{
-				return (printf("syntax error near unexpected token `%s'\n", node->content[0]), 1);
+				return (printf("syntax error near unexpected token `%s'\n", node->content[0]), 0);
 			}
 		}
 		else if (node->next == NULL)
 		{
 			if (!is_valid_place_last(node->content[0]))
-				return (printf("syntax error near unexpected token `%s'\n", node->content[0]), 1);
+				return (printf("syntax error near unexpected token `%s'\n", node->content[0]), 0);
 		}
 		node = node->next;
 	}
@@ -106,14 +106,38 @@ int check_closed_parentheses(t_cmdl **cmds)
 		return (ft_putstr_fd("syntax error near unexpected token `('\n", 2), 0);
 	return (1);
 }
+int check_is_operator(char *operator)
+{
+	if (ft_strncmp(operator, "&&", 2) && ft_strncmp(operator, "||", 2) \
+	&& ft_strncmp(operator, "|", 1) && ft_strncmp(operator, "&", 1)
+	&& ft_strncmp(operator, ">", 1) && ft_strncmp(operator, ">>", 1)
+	&& ft_strncmp(operator, "<", 1) && ft_strncmp(operator, "<<", 1))
+		return (1);
+	return (0);
+}
+int check_syntax_inside_parentheses(t_cmdl **cmds)
+{
+	t_cmdl *node;
+
+	node = *cmds;
+	while (node)
+	{
+		if (!ft_strncmp(node->content[0], "(", 1) && !check_syntax_inside_parentheses(node->next->content[0]))
+			return (printf("syntax error near unexpected token `%s'\n", node->next->content[0]), 0);
+		node = node->next;
+	}
+	return (1);
+}
 
 int check_syntax_error(t_cmdl **cmds, char *line)
 {
 	if(!check_for_unclosed_quote(line))
 		return (0);
-	if (!is_place(cmds))
+	else if (!is_place(cmds))
 		return (0);
-	if (!check_closed_parentheses(cmds))
+	else if (!check_syntax_inside_parentheses(cmds))
+		return (0);
+	else if (!check_closed_parentheses(cmds))
 		return (0);
 	return (1);
 }
