@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   tree_charger.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/19 18:34:00 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/23 14:54:16 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../../minishell.h"
 
 void	tree_charger(t_ex_tree **tree, t_cmdl *cmds)
 {
@@ -19,7 +19,7 @@ void	tree_charger(t_ex_tree **tree, t_cmdl *cmds)
 	int		b_counter;
 
 	iter = cmds;
-	t_cmdl = NULL;
+	node = NULL;
 	b_counter = 0;
 	while (iter)
 	{
