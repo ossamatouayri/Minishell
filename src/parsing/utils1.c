@@ -122,8 +122,15 @@ int check_syntax_inside_parentheses(t_cmdl **cmds)
 	node = *cmds;
 	while (node)
 	{
-		if (!ft_strncmp(node->content[0], "(", 1) && !check_syntax_inside_parentheses(node->next->content[0]))
-			return (printf("syntax error near unexpected token `%s'\n", node->next->content[0]), 0);
+		if (node->next)
+		{
+			if (!ft_strncmp(node->content[0], "(", 1) && !check_is_operator(node->next->content[0]))
+				return (printf("syntax error near unexpected token `%s'\n", node->next->content[0]), 0);
+			else if (!check_is_operator(node->content[0]) && !ft_strncmp(node->next->content[0], ")", 1))
+				return (printf("syntax error near unexpected token `%s'\n", node->next->content[0]), 0);
+			else if (!ft_strncmp(node->content[0], "(", 1) && !ft_strncmp(node->next->content[0], ")", 1))
+				return (printf("syntax error near unexpected token `%s'\n", node->next->content[0]), 0);
+		}
 		node = node->next;
 	}
 	return (1);
