@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/25 14:46:42 by blessed          ###   ########.fr       */
+/*   Updated: 2025/04/25 18:17:10 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,12 @@
 
 void	b_export(char **args)
 {
-	
+	if (args[0] == NULL)
+	{
+		print_export();
+	}
+	else
+	{
+		
+	}
 }
