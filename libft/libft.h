@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/04/29 09:20:37 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/29 19:04:49 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,24 +20,26 @@
 
 # define NOT_FOUND -1
 
-enum	e_type
+typedef enum e_type
 {
 	e_or,
 	e_and,
 	e_pipe,
+	e_open,
+	e_close,
 	e_cmd
-}
+}	t_type;
 
 typedef struct s_cmdl
 {
 	char			**content;
-	e_type			type;
+	t_type			type;
 	struct s_cmdl	*next;
 }	t_cmdl;
 
 typedef struct s_ex_tree
 {
-
+	t_cmdl				*cmdl;
 	struct s_ex_tree	*left;
 	struct s_ex_tree	*right;
 }	t_ex_tree;
