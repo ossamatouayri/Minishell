@@ -170,7 +170,7 @@ int check_for_unclosed_quote(char *str)
 			while (str[i] && str[i] != quote)
 				i++;
 			if(str[i] != quote)
-				return (ft_putstr_fd("syntax error near unexpected token `\"'\n", 2), 0);
+				return (printf("syntax error near unexpected token `%c'\n", quote), 0);
 		}
 		i++;
 	}
@@ -243,5 +243,71 @@ void creat_env(char **envp, t_envp **list_envs)
 		node = ft_lstnew_v2(key, value);
 		ft_lstadd_back_v2(list_envs, node);
 		i++;
+	}
+}
+int check_expand(char **content)
+{
+	int i;
+	int j;
+
+	i = 1;
+	while (content[i])
+	{
+		j = 0;
+		while (content[i][j])
+		{
+			if (content[i][j] == '$')
+				return (1);
+			j++;
+		}
+		i++;
+	}
+	return (0);
+}
+
+int len_to_dollar(char *str)
+{
+	int i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] == '$')
+			return (i);
+		i++;
+	}
+	return (i);
+}
+
+void expand_values(char **content, int i, int j)
+{
+	int i;
+	int len;
+	char *join;
+
+	i = 1;
+	while (content[i])
+	{
+		len = len_to_dollar(content[i]);
+		join = malloc(len);
+		
+	}
+}
+
+void expands_commands(t_cmdl **cmds)
+{
+	int i;
+	t_cmdl *node;
+
+	i = 0;
+	node = *cmds;
+	while (node)
+	{
+		if (!ft_strncmp(node->content[0], "<<", 3))
+			node = node->next;
+		else if (check_expand(node->content))
+		{
+			expand_values(node->content);
+		}
 	}
 }

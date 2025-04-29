@@ -39,20 +39,9 @@ int	main(int ac, char **av, char **envp)
 		if (cmd_args)
 		{
 			creat_linked_list(&cmds, cmd_args, line);
-			t_cmdl *node = cmds;
-			while (node)
-			{
-				int j = 0;
-				while (node->content[j])
-				{
-					printf("-%s-\n", node->content[j]);
-					j++;
-				}
-				node = node->next;
-			}
 			if (cmds && check_syntax_error(&cmds, line))
 			{
-				printf("work\n");
+				expands_commands(&cmds);
 			}
 		}
 		// handdle_builtins(cmds->content);
