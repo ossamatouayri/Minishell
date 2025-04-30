@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/30 10:02:25 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/30 13:22:48 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,12 +33,12 @@ t_halfs	divide_cmdl(t_cmdl *cmdl, t_ex_tree *tree, int found)
 {
 	t_halfs halfs;
 	t_cmdl *saver;
-	t_cmdl *division;
 	int pcounter = 0;
-	int counter = 0;
 	int paren = FALSE;
 
 	saver = cmdl;
+	halfs.right_half = NULL;
+	halfs.left_half = NULL;
 	if (cmdl->type == e_open)
 	{
 		paren = TRUE;
@@ -80,11 +80,11 @@ t_halfs	divide_cmdl(t_cmdl *cmdl, t_ex_tree *tree, int found)
 			cmdl = cmdl->next;
 		}
 	}
-	if (found)
+	if (found == TRUE)
 	{
 		cmdl = saver;
-		halfs.right_half = tree->cmdl;
-		halfs.left_half = cmdl;
+		halfs.right_half = ft_lstnew_tree(tree->cmdl->next);
+		halfs.left_half = ft_lstnew_tree(cmdl);
 		while (cmdl->next != tree->cmdl)
 			cmdl = cmdl->next;
 		cmdl->next = NULL;
@@ -102,8 +102,8 @@ t_ex_tree *set_cmdl_in_tree(t_cmdl *cmdl)
 	halfs = divide_cmdl(cmdl, tree, found);
 	if (found == TRUE)
 	{
-		tree->left = set_equation_in_tree(halfs.left_half);
-		tree->right = set_equation_in_tree(halfs.right_half);
+		tree->left = set_cmdl_in_tree(halfs.left_half->cmdl);
+		tree->right = set_cmdl_in_tree(halfs.right_half->cmdl);
 	}
 	return (tree);
 }
