@@ -20,6 +20,18 @@ t_cmdl	*ft_lstnew(char **content)
 	if (!new)
 		return (NULL);
 	new->content = content;
+	if (!ft_strncmp(content[0], "&&", 3))
+		new->type = e_and;
+	else if (!ft_strncmp(content[0], "||", 3))
+		new->type = e_or;
+	else if (!ft_strncmp(content[0], "|", 2))
+		new->type = e_pipe;
+	else if (!ft_strncmp(content[0], "(", 2))
+		new->type = e_open;
+	else if (!ft_strncmp(content[0], ")", 2))
+		new->type = e_close;
+	else
+		new->type = e_cmd;
 	new->next = NULL;
 	return (new);
 }

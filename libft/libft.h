@@ -33,7 +33,7 @@ typedef enum e_type
 typedef struct s_cmdl
 {
 	char			**content;
-	t_type			type; = 
+	t_type			type;
 	struct s_cmdl	*next;
 }	t_cmdl;
 
