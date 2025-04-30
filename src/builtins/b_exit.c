@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   b_exit.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/17 17:49:37 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/25 14:45:16 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../../minishell.h"
 
 static int	is_numeric(char *number)
 {

@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
+#    By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/04/17 16:31:24 by ostouayr         ###   ########.fr        #
+#    Updated: 2025/04/30 09:59:56 by aabouriz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,10 +18,12 @@ CFLAGS      = -Wall -Wextra -Werror -I.
 # Directories
 BUILTINS_DIR     = ./src/builtins
 PARSER_DIR   = ./src/parsing
+EXECUTION_DIR   = ./src/execution
 
 # Files and objects
 SRCS        = main.c   $(PARSER_DIR)/utils.c $(PARSER_DIR)/utils1.c $(PARSER_DIR)/utils2.c \
-						$(BUILTINS_DIR)/b_echo.c $(BUILTINS_DIR)/b_exit.c
+						$(BUILTINS_DIR)/b_echo.c $(BUILTINS_DIR)/b_exit.c \
+						$(EXECUTION_DIR)/tree_charger.c
 OBJS        = $(SRCS:.c=.o)
 
 # Libraries
@@ -55,6 +57,7 @@ fclean: clean
 
 re: fclean all
 
-easy: re
+easy:re
+	make clean
 	clear
 	@./minishell

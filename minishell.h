@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/19 16:45:44 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/30 13:32:39 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,5 +63,6 @@ void expands_commands(t_cmdl **cmds);
 
 // this for execution part
 
+t_ex_tree	*set_cmdl_in_tree(t_cmdl *cmdl);
 
 #endif
