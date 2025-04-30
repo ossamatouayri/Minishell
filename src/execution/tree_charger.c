@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/29 19:26:28 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/30 10:02:25 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,12 +82,17 @@ t_halfs	divide_cmdl(t_cmdl *cmdl, t_ex_tree *tree, int found)
 	}
 	if (found)
 	{
-		halfs.right_half = tree->cmdl
+		cmdl = saver;
+		halfs.right_half = tree->cmdl;
+		halfs.left_half = cmdl;
+		while (cmdl->next != tree->cmdl)
+			cmdl = cmdl->next;
+		cmdl->next = NULL;
 	}
 	return (halfs);
 }
 
-t_ex_tree *set_cmdl_in_tree(t_cmdl cmdl)
+t_ex_tree *set_cmdl_in_tree(t_cmdl *cmdl)
 {
 	t_ex_tree *tree;
 	t_halfs halfs;
