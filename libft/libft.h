@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/04/30 13:33:48 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/30 15:52:33 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,10 @@ typedef enum e_type
 	e_pipe,
 	e_open,
 	e_close,
+	e_in,
+	e_out,
+	e_heredoc,
+	e_appand,
 	e_cmd
 }	t_type;
 
