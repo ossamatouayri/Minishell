@@ -12,6 +12,35 @@
 
 #include "libft.h"
 
+void complet_lstnew(t_cmdl **new, char **content)
+{
+	if (!ft_strncmp(content[0], "&&", 3))
+		(*new)->type = e_and;
+	else if (!ft_strncmp(content[0], "||", 3))
+		(*new)->type = e_or;
+	else if (!ft_strncmp(content[0], "|", 2))
+		(*new)->type = e_pipe;
+	else if (!ft_strncmp(content[0], "(", 2))
+		(*new)->type = e_open;
+	else if (!ft_strncmp(content[0], ")", 2))
+		(*new)->type = e_close;
+	else if (!ft_strncmp(content[0], "echo", 5))
+		(*new)->type = e_builtin;
+	else if (!ft_strncmp(content[0], "env", 4))
+		(*new)->type = e_builtin;
+	else if (!ft_strncmp(content[0], "pwd", 4))
+		(*new)->type = e_builtin;
+	else if (!ft_strncmp(content[0], "exit", 5))
+		(*new)->type = e_builtin;
+	else if (!ft_strncmp(content[0], "export", 7))
+		(*new)->type = e_builtin;
+	else if (!ft_strncmp(content[0], "cd", 3))
+		(*new)->type = e_builtin;
+	else if (!ft_strncmp(content[0], "unset", 6))
+		(*new)->type =e_builtin;
+	else
+		(*new)->type = e_cmd;
+}
 t_cmdl	*ft_lstnew(char **content)
 {
 	t_cmdl	*new;
@@ -20,18 +49,7 @@ t_cmdl	*ft_lstnew(char **content)
 	if (!new)
 		return (NULL);
 	new->content = content;
-	if (!ft_strncmp(content[0], "&&", 3))
-		new->type = e_and;
-	else if (!ft_strncmp(content[0], "||", 3))
-		new->type = e_or;
-	else if (!ft_strncmp(content[0], "|", 2))
-		new->type = e_pipe;
-	else if (!ft_strncmp(content[0], "(", 2))
-		new->type = e_open;
-	else if (!ft_strncmp(content[0], ")", 2))
-		new->type = e_close;
-	else
-		new->type = e_cmd;
+	complet_lstnew(&new, content);
 	new->next = NULL;
 	return (new);
 }

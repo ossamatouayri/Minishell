@@ -48,10 +48,10 @@ int	main(int ac, char **av, char **envp)
 					int i = 0;
 					while (node->content[i])
 					{
-						printf("-%s- ", node->content[i]);
+						printf("|%s|", node->content[i]);
 						i++;
 					}
-					printf("\n");
+					printf("%u\n",node->type);
 					node = node->next;
 				}
 				// expands_commands(&cmds);
