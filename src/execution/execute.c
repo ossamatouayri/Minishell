@@ -1,35 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   tree_charger.c                                     :+:      :+:    :+:   */
+/*   execute.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/19 18:34:00 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/30 18:21:37 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../../minishell.h"
 
-void	tree_charger(t_ex_tree **tree, t_cmdl *cmds)
+int	execute_builtin(t_cmdl *cmdl)
 {
-	t_cmdl	*iter;
-	t_cmdl	*node;
-	int		b_counter;
+	
+}
 
-	iter = cmds;
-	t_cmdl = NULL;
-	b_counter = 0;
-	while (iter)
+int	execute(t_ex_tree *tree)
+{
+	if (tree->cmdl->type == e_and)
 	{
-		if (!ft_strncmp(iter->content[0], "(", 2))
-			b_counter++;
-		if (!ft_strncmp(iter->content[0], ")", 2))
-			b_counter--;
-		if (!b_counter && (!ft_strncmp(iter->content[0], "||", 3) || !ft_strncmp(iter->content[0], "&&", 3)))
-			node = iter;
-		iter = iter->next;
+		return (!execute(tree->left) && !execute(tree->right));
 	}
-
+	else if (tree->cmdl->type == e_or)
+	{
+		return (!execute(tree->left) || !execute(tree->right));
+	}
+	else if (tree->cmdl->type == e_pipe)
+	{
+		// to do
+	}
+	else if (tree->cmdl->type == e_builtin)
+	{
+		execute_builtin(tree->cmdl);
+	}
 }
