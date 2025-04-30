@@ -278,8 +278,24 @@ int len_to_dollar(char *str)
 	}
 	return (i);
 }
+char	*ft_strncpy(char *dest, char *src, unsigned int n)
+{
+	unsigned int	i;
 
-void expand_values(char **content, int i, int j)
+	i = 0;
+	while (i < n && src[i] != '\0')
+	{
+		dest[i] = src[i];
+		i++;
+	}
+	while (i < n)
+	{
+		dest[i] = '\0';
+		i++;
+	}
+	return (dest);
+}
+void expand_values(char **content)
 {
 	int i;
 	int len;
@@ -289,8 +305,9 @@ void expand_values(char **content, int i, int j)
 	while (content[i])
 	{
 		len = len_to_dollar(content[i]);
-		join = malloc(len);
-		
+		join = malloc(len + 1);
+		ft_strncpy(join, content[i], len);
+		printf("%s\n", join);
 	}
 }
 
@@ -309,5 +326,6 @@ void expands_commands(t_cmdl **cmds)
 		{
 			expand_values(node->content);
 		}
+		node = node->next;
 	}
 }

@@ -59,6 +59,7 @@ int len_to_separator(char *s, char c);
 int check_for_unclosed_quote(char *str);
 void creat_env(char **envp, t_envp **list_envs);
 int check_expand(char **content);
+void expands_commands(t_cmdl **cmds);
 
 // this for execution part
 
