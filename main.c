@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/30 15:45:43 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/30 16:40:07 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,13 +46,6 @@ int	main(int ac, char **av, char **envp)
 		}
 		t_ex_tree *tree;
 		tree = set_cmdl_in_tree(cmds);
-		printf ("%s\n", tree->cmdl->content[0]);
-		printf ("%s\n", tree->left->cmdl->content[0]);
-		printf ("%s\n", tree->right->cmdl->content[0]);
-		printf ("%s\n", tree->right->left->cmdl->content[0]);
-		printf ("%s\n", tree->right->left->left->cmdl->content[0]);
-		printf ("%s\n", tree->right->left->right->cmdl->content[0]);
-		printf ("%s\n", tree->right->right->cmdl->content[0]);
 		// handdle_builtins(cmds->content);
 		free(line);
 		ft_lstclear(&cmds, ft_free_matrix);
