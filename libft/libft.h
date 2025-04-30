@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/04/30 18:12:19 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/30 18:26:35 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,7 @@ typedef struct s_cmdl
 {
 	char			**content;
 	t_type			type;
+	t_builtin_type	builtin_type;
 	struct s_cmdl	*next;
 }	t_cmdl;
 
