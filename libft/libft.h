@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/04/30 18:26:35 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/30 19:01:39 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ typedef enum e_builtin_type
 	e_cd,
 	e_env,
 	e_unset,
-	e_export,
+	e_export
 }	t_builtin_type;
 
 typedef struct s_cmdl
