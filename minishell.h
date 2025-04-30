@@ -48,18 +48,19 @@ char	*copy_word(char *str, char *charset, int status);
 int		lentosep(char *str, char *charset);
 int		count_words(char *str, char *charset);
 int		checksep(char c, char *charset);
-void	creat_linked_list(t_cmdl **list,char **cmd_args,  char *line);
+void	creat_linked_list(t_cmdl **list,char **cmd_args,  char *line, int status);
+void	recreat_linked_list(t_cmdl **cmds, char *line, char **cmd_args);
 int		check_syntax_error(t_cmdl **cmds, char *line);
 char	**ft_split_with_quotes(char const *s, char c);
 char	**filler(char const *s, char c, size_t word_len);
 void	free_strings(char **strings, size_t i);
 char	*copy_words(char *s, char c);
-int	count_words_with_quotes(char *s, char c);
-int len_to_separator(char *s, char c);
-int check_for_unclosed_quote(char *str);
-void creat_env(char **envp, t_envp **list_envs);
-int check_expand(char **content);
-void expands_commands(t_cmdl **cmds);
+int		count_words_with_quotes(char *s, char c);
+int		len_to_separator(char *s, char c);
+int		check_for_unclosed_quote(char *str);
+void	creat_env(char **envp, t_envp **list_envs);
+int		check_expand(char **content);
+void	expands_commands(t_cmdl **cmds);
 
 // this for execution part
 

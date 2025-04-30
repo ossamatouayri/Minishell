@@ -24,14 +24,26 @@
 // 			b_exit(FALSE, 0);
 // 	}
 // }
-void creat_linked_list(t_cmdl **list,char **cmd_args,  char *line)
+
+void recreat_linked_list(t_cmdl **cmds, char *line, char **cmd_args)
+{
+	ft_lstclear(cmds, ft_free_matrix);
+	cmd_args = advanced_split(line, "&|()");
+	creat_linked_list(cmds, cmd_args, line, 0);
+}
+void creat_linked_list(t_cmdl **list,char **cmd_args,  char *line, int status)
 {
 	int i;
 	char **arr;
 	t_cmdl *node;
+	int len;
 
 	i = 0;
-	while (i < count_words(line , "&|<>()"))
+	if (status)
+		len = count_words(line , "&|<>()");
+	else
+		len = count_words(line , "&|()");
+	while (i < len)
 	{
 		arr = ft_split_with_quotes(cmd_args[i], ' ');
 		if (*arr)
@@ -59,7 +71,6 @@ int	is_valid_place_first(char *operator)
 		return (1);
 	return (0);
 }
-
 int	is_place(t_cmdl **cmds)
 {
 	t_cmdl *node;
@@ -305,9 +316,9 @@ void expand_values(char **content)
 	while (content[i])
 	{
 		len = len_to_dollar(content[i]);
-		join = malloc(len + 1);
+		join = malloc(len);
 		ft_strncpy(join, content[i], len);
-		printf("%s\n", join);
+		i++;
 	}
 }
 

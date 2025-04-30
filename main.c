@@ -38,10 +38,23 @@ int	main(int ac, char **av, char **envp)
 		cmd_args = advanced_split(line, "&|<>()");
 		if (cmd_args)
 		{
-			creat_linked_list(&cmds, cmd_args, line);
+			creat_linked_list(&cmds, cmd_args, line, 1);
 			if (cmds && check_syntax_error(&cmds, line))
 			{
-				expands_commands(&cmds);
+				recreat_linked_list(&cmds, line, cmd_args);
+				t_cmdl *node = cmds;
+				while (node)
+				{
+					int i = 0;
+					while (node->content[i])
+					{
+						printf("-%s- ", node->content[i]);
+						i++;
+					}
+					printf("\n");
+					node = node->next;
+				}
+				// expands_commands(&cmds);
 			}
 		}
 		t_ex_tree *tree;
