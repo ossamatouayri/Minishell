@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/04/30 15:52:33 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/04/30 18:12:19 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,8 +31,20 @@ typedef enum e_type
 	e_out,
 	e_heredoc,
 	e_appand,
+	e_builtin,
 	e_cmd
 }	t_type;
+
+typedef enum e_builtin_type
+{
+	e_echo,
+	e_exit,
+	e_pwd,
+	e_cd,
+	e_env,
+	e_unset,
+	e_export,
+}	t_builtin_type;
 
 typedef struct s_cmdl
 {
