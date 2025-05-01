@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/01 10:32:19 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/01 16:39:25 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ int	execute_builtin(t_cmdl *cmdl)
 	else if (cmdl->builtin_type == e_pwd)
 	{
 		b_pwd(cmdl->content + 1);
+		//printf ("%d\n", global_ob.exit_statu);
 		return (global_ob.exit_statu);
 	}
 	else if (cmdl->builtin_type == e_env)
@@ -54,13 +55,14 @@ int	execute_builtin(t_cmdl *cmdl)
 
 int	execute(t_ex_tree *tree)
 {
+	//printf ("<%s>\n", tree->cmdl->content[0]);
 	if (tree->cmdl->type == e_and)
 	{
 		return (!execute(tree->left) && !execute(tree->right));
 	}
 	else if (tree->cmdl->type == e_or)
 	{
-		return (!execute(tree->left) || !execute(tree->right));
+		return (!(!execute(tree->left) || !execute(tree->right)));
 	}
 	else if (tree->cmdl->type == e_pipe)
 	{
@@ -70,5 +72,5 @@ int	execute(t_ex_tree *tree)
 	{
 		return (execute_builtin(tree->cmdl));
 	}
-	return (global_ob.exit_statu);
+	return (1);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_exit.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/25 14:45:16 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/01 13:38:52 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ static int	is_numeric(char *number)
 static unsigned long	ft_atoul(const char *str)
 {
 	unsigned long	nbr;
-	int	sign;
+	int				sign;
 
 	if (!str)
 		return (0);
@@ -71,10 +71,11 @@ void	b_exit(char **args)
 		// free all
 		exit (2);
 	}
-	if (args[1])
+	if (args[1] != NULL)
 	{
 		ft_putendl_fd("Error: exit: too many arguments", 2);
 		global_ob.exit_statu = 1;
+		return ;
 	}
 	// free all
 	exit ((unsigned char)number);

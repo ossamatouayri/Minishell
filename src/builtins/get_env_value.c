@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_env_value.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/25 14:46:07 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/01 18:26:20 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ char	*get_env_value(char *key)
 	temp = global_ob.list_envs;
 	while (temp)
 	{
-		if (ft_strncmp(temp->key, key, ft_strlen(key) + 1))
+		if (!ft_strncmp(temp->key, key, ft_strlen(key) + 1))
 			return (temp->value);
 		temp = temp->next;
 	}
@@ -33,7 +33,7 @@ t_envp	*get_env_node(char *key)
 	temp = global_ob.list_envs;
 	while (temp)
 	{
-		if (ft_strncmp(temp->key, key, ft_strlen(key) + 1))
+		if (!ft_strncmp(temp->key, key, ft_strlen(key) + 1))
 			return (temp);
 		temp = temp->next;
 	}
