@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstclear_v2.c                                   :+:      :+:    :+:   */
+/*   ft_lstclear_env.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,7 +12,7 @@
 
 #include "libft.h"
 
-void	ft_lstclear_v2(t_envp **lst)
+void	ft_lstclear_env(t_envp **lst)
 {
 	t_envp	*current;
 	t_envp	*tmp;
@@ -24,7 +24,7 @@ void	ft_lstclear_v2(t_envp **lst)
 	{
 		tmp = current;
 		current = current->next;
-		ft_lstdelone_v2(tmp);
+		ft_lstdelone_env(tmp);
 	}
 	*lst = NULL;
 }

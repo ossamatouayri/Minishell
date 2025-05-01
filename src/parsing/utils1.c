@@ -28,10 +28,10 @@
 void recreat_linked_list(t_cmdl **cmds, char *line, char **cmd_args)
 {
 	ft_lstclear(cmds, ft_free_matrix);
-	cmd_args = advanced_split(line, "&|()");
-	creat_linked_list(cmds, cmd_args, line, 0);
+	cmd_args = advanced_split(line, "&|<>()");
+	creat_linked_list(cmds, cmd_args, line);
 }
-void creat_linked_list(t_cmdl **list,char **cmd_args,  char *line, int status)
+void creat_linked_list(t_cmdl **list,char **cmd_args,  char *line)
 {
 	int i;
 	char **arr;
@@ -39,10 +39,7 @@ void creat_linked_list(t_cmdl **list,char **cmd_args,  char *line, int status)
 	int len;
 
 	i = 0;
-	if (status)
-		len = count_words(line , "&|<>()");
-	else
-		len = count_words(line , "&|()");
+	len = count_words(line , "&|<>()");
 	while (i < len)
 	{
 		arr = ft_split_with_quotes(cmd_args[i], ' ');
@@ -251,8 +248,8 @@ void creat_env(char **envp, t_envp **list_envs)
 	{
 		key = find_key(envp[i]);
 		value = find_value(envp[i]);
-		node = ft_lstnew_v2(key, value);
-		ft_lstadd_back_v2(list_envs, node);
+		node = ft_lstnew_env(key, value);
+		ft_lstadd_back_env(list_envs, node);
 		i++;
 	}
 }

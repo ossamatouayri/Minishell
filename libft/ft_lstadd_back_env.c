@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstadd_back_v2.c                                :+:      :+:    :+:   */
+/*   ft_lstadd_back_env.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,7 +12,7 @@
 
 #include "libft.h"
 
-void	ft_lstadd_back_v2(t_envp **lst, t_envp *new)
+void	ft_lstadd_back_env(t_envp **lst, t_envp *new)
 {
 	t_envp	*last;
 
@@ -23,7 +23,7 @@ void	ft_lstadd_back_v2(t_envp **lst, t_envp *new)
 			*lst = new;
 			return ;
 		}
-		last = ft_lstlast_v2(*lst);
+		last = ft_lstlast_env(*lst);
 		last->next = new;
 	}
 }

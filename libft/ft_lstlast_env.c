@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstlast_v2.c                                    :+:      :+:    :+:   */
+/*   ft_lstlast_env.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,7 +12,7 @@
 
 #include "libft.h"
 
-t_envp	*ft_lstlast_v2(t_envp *lst)
+t_envp	*ft_lstlast_env(t_envp *lst)
 {
 	if (!lst)
 		return (NULL);

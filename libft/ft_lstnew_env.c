@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstnew_v2.c                                     :+:      :+:    :+:   */
+/*   ft_lstnew_env.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,7 +12,7 @@
 
 #include "libft.h"
 
-t_envp	*ft_lstnew_v2(char *key, char *value)
+t_envp	*ft_lstnew_env(char *key, char *value)
 {
 	t_envp	*new;
 

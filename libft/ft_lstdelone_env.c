@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstdelone_bonus_v2.c                            :+:      :+:    :+:   */
+/*   ft_lstdelone_bonus_env.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,7 +12,7 @@
 
 #include "libft.h"
 
-void	ft_lstdelone_v2(t_envp *lst)
+void	ft_lstdelone_env(t_envp *lst)
 {
 	if (lst)
 	{

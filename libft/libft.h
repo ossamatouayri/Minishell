@@ -53,16 +53,11 @@ typedef enum s_token_type
 	e_cmd_args
 }	t_token_type;
 
-typedef struct s_content
-{
-	char			**token; // space
-	t_token_type	token_type;
-}	t_content;
-
 typedef struct s_cmdl
 {
-	t_content		**content; // < >
+	char 			**content; // < >
 	t_type			type;
+	t_token_type	token_type;
 	t_builtin_type	builtin_type;
 	struct s_cmdl	*next;
 }	t_cmdl; // split by || && |
