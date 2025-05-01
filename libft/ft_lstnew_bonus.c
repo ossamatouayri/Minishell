@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/05 10:57:24 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/04/30 13:37:38 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/01 10:17:06 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,19 +25,40 @@ void complet_lstnew(t_cmdl **new, char **content)
 	else if (!ft_strncmp(content[0], ")", 2))
 		(*new)->type = e_close;
 	else if (!ft_strncmp(content[0], "echo", 5))
+	{
 		(*new)->type = e_builtin;
+		(*new)->builtin_type = e_echo;
+	}
 	else if (!ft_strncmp(content[0], "env", 4))
+	{
 		(*new)->type = e_builtin;
+		(*new)->builtin_type = e_env;
+	}
 	else if (!ft_strncmp(content[0], "pwd", 4))
+	{
 		(*new)->type = e_builtin;
+		(*new)->builtin_type = e_pwd;
+	}
 	else if (!ft_strncmp(content[0], "exit", 5))
+	{
 		(*new)->type = e_builtin;
+		(*new)->builtin_type = e_exit;
+	}
 	else if (!ft_strncmp(content[0], "export", 7))
+	{
 		(*new)->type = e_builtin;
+		(*new)->builtin_type = e_export;
+	}
 	else if (!ft_strncmp(content[0], "cd", 3))
+	{
 		(*new)->type = e_builtin;
+		(*new)->builtin_type = e_cd;
+	}
 	else if (!ft_strncmp(content[0], "unset", 6))
-		(*new)->type =e_builtin;
+	{
+		(*new)->type = e_builtin;
+		(*new)->builtin_type = e_unset;
+	}
 	else
 		(*new)->type = e_cmd;
 }

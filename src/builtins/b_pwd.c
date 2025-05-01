@@ -3,20 +3,26 @@
 /*                                                        :::      ::::::::   */
 /*   b_pwd.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/25 14:45:51 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/01 10:34:04 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-void	b_pwd(void)
+void	b_pwd(char **args)
 {
 	char	*wd;
 
+	if (args[0] != NULL)
+	{
+		ft_putendl_fd("Error: pwd: too many arguments", 2);
+		global_ob.exit_statu = 1;
+	}
 	wd = getcwd(NULL, 0);
 	ft_putendl_fd(wd, STDOUT_FILENO);
 	free(wd);
+	global_ob.exit_statu = 0;
 }

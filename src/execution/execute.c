@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/30 19:28:06 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/01 10:32:19 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,36 @@ int	execute_builtin(t_cmdl *cmdl)
 	{
 		b_echo(cmdl->content + 1);
 		return (0);
+	}
+	else if (cmdl->builtin_type == e_pwd)
+	{
+		b_pwd(cmdl->content + 1);
+		return (global_ob.exit_statu);
+	}
+	else if (cmdl->builtin_type == e_env)
+	{
+		b_env(cmdl->content + 1);
+		return (global_ob.exit_statu);
+	}
+	else if (cmdl->builtin_type == e_cd)
+	{
+		b_cd(cmdl->content + 1);
+		return (global_ob.exit_statu);
+	}
+	else if (cmdl->builtin_type == e_unset)
+	{
+		b_unset(cmdl->content + 1);
+		return (global_ob.exit_statu);
+	}
+	else if (cmdl->builtin_type == e_exit)
+	{
+		b_exit(cmdl->content + 1);
+		return (global_ob.exit_statu);
+	}
+	else if (cmdl->builtin_type == e_export)
+	{
+		b_export(cmdl->content + 1);
+		return (global_ob.exit_statu);
 	}
 	return (0);
 }
@@ -40,5 +70,5 @@ int	execute(t_ex_tree *tree)
 	{
 		return (execute_builtin(tree->cmdl));
 	}
-	return (0);
+	return (global_ob.exit_statu);
 }

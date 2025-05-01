@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/28 15:56:47 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/01 09:30:43 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	b_export(char **args)
 {
 	if (args[0] == NULL)
 	{
-		print_export();
+		// print_export();
 	}
 	else
 	{

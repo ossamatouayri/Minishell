@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   b_env.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/25 14:45:01 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/01 09:29:13 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-static void	print_env()
+static void	print_env(void)
 {
 	t_envp	*temp;
 
@@ -33,7 +33,7 @@ void	b_env(char **args)
 		ft_putendl_fd("Error: env: too many arguments", 2);
 		return ;
 	}
-	else if (global_ob.list_envs = NULL)
+	else if (global_ob.list_envs == NULL)
 	{
 		global_ob.exit_statu = 1;
 		ft_putendl_fd("Error: env: env not found", 2);

@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/30 19:06:51 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/01 09:36:28 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,10 +26,15 @@
 # include <readline/history.h>
 # include "libft/libft.h"
 
-void	b_pwd(void);
+void	b_pwd(char **args);
 void	b_exit(char **args);
 void	b_echo(char **args);
 void	b_cd(char **args);
+void	b_unset(char **args);
+void	b_export(char **args);
+void	b_env(char **args);
+char	*get_env_value(char *key);
+t_envp	*get_env_node(char *key);
 
 typedef struct s_global_ob
 {
