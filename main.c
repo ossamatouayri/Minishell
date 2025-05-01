@@ -42,18 +42,18 @@ int	main(int ac, char **av, char **envp)
 			if (cmds && check_syntax_error(&cmds, line))
 			{
 				recreat_linked_list(&cmds, line, cmd_args);
-				// t_cmdl *node = cmds;
-				// while (node)
-				// {
-				// 	int i = 0;
-				// 	while (node->content[i])
-				// 	{
-				// 		printf("|%s|", node->content[i]);
-				// 		i++;
-				// 	}
-				// 	printf("%u\n",node->type);
-				// 	node = node->next;
-				// }
+				t_cmdl *node = cmds;
+				while (node)
+				{
+					int i = 0;
+					while (node->content[i])
+					{
+						printf("|%s|", node->content[i]);
+						i++;
+					}
+					printf("%u\n",node->type);
+					node = node->next;
+				}
 				// expands_commands(&cmds);
 			}
 		}
