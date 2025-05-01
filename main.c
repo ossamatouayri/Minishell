@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/30 19:16:40 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/01 09:16:25 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,10 +48,10 @@ int	main(int ac, char **av, char **envp)
 				// 	int i = 0;
 				// 	while (node->content[i])
 				// 	{
-				// 		printf("-%s- ", node->content[i]);
+				// 		printf("|%s|", node->content[i]);
 				// 		i++;
 				// 	}
-				// 	printf("\n");
+				// 	printf("%u\n",node->type);
 				// 	node = node->next;
 				// }
 				// expands_commands(&cmds);

@@ -110,6 +110,7 @@ t_envp	*ft_lstlast_v2(t_envp *lst);
 void	ft_lstclear_v2(t_envp **lst);
 void	ft_lstadd_back_v2(t_envp **lst, t_envp *new);
 t_envp	*ft_lstnew_v2(char *key, char *value);
+void complet_lstnew(t_cmdl **new, char **content);
 void	ft_lstdelone_v2(t_envp *lst);
 t_cmdl	*ft_lstnew(char **content);
 void	ft_lstadd_front(t_cmdl **lst, t_cmdl *new);
