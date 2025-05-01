@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_cd.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/25 14:45:33 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/01 21:25:07 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,12 +19,16 @@ void	swap_env_wd(char *save)
 {
 	t_envp	*node;
 	char	*cwd;
+	char	*pwd;
+	char	*oldpwd;
 
 	cwd = getcwd(NULL, 0);
 	node = get_env_node("OLDPWD");
-	node->value = save;
+	pwd = ft_strdup(save);
+	node->value = pwd;
 	node = get_env_node("PWD");
-	node->value = cwd;
+	oldpwd = ft_strdup(cwd);
+	node->value = oldpwd;
 	free (cwd);
 }
 
@@ -34,7 +38,7 @@ void	b_cd(char **args)
 	char	*cwd;
 
 	cwd = getcwd(NULL, 0);
-	if (args[1] != NULL)
+	if (args[0] != NULL && args[1] != NULL)
 	{
 		ft_putendl_fd("Error: cd: too many arguments", 2);
 		global_ob.exit_statu = 1;
@@ -56,6 +60,7 @@ void	b_cd(char **args)
 			return ;
 		}
 		swap_env_wd(cwd);
+		b_pwd(args);
 	}
 	else if (ft_strncmp(args[0], "-", 2) == 0)
 	{
@@ -73,6 +78,7 @@ void	b_cd(char **args)
 			return ;
 		}
 		swap_env_wd(cwd);
+		b_pwd(args + 1);
 	}
 	else
 	{
