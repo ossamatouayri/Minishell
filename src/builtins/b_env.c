@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/01 09:29:13 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/02 14:59:11 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,5 +42,6 @@ void	b_env(char **args)
 	else
 	{
 		print_env();
+		global_ob.exit_statu = 0;
 	}
 }

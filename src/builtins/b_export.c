@@ -6,17 +6,22 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/01 09:30:43 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/02 16:00:08 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
+void	print_export(void)
+{
+	
+}
+
 void	b_export(char **args)
 {
 	if (args[0] == NULL)
 	{
-		// print_export();
+		print_export();
 	}
 	else
 	{

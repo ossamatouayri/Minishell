@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/01 21:25:07 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/02 15:04:41 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,17 @@ void	swap_env_wd(char *save)
 
 	cwd = getcwd(NULL, 0);
 	node = get_env_node("OLDPWD");
-	pwd = ft_strdup(save);
-	node->value = pwd;
+	oldpwd = ft_strdup(save);
+	if (node == NULL)
+		ft_lstadd_back_v2(&global_ob.list_envs, ft_lstnew_v2(ft_strdup("OLDPWD"), oldpwd));
+	else
+		node->value = oldpwd;
 	node = get_env_node("PWD");
-	oldpwd = ft_strdup(cwd);
-	node->value = oldpwd;
+	pwd = ft_strdup(cwd);
+	if (node == NULL)
+		ft_lstadd_back_v2(&global_ob.list_envs, ft_lstnew_v2(ft_strdup("PWD"), pwd));
+	else
+		node->value = pwd;
 	free (cwd);
 }
 
@@ -90,5 +96,6 @@ void	b_cd(char **args)
 		}
 		swap_env_wd(cwd);
 	}
+	global_ob.exit_statu = 0;
 	free (cwd);
 }
