@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/01 16:42:59 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/02 10:01:37 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,15 @@ void	b_pwd(char **args)
 		return ;
 	}
 	wd = getcwd(NULL, 0);
-	ft_putendl_fd(wd, STDOUT_FILENO);
+	if (path == NULL)
+	{
+		ft_putendl_fd("Error: pwd: HOME is unsat", 2);
+		global_ob.exit_statu = 1;
+	}
+	else
+	{
+		ft_putendl_fd(wd, STDOUT_FILENO);
+		global_ob.exit_statu = 0;
+	}
 	free(wd);
-	global_ob.exit_statu = 0;
 }
