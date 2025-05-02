@@ -53,7 +53,7 @@ char	*copy_word(char *str, char *charset, int status);
 int		lentosep(char *str, char *charset);
 int		count_words(char *str, char *charset);
 int		checksep(char c, char *charset);
-void	creat_linked_list(t_cmdl **list,char **cmd_args,  char *line, int status);
+void	creat_linked_list(t_cmdl **list,char **cmd_args,  char *line);
 void	recreat_linked_list(t_cmdl **cmds, char *line, char **cmd_args);
 int		check_syntax_error(t_cmdl **cmds, char *line);
 char	**ft_split_with_quotes(char const *s, char c);

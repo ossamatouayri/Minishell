@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/04/30 19:01:39 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/02 20:41:42 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,9 @@ typedef enum s_token_type
 	e_in,
 	e_out,
 	e_appand,
-	e_filename,
+	e_filein,
+	e_fileout,
+	e_fileapp,
 	e_heredoc,
 	e_delemeter,
 	e_cmd_args
@@ -114,6 +116,7 @@ void	ft_putendl_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
 void	ft_free_matrix(char **matrix);
 
+t_cmdl	*ft_lstnew_newlst(char **content);
 t_envp	*ft_lstlast_env(t_envp *lst);
 void	ft_lstclear_env(t_envp **lst);
 void	ft_lstadd_back_env(t_envp **lst, t_envp *new);

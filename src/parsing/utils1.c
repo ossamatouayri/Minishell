@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/18 11:03:16 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/02 20:49:58 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,13 +25,7 @@
 // 	}
 // }
 
-void recreat_linked_list(t_cmdl **cmds, char *line, char **cmd_args)
-{
-	ft_lstclear(cmds, ft_free_matrix);
-	cmd_args = advanced_split(line, "&|<>()");
-	creat_linked_list(cmds, cmd_args, line);
-}
-void creat_linked_list(t_cmdl **list,char **cmd_args,  char *line)
+void creat_linked_list(t_cmdl **cmds, char **cmd_args, char *line)
 {
 	int i;
 	char **arr;
@@ -39,14 +33,54 @@ void creat_linked_list(t_cmdl **list,char **cmd_args,  char *line)
 	int len;
 
 	i = 0;
-	len = count_words(line , "&|<>()");
+	len = count_words(line ,"&|<>()");
 	while (i < len)
 	{
 		arr = ft_split_with_quotes(cmd_args[i], ' ');
 		if (*arr)
 		{
 			node = ft_lstnew(arr);
-			ft_lstadd_back(list, node);
+			ft_lstadd_back(cmds, node);
+		}
+		i++;
+	}
+}
+int check_redirections(char *content)
+{
+	if (!content)
+		return (0);
+	if (!ft_strncmp(content, ">", 2) || !ft_strncmp(content, ">>", 3) ||
+		!ft_strncmp(content, "<", 2) || !ft_strncmp(content, "<<", 3))
+		return (1);
+	return (0);
+}
+void recreat_linked_list(t_cmdl **cmds,char *line,  char **cmd_args)
+{
+	int i;
+	char **arr;
+	t_cmdl *node;
+	t_cmdl *tmp;
+	int len;
+
+	i = 0;
+	ft_lstclear(cmds, ft_free_matrix); // shall be removed and replaced by cmds = NULL
+	len = count_words(line , "&|<>()");
+	while (i < len)
+	{
+		arr = ft_split_with_quotes(cmd_args[i], ' ');
+		if (*arr)
+		{
+			if (i && check_redirections(cmd_args[i - 1]))
+				node = ft_lstnew_newlst(arr + 1);
+			else
+				node = ft_lstnew_newlst(arr);
+			if (check_redirections(*arr))
+			{
+				arr = ft_split_with_quotes(cmd_args[i + 1], ' ');
+				tmp = ft_lstnew_newlst(arr);
+				ft_lstadd_back(&node, tmp);
+			}
+			ft_lstadd_back(cmds, node);
 		}
 		i++;
 	}
