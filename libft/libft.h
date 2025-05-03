@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/04/30 19:01:39 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/03 13:40:02 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,4 +121,6 @@ void	ft_lstdelone(t_cmdl *lst, void (*del)(char **));
 void	ft_lstclear(t_cmdl **lst, void (*del)(char **));
 void	ft_lstiter(t_cmdl *lst, void (*f)(void *));
 t_cmdl	*ft_lstmap(t_cmdl *lst, void *(*f)(void *), void (*del)(char **));
+int		ft_lstsize_env(t_envp *lst);
+
 #endif
