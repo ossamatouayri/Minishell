@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils1.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/02 20:49:58 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/03 15:04:15 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,7 +113,7 @@ int	is_place(t_cmdl **cmds)
 	{
 		if (node->next != NULL)
 		{
-			if (!is_valid_place_last(node->content[0]) && !is_valid_place_last(node->next->content[0]))
+			if (!is_valid_place_last(node->content[0]) && !is_valid_place_first(node->next->content[0]))
 			{
 				return (printf("syntax error near unexpected token `%s'\n", node->content[0]), 0);
 			}
@@ -355,10 +355,8 @@ void expand_values(char **content)
 
 void expands_commands(t_cmdl **cmds)
 {
-	int i;
 	t_cmdl *node;
 
-	i = 0;
 	node = *cmds;
 	while (node)
 	{
