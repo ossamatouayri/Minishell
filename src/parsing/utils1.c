@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils1.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/18 11:03:16 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/03 22:36:24 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -324,10 +324,10 @@ void expand_values(char **content)
 
 void expands_commands(t_cmdl **cmds)
 {
-	int i;
+	// int i;
 	t_cmdl *node;
 
-	i = 0;
+	// i = 0;
 	node = *cmds;
 	while (node)
 	{

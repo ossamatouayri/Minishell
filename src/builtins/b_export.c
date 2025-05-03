@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_export.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/03 17:41:45 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/03 22:38:06 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 
 int	is_printed(t_envp *node, t_envp *memory)
 {
+	if (!node || !memory)
+		return (0);
 	while (memory)
 	{
 		if (node->key == memory->key)
@@ -34,13 +36,13 @@ t_envp	*smallest_env(t_envp *env, t_envp **memory)
 	while (env)
 	{
 		difference = ft_strncmp(env->key, sml->key, ft_strlen(sml->key) + 1);
-		if (!is_printed(env) && difference < 0)
+		if (!is_printed(env, *memory) && difference < 0)
 		{
 			sml = env;
 		}
 		env = env->next;
 	}
-	if (!is_printed(sml))
+	if (!is_printed(sml, *memory))
 	{
 		ft_lstadd_back_v2(memory, ft_lstnew_v2(sml->key, NULL));
 		return (sml);
@@ -50,9 +52,20 @@ t_envp	*smallest_env(t_envp *env, t_envp **memory)
 
 void	print_export(void)
 {
-	t_envp	*printed;
+	t_envp	*node;
+	t_envp	*memory;
 
-
+	node = smallest_env(global_ob.list_envs, &memory);
+	while (node)
+	{
+		printf ("declare -x %s=", node->key);
+		if (!*node->value)
+			printf ("\"\"");
+		else if (node->value)
+			printf ("%s", node->value);
+		printf ("\n");
+		node = smallest_env(global_ob.list_envs, &memory);
+	}
 }
 
 void	b_export(char **args)
@@ -60,9 +73,7 @@ void	b_export(char **args)
 	if (args[0] == NULL)
 	{
 		print_export();
+		global_ob.exit_statu = 0;
 	}
-	else
-	{
-
-	}
+	global_ob.exit_statu = 1;
 }
