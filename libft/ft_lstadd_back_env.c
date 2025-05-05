@@ -1,24 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstlast_v2.c                                    :+:      :+:    :+:   */
+/*   ft_lstadd_back_env.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/16 18:25:43 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/16 18:26:19 by ostouayr         ###   ########.fr       */
+/*   Created: 2025/04/16 18:23:08 by ostouayr          #+#    #+#             */
+/*   Updated: 2025/04/16 18:33:42 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-t_envp	*ft_lstlast_v2(t_envp *lst)
+void	ft_lstadd_back_env(t_envp **lst, t_envp *new)
 {
-	if (!lst)
-		return (NULL);
-	while (lst->next)
+	t_envp	*last;
+
+	if (lst && new)
 	{
-		lst = lst->next;
+		if (!*lst)
+		{
+			*lst = new;
+			return ;
+		}
+		last = ft_lstlast_env(*lst);
+		last->next = new;
 	}
-	return (lst);
 }

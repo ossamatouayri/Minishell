@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/03 13:40:02 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/05 20:51:29 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,12 +25,11 @@ typedef enum e_type
 	e_or,
 	e_and,
 	e_pipe,
+	e_redirect,
+	e_file,
+	e_delemeter,
 	e_open,
 	e_close,
-	e_in,
-	e_out,
-	e_heredoc,
-	e_appand,
 	e_builtin,
 	e_cmd
 }	t_type;
@@ -46,10 +45,23 @@ typedef enum e_builtin_type
 	e_export
 }	t_builtin_type;
 
+typedef enum s_token_type
+{
+	e_in,
+	e_out,
+	e_appand,
+	e_filein,
+	e_fileout,
+	e_fileapp,
+	e_heredoc,
+	e_cmd_args
+}	t_token_type;
+
 typedef struct s_cmdl
 {
-	char			**content;
+	char 			**content;
 	t_type			type;
+	t_token_type	token_type;
 	t_builtin_type	builtin_type;
 	struct s_cmdl	*next;
 }	t_cmdl;
@@ -106,12 +118,13 @@ void	ft_putendl_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
 void	ft_free_matrix(char **matrix);
 
-t_envp	*ft_lstlast_v2(t_envp *lst);
-void	ft_lstclear_v2(t_envp **lst);
-void	ft_lstadd_back_v2(t_envp **lst, t_envp *new);
-t_envp	*ft_lstnew_v2(char *key, char *value);
-void complet_lstnew(t_cmdl **new, char **content);
-void	ft_lstdelone_v2(t_envp *lst);
+t_cmdl	*ft_lstnew_newlst(char **content, char *type);
+t_envp	*ft_lstlast_env(t_envp *lst);
+void	ft_lstclear_env(t_envp **lst);
+void	ft_lstadd_back_env(t_envp **lst, t_envp *new);
+t_envp	*ft_lstnew_env(char *key, char *value);
+void	complet_lstnew_lst(t_cmdl **new, char **content, char *type);
+void	ft_lstdelone_env(t_envp *lst);
 t_cmdl	*ft_lstnew(char **content);
 void	ft_lstadd_front(t_cmdl **lst, t_cmdl *new);
 int		ft_lstsize(t_cmdl *lst);

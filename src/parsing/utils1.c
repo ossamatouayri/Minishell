@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   utils1.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/03 22:36:24 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/05 20:52:30 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../../minishell.h"
 
 // void	handdle_builtins(char **cmd_args)
 // {
@@ -25,13 +25,7 @@
 // 	}
 // }
 
-void recreat_linked_list(t_cmdl **cmds, char *line, char **cmd_args)
-{
-	ft_lstclear(cmds, ft_free_matrix);
-	cmd_args = advanced_split(line, "&|()");
-	creat_linked_list(cmds, cmd_args, line, 0);
-}
-void creat_linked_list(t_cmdl **list,char **cmd_args,  char *line, int status)
+void creat_linked_list(t_cmdl **cmds, char **cmd_args, char *line)
 {
 	int i;
 	char **arr;
@@ -39,17 +33,55 @@ void creat_linked_list(t_cmdl **list,char **cmd_args,  char *line, int status)
 	int len;
 
 	i = 0;
-	if (status)
-		len = count_words(line , "&|<>()");
-	else
-		len = count_words(line , "&|()");
+	len = count_words(line ,"&|<>()");
 	while (i < len)
 	{
 		arr = ft_split_with_quotes(cmd_args[i], ' ');
 		if (*arr)
 		{
 			node = ft_lstnew(arr);
-			ft_lstadd_back(list, node);
+			ft_lstadd_back(cmds, node);
+		}
+		i++;
+	}
+}
+int check_redirections(char *content)
+{
+	if (!content)
+		return (0);
+	if (!ft_strncmp(content, ">", 2) || !ft_strncmp(content, ">>", 3) ||
+		!ft_strncmp(content, "<", 2) || !ft_strncmp(content, "<<", 3))
+		return (1);
+	return (0);
+}
+
+void recreat_linked_list(t_cmdl **cmds,char *line,  char **cmd_args)
+{
+	int i;
+	char **arr;
+	t_cmdl *node;
+	t_cmdl *tmp;
+	int len;
+
+	i = 0;
+	ft_lstclear(cmds, ft_free_matrix); // shall be removed and replaced by cmds = NULL
+	len = count_words(line , "&|<>()");
+	while (i < len)
+	{
+		arr = ft_split_with_quotes(cmd_args[i], ' ');
+		if (*arr)
+		{
+			if (i && check_redirections(cmd_args[i - 1]))
+				node = ft_lstnew_newlst(arr + 1, cmd_args[i - 1]);
+			else
+				node = ft_lstnew_newlst(arr, ".");
+			if (check_redirections(*arr))
+			{
+				arr = ft_split_with_quotes(cmd_args[i + 1], ' ');
+				tmp = ft_lstnew_newlst(arr, cmd_args[i]);
+				ft_lstadd_back(&node, tmp);
+			}
+			ft_lstadd_back(cmds, node);
 		}
 		i++;
 	}
@@ -82,7 +114,11 @@ int	is_place(t_cmdl **cmds)
 	{
 		if (node->next != NULL)
 		{
-			if (!is_valid_place_last(node->content[0]) && !is_valid_place_last(node->next->content[0]))
+			if (!is_valid_place_last(node->content[0]) && !is_valid_place_first(node->next->content[0]))
+			{
+				return (printf("syntax error near unexpected token `%s'\n", node->content[0]), 0);
+			}
+			else if (!is_valid_place_last(node->content[0]) && !is_valid_place_last(node->next->content[0]))
 			{
 				return (printf("syntax error near unexpected token `%s'\n", node->content[0]), 0);
 			}
@@ -147,7 +183,7 @@ int check_syntax_inside_parentheses(t_cmdl **cmds)
 				return (printf("syntax error near unexpected token `%s'\n", node->next->content[0]), 0);
 			else if (check_is_operator(node->content[0]) && !ft_strncmp(node->next->content[0], "(", 1) && \
 				ft_strncmp(node->content[0], "(", 1))
-				return (printf("syntax error near unexpected tokenn `%s'\n", node->content[0]), 0);
+				return (printf("syntax error near unexpected token `%s'\n", node->content[0]), 0);
 		}
 		node = node->next;
 	}
@@ -251,8 +287,8 @@ void creat_env(char **envp, t_envp **list_envs)
 	{
 		key = find_key(envp[i]);
 		value = find_value(envp[i]);
-		node = ft_lstnew_v2(key, value);
-		ft_lstadd_back_v2(list_envs, node);
+		node = ft_lstnew_env(key, value);
+		ft_lstadd_back_env(list_envs, node);
 		i++;
 	}
 }
@@ -324,10 +360,15 @@ void expand_values(char **content)
 
 void expands_commands(t_cmdl **cmds)
 {
+<<<<<<< HEAD
 	// int i;
 	t_cmdl *node;
 
 	// i = 0;
+=======
+	t_cmdl *node;
+
+>>>>>>> main
 	node = *cmds;
 	while (node)
 	{

@@ -6,11 +6,11 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 14:42:56 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/15 16:51:19 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/05 20:38:39 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../../minishell.h"
 
 int	count_words_with_quotes(char *s, char c)
 {

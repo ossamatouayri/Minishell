@@ -1,26 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstnew_v2.c                                     :+:      :+:    :+:   */
+/*   ft_lstclear_env.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/16 18:05:11 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/04/16 21:38:57 by ostouayr         ###   ########.fr       */
+/*   Created: 2024/11/06 18:37:59 by aabouriz          #+#    #+#             */
+/*   Updated: 2025/04/19 14:57:50 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-t_envp	*ft_lstnew_v2(char *key, char *value)
+void	ft_lstclear_env(t_envp **lst)
 {
-	t_envp	*new;
+	t_envp	*current;
+	t_envp	*tmp;
 
-	new = (t_envp *) malloc(sizeof(t_envp));
-	if (!new)
-		return (NULL);
-	new->key = key;
-	new->value = value;
-	new->next = NULL;
-	return (new);
+	if (!lst || !*lst)
+		return ;
+	current = *lst;
+	while (current)
+	{
+		tmp = current;
+		current = current->next;
+		ft_lstdelone_env(tmp);
+	}
+	*lst = NULL;
 }

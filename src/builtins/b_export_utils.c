@@ -67,8 +67,8 @@ void creat_export(char **envp, t_envp **list_envs)
 	{
 		key = find_key(envp[i]);
 		value = find_value(envp[i]);
-		node = ft_lstnew_v2(key, value);
-		ft_lstadd_back_v2(list_envs, node);
+		node = ft_lstnew_env(key, value);
+		ft_lstadd_back_env(list_envs, node);
 		i++;
 	}
 }

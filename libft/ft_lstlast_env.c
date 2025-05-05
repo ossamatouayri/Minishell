@@ -1,25 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstdelone_bonus_v2.c                            :+:      :+:    :+:   */
+/*   ft_lstlast_env.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/05 10:57:12 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/04/19 14:52:47 by aabouriz         ###   ########.fr       */
+/*   Created: 2025/04/16 18:25:43 by ostouayr          #+#    #+#             */
+/*   Updated: 2025/04/16 18:26:19 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_lstdelone_v2(t_envp *lst)
+t_envp	*ft_lstlast_env(t_envp *lst)
 {
-	if (lst)
+	if (!lst)
+		return (NULL);
+	while (lst->next)
 	{
-		free(lst->key);
-		lst->key = NULL;
-		free(lst->value);
-		lst->value = NULL;
-		free(lst);
+		lst = lst->next;
 	}
+	return (lst);
 }
