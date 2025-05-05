@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/03 21:00:56 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/05 21:03:42 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,24 +43,24 @@ int	main(int ac, char **av, char **envp)
 			if (cmds && check_syntax_error(&cmds, line))
 			{
 				recreat_linked_list(&cmds, line, cmd_args);
-				t_cmdl *node = cmds;
-				while (node)
-				{
-					int i = 0;
-					while (node->content[i])
-					{
-						printf("-%s- %u", node->content[i], node->type);
-						i++;
-					}
-					printf("\n");
-					node = node->next;
-				}
+				// t_cmdl *node = cmds;
+				// while (node)
+				// {
+				// 	int i = 0;
+				// 	while (node->content[i])
+				// 	{
+				// 		printf("-%s- %u", node->content[i], node->type);
+				// 		i++;
+				// 	}
+				// 	printf("\n");
+				// 	node = node->next;
+				// }
 				// expands_commands(&cmds);
 			}
 		}
-		// t_ex_tree *tree;
-		// tree = set_cmdl_in_tree(cmds);
-		// execute(tree);
+		t_ex_tree *tree;
+		tree = set_cmdl_in_tree(cmds);
+		execute(tree);
 		// handdle_builtins(cmds->content);
 		free(line);
 		// ft_lstclear(&cmds, ft_free_matrix);
