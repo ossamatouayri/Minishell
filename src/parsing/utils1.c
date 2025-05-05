@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/05 20:52:30 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/05 20:57:21 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -360,15 +360,8 @@ void expand_values(char **content)
 
 void expands_commands(t_cmdl **cmds)
 {
-<<<<<<< HEAD
-	// int i;
 	t_cmdl *node;
 
-	// i = 0;
-=======
-	t_cmdl *node;
-
->>>>>>> main
 	node = *cmds;
 	while (node)
 	{

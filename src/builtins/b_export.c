@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_export.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/03 22:38:06 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/05 20:56:09 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ t_envp	*smallest_env(t_envp *env, t_envp **memory)
 	}
 	if (!is_printed(sml, *memory))
 	{
-		ft_lstadd_back_v2(memory, ft_lstnew_v2(sml->key, NULL));
+		ft_lstadd_back_env(memory, ft_lstnew_env(sml->key, NULL));
 		return (sml);
 	}
 	return (NULL);
