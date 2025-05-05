@@ -6,15 +6,32 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 14:19:36 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/03 21:52:22 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/05 17:35:17 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void complet_lstnew_lst(t_cmdl **new, char **content)
+void complet_lstnew_lst(t_cmdl **new, char **content, char *type)
 {
-	if (!ft_strncmp(content[0], "&&", 3))
+	if (!ft_strncmp(type, "<", 2))
+	{
+		(*new)->type = e_file;
+		(*new)->token_type = e_filein;
+	}
+	else if(!ft_strncmp(type, ">", 2))
+	{
+		(*new)->type = e_file;
+		(*new)->token_type = e_fileout;
+	}
+	else if (!ft_strncmp(type, ">>", 3))
+	{
+		(*new)->type = e_file;
+		(*new)->token_type = e_appand;
+	}
+	else if (!ft_strncmp(type, "<<", 3))
+		(*new)->type = e_delemeter;
+	else if (!ft_strncmp(content[0], "&&", 3))
 		(*new)->type = e_and;
 	else if (!ft_strncmp(content[0], "||", 3))
 		(*new)->type = e_or;
@@ -59,10 +76,30 @@ void complet_lstnew_lst(t_cmdl **new, char **content)
 		(*new)->type = e_builtin;
 		(*new)->builtin_type = e_unset;
 	}
+	else if (!ft_strncmp(content[0], "<", 2))
+	{
+		(*new)->type = e_redirect;
+		(*new)->token_type = e_in;
+	}
+	else if (!ft_strncmp(content[0], ">", 2))
+	{
+		(*new)->type = e_redirect;
+		(*new)->token_type = e_out;
+	}
+	else if (!ft_strncmp(content[0], "<<", 3))
+	{
+		(*new)->type = e_redirect;
+		(*new)->token_type = e_heredoc;
+	}
+	else if (!ft_strncmp(content[0], ">>", 3))
+	{
+		(*new)->type = e_redirect;
+		(*new)->token_type = e_appand;
+	}
 	else
 		(*new)->type = e_cmd;
 }
-t_cmdl	*ft_lstnew_newlst(char **content)
+t_cmdl	*ft_lstnew_newlst(char **content, char *type)
 {
 	t_cmdl	*new;
 
@@ -73,6 +110,6 @@ t_cmdl	*ft_lstnew_newlst(char **content)
 		return (NULL);
 	new->content = content;
 	new->next = NULL;
-	complet_lstnew_lst(&new, content);
+	complet_lstnew_lst(&new, content, type);
 	return (new);
 }

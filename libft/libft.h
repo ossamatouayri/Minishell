@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/05 09:14:50 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/05 17:35:08 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,9 @@ typedef enum e_type
 	e_or,
 	e_and,
 	e_pipe,
+	e_redirect,
+	e_file,
+	e_delemeter,
 	e_open,
 	e_close,
 	e_builtin,
@@ -51,18 +54,17 @@ typedef enum s_token_type
 	e_fileout,
 	e_fileapp,
 	e_heredoc,
-	e_delemeter,
 	e_cmd_args
 }	t_token_type;
 
 typedef struct s_cmdl
 {
-	char 			**content; // < >
+	char 			**content;
 	t_type			type;
 	t_token_type	token_type;
 	t_builtin_type	builtin_type;
 	struct s_cmdl	*next;
-}	t_cmdl; // split by || && |
+}	t_cmdl;
 
 typedef struct s_ex_tree
 {
@@ -116,12 +118,12 @@ void	ft_putendl_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
 void	ft_free_matrix(char **matrix);
 
-t_cmdl	*ft_lstnew_newlst(char **content);
+t_cmdl	*ft_lstnew_newlst(char **content, char *type);
 t_envp	*ft_lstlast_env(t_envp *lst);
 void	ft_lstclear_env(t_envp **lst);
 void	ft_lstadd_back_env(t_envp **lst, t_envp *new);
 t_envp	*ft_lstnew_env(char *key, char *value);
-void complet_lstnew(t_cmdl **new, char **content);
+void	complet_lstnew_lst(t_cmdl **new, char **content, char *type);
 void	ft_lstdelone_env(t_envp *lst);
 t_cmdl	*ft_lstnew(char **content);
 void	ft_lstadd_front(t_cmdl **lst, t_cmdl *new);

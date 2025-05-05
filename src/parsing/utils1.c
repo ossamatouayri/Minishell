@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   utils1.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/03 15:04:15 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/05 20:38:30 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../../minishell.h"
 
 // void	handdle_builtins(char **cmd_args)
 // {
@@ -54,6 +54,7 @@ int check_redirections(char *content)
 		return (1);
 	return (0);
 }
+
 void recreat_linked_list(t_cmdl **cmds,char *line,  char **cmd_args)
 {
 	int i;
@@ -71,13 +72,13 @@ void recreat_linked_list(t_cmdl **cmds,char *line,  char **cmd_args)
 		if (*arr)
 		{
 			if (i && check_redirections(cmd_args[i - 1]))
-				node = ft_lstnew_newlst(arr + 1);
+				node = ft_lstnew_newlst(arr + 1, cmd_args[i - 1]);
 			else
-				node = ft_lstnew_newlst(arr);
+				node = ft_lstnew_newlst(arr, ".");
 			if (check_redirections(*arr))
 			{
 				arr = ft_split_with_quotes(cmd_args[i + 1], ' ');
-				tmp = ft_lstnew_newlst(arr);
+				tmp = ft_lstnew_newlst(arr, cmd_args[i]);
 				ft_lstadd_back(&node, tmp);
 			}
 			ft_lstadd_back(cmds, node);
@@ -114,6 +115,10 @@ int	is_place(t_cmdl **cmds)
 		if (node->next != NULL)
 		{
 			if (!is_valid_place_last(node->content[0]) && !is_valid_place_first(node->next->content[0]))
+			{
+				return (printf("syntax error near unexpected token `%s'\n", node->content[0]), 0);
+			}
+			else if (!is_valid_place_last(node->content[0]) && !is_valid_place_last(node->next->content[0]))
 			{
 				return (printf("syntax error near unexpected token `%s'\n", node->content[0]), 0);
 			}
@@ -178,7 +183,7 @@ int check_syntax_inside_parentheses(t_cmdl **cmds)
 				return (printf("syntax error near unexpected token `%s'\n", node->next->content[0]), 0);
 			else if (check_is_operator(node->content[0]) && !ft_strncmp(node->next->content[0], "(", 1) && \
 				ft_strncmp(node->content[0], "(", 1))
-				return (printf("syntax error near unexpected tokenn `%s'\n", node->content[0]), 0);
+				return (printf("syntax error near unexpected token `%s'\n", node->content[0]), 0);
 		}
 		node = node->next;
 	}

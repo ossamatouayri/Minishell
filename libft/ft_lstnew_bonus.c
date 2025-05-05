@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstnew_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/05 10:57:24 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/01 10:17:06 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/05 14:29:40 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,6 @@ t_cmdl	*ft_lstnew(char **content)
 	if (!new)
 		return (NULL);
 	new->content = content;
-	complet_lstnew(&new, content);
 	new->next = NULL;
 	return (new);
 }
