@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils1.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/05 20:57:21 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/06 18:58:37 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,11 +54,39 @@ int check_redirections(char *content)
 		return (1);
 	return (0);
 }
+char *ft_join_all(char **arr)
+{
+	int i;
+	char *join;
 
+	i = 0;
+	while (arr[i])
+	{
+		join = ft_strjoin(join, arr[i]);
+		if (arr[i + 1])
+			join = ft_strjoin(join " ");
+		i++;
+	}
+	return (join);
+}
+void search_command_components(char **cmds)
+{
+	int i;
+
+	i = 0;
+	while (cmds[i])
+	{
+		if (check_redirections(cmds[i]))
+		{
+			
+		}
+	}
+}
 void recreat_linked_list(t_cmdl **cmds,char *line,  char **cmd_args)
 {
 	int i;
 	char **arr;
+	char *join_all;
 	t_cmdl *node;
 	t_cmdl *tmp;
 	int len;
@@ -72,7 +100,7 @@ void recreat_linked_list(t_cmdl **cmds,char *line,  char **cmd_args)
 		if (*arr)
 		{
 			if (i && check_redirections(cmd_args[i - 1]))
-				node = ft_lstnew_newlst(arr + 1, cmd_args[i - 1]);
+				node = ft_lstnew_newlst(arr + 1, cmd_args[i]);
 			else
 				node = ft_lstnew_newlst(arr, ".");
 			if (check_redirections(*arr))
