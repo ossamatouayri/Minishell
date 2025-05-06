@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 07:03:23 by aabouriz          #+#    #+#             */
-/*   Updated: 2024/11/08 09:32:01 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/06 17:59:29 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	ft_isalnum(int c)
 {
-	if (ft_isalpha (c) || ft_isdigit (c))
+	if (ft_isalpha (c) || ft_isdigit (c) || c == '_')
 		return (c);
 	return (0);
 }
