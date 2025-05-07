@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/06 17:54:39 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/07 10:54:35 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,11 +63,14 @@ void	print_export(void)
 	node = smallest_env(global_ob.list_envs, &memory);
 	while (node)
 	{
-		printf ("declare -x %s=", node->key);
-		if (!*node->value)
-			printf ("\"\"");
-		else if (node->value)
-			printf ("%s", node->value);
+		printf ("declare -x %s", node->key);
+		if (node->value)
+		{
+			if (!*node->value)
+				printf ("=\"\"");
+			else
+				printf ("=%s", node->value);
+		}
 		printf ("\n");
 		node = smallest_env(global_ob.list_envs, &memory);
 	}
@@ -77,7 +80,7 @@ void	b_export(char **args)
 {
 	int	iter;
 
-	iter = 1;
+	iter = 0;
 	global_ob.exit_statu = 0;
 	if (args[0] == NULL)
 	{
@@ -85,9 +88,10 @@ void	b_export(char **args)
 	}
 	else
 	{
-		while (args[1])
+		while (args[iter])
 		{
-			update_env();
+			update_env(args[iter]);
+			printf ("hi\n");
 			iter++;
 		}
 	}

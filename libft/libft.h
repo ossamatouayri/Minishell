@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/06 18:10:06 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/07 09:27:01 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -137,5 +137,6 @@ t_cmdl	*ft_lstmap(t_cmdl *lst, void *(*f)(void *), void (*del)(char **));
 int		ft_lstsize_env(t_envp *lst);
 size_t	ft_strlento(const char *s, char to);
 int		ft_str_isalnum(char *s, int len);
+char	*ft_strndup(const char *s1, size_t len);
 
 #endif

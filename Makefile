@@ -6,7 +6,7 @@
 #    By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/05/06 13:33:22 by aabouriz         ###   ########.fr        #
+#    Updated: 2025/05/07 10:00:39 by aabouriz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,7 +24,7 @@ EXECUTION_DIR   = ./src/execution
 SRCS        = main.c   $(PARSER_DIR)/utils.c $(PARSER_DIR)/utils1.c $(PARSER_DIR)/utils2.c \
 						$(BUILTINS_DIR)/b_echo.c $(BUILTINS_DIR)/b_exit.c $(BUILTINS_DIR)/b_cd.c \
 						$(BUILTINS_DIR)/b_env.c $(BUILTINS_DIR)/b_pwd.c $(BUILTINS_DIR)/b_unset.c \
-						$(BUILTINS_DIR)/b_export.c $(BUILTINS_DIR)/get_env_value.c \
+						$(BUILTINS_DIR)/b_export.c $(BUILTINS_DIR)/b_export_utils.c $(BUILTINS_DIR)/get_env_value.c \
 						$(EXECUTION_DIR)/tree_charger.c $(EXECUTION_DIR)/execute.c
 OBJS        = $(SRCS:.c=.o)
 

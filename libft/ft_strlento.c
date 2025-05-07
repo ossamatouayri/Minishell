@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 07:15:01 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/06 17:03:09 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/07 10:08:37 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,5 +21,8 @@ size_t	ft_strlento(const char *s, char to)
 	len = 0;
 	while (s[len] && s[len] != to)
 		len++;
-	return (-1);
+	if (!s[len])
+		return (-1);
+	else
+		return (len);
 }

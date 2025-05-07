@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/01 09:36:28 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/07 10:00:14 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,5 +71,6 @@ void	expands_commands(t_cmdl **cmds);
 
 t_ex_tree	*set_cmdl_in_tree(t_cmdl *cmdl);
 int			execute(t_ex_tree *tree);
+void		update_env(char *arg);
 
 #endif
