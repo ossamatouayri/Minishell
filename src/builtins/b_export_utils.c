@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/07 10:53:14 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/07 12:09:24 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,6 @@ void	update_env(char *arg)
 			return ;
 		}
 		key = ft_strdup(arg);
-		printf ("-> %s\n", key);
 		node = get_env_node(key);
 		if (!node)
 			ft_lstadd_back_env(&global_ob.list_envs, ft_lstnew_env(key, NULL));
