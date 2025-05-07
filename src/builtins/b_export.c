@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/07 12:14:49 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/07 14:13:05 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,15 +35,16 @@ t_envp	*smallest_env(t_envp *env, t_envp **memory)
 
 	if (!env)
 		return (NULL);
+	while (env && is_printed(env, memory))
+		env = env->next;
+	if (!env)
+		return (NULL);
 	sml = env;
 	while (env)
 	{
 		difference = ft_strncmp(env->key, sml->key, ft_strlen(sml->key) + 1);
 		if (!is_printed(env, memory) && difference < 0)
-		{
-			printf ("-> %s\n", env->key);
 			sml = env;
-		}
 		env = env->next;
 	}
 	if (!is_printed(sml, memory))
