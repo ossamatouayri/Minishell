@@ -1,0 +1,103 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils5.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/07 14:23:04 by ostouayr          #+#    #+#             */
+/*   Updated: 2025/05/07 14:23:15 by ostouayr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../minishell.h"
+
+int check_syntax_inside_parentheses(t_cmdl **cmds)
+{
+	t_cmdl *node;
+
+	node = *cmds;
+	while (node)
+	{
+		if (node->next)
+		{
+			if (!ft_strncmp(node->content[0], "(", 1) && !check_is_operator(node->next->content[0]) && \
+				ft_strncmp(node->next->content[0], "(", 1))
+				return (printf("syntax error near unexpected token `%s'\n", node->next->content[0]), 0);
+			else if (!check_is_operator(node->content[0]) && !ft_strncmp(node->next->content[0], ")", 1))
+				return (printf("syntax error near unexpected token `%s'\n", node->next->content[0]), 0);
+			else if (!ft_strncmp(node->content[0], "(", 1) && !ft_strncmp(node->next->content[0], ")", 1))
+				return (printf("syntax error near unexpected token `%s'\n", node->next->content[0]), 0);
+			else if (!ft_strncmp(node->content[0], ")", 1) && check_is_operator(node->next->content[0]) &&\
+				 ft_strncmp(node->next->content[0], ")", 1))
+				return (printf("syntax error near unexpected token `%s'\n", node->next->content[0]), 0);
+			else if (check_is_operator(node->content[0]) && !ft_strncmp(node->next->content[0], "(", 1) && \
+				ft_strncmp(node->content[0], "(", 1))
+				return (printf("syntax error near unexpected token `%s'\n", node->content[0]), 0);
+		}
+		node = node->next;
+	}
+	return (1);
+}
+
+int check_syntax_error(t_cmdl **cmds, char *line)
+{
+	if(!check_for_unclosed_quote(line))
+		return (0);
+	else if (!is_place(cmds))
+		return (0);
+	else if (!check_syntax_inside_parentheses(cmds))
+		return (0);
+	else if (!check_closed_parentheses(cmds))
+		return (0);
+	return (1);
+}
+int check_for_unclosed_quote(char *str)
+{
+	int i;
+	char quote;
+
+	i = 0;
+	while (str[i] != '\0')
+	{
+		if (str[i] == '"' || str[i] == '\'')
+		{
+			quote = str[i];
+			i++;
+			while (str[i] && str[i] != quote)
+				i++;
+			if(str[i] != quote)
+				return (printf("syntax error near unexpected token `%c'\n", quote), 0);
+		}
+		i++;
+	}
+	return (1);
+}
+int len_to_equal(char *envp)
+{
+	int i;
+
+	i = 0;
+	while (envp[i] && envp[i] != '=')
+		i++;
+	return (i);
+}
+char *find_key(char *envp)
+{
+	int i;
+	int len;
+	char *key;
+
+	i = 0;
+	len  = len_to_equal(envp);
+	key = malloc(len + 1);
+	if (!key)
+		return (NULL);
+	while (i < len)
+	{
+		key[i] = envp[i];
+		i++;
+	}
+	key[i] = '\0';
+	return (key);
+}

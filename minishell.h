@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/01 09:36:28 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/07 15:09:40 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,17 @@ int		check_for_unclosed_quote(char *str);
 void	creat_env(char **envp, t_envp **list_envs);
 int		check_expand(char **content);
 void	expands_commands(t_cmdl **cmds);
+
+int check_is_operator(char *operator);
+int	is_place(t_cmdl **cmds);
+int check_for_unclosed_quote(char *str);
+char *find_value(char *env);
+int len_to_dollar(char *str);
+int len_to_equal(char *envp);
+char *find_key(char *envp);
+void complete_split(char **result, char *str, char *charset);
+char	*ft_strncpy(char *dest, char *src,int n);
+int check_closed_parentheses(t_cmdl **cmds);
 
 // this for execution part
 

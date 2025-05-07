@@ -6,7 +6,7 @@
 #    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/05/05 20:40:12 by ostouayr         ###   ########.fr        #
+#    Updated: 2025/05/07 14:32:32 by ostouayr         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,6 +22,8 @@ EXECUTION_DIR   = ./src/execution
 
 # Files and objects
 SRCS        = main.c   $(PARSER_DIR)/utils.c $(PARSER_DIR)/utils1.c $(PARSER_DIR)/utils2.c \
+						$(PARSER_DIR)/utils3.c $(PARSER_DIR)/utils4.c $(PARSER_DIR)/utils5.c \
+						$(PARSER_DIR)/utils6.c $(PARSER_DIR)/utils7.c \
 						$(BUILTINS_DIR)/b_echo.c $(BUILTINS_DIR)/b_exit.c $(BUILTINS_DIR)/b_cd.c \
 						$(BUILTINS_DIR)/b_env.c $(BUILTINS_DIR)/b_pwd.c $(BUILTINS_DIR)/b_unset.c \
 						$(BUILTINS_DIR)/b_export.c $(BUILTINS_DIR)/get_env_value.c \
