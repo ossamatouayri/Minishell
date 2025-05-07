@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/02 15:25:00 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/07 18:34:37 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,10 @@ int	execute(t_ex_tree *tree)
 	else if (tree->cmdl->type == e_builtin)
 	{
 		return (execute_builtin(tree->cmdl));
+	}
+	else
+	{
+		
 	}
 	return (1);
 }
