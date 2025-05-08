@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/07 18:34:37 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/08 09:28:59 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,20 @@ int	execute_builtin(t_cmdl *cmdl)
 	return (0);
 }
 
+int	run_cmd(char **cmd_args)
+{
+	int		pid;
+	char	*cmd;
+
+	pid = fork();
+	cmd = validate_cmd(cmd_args[0], env);
+	if (execve(cmd, cmd_args, env) == -1)
+	{
+		free(cmd);
+		error("Error: can't run command", 126);
+	}
+}
+
 int	execute(t_ex_tree *tree)
 {
 	if (tree->cmdl->type == e_and)
@@ -70,9 +84,9 @@ int	execute(t_ex_tree *tree)
 	{
 		return (execute_builtin(tree->cmdl));
 	}
-	else
+	else if (tree->cmdl->type == e_cmd)
 	{
-		
+		return (run_cmd(tree->cmdl->content));
 	}
 	return (1);
 }
