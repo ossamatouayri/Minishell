@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/08 18:25:31 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/08 19:10:45 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,6 @@ void	run_cmd(char **cmd_args, t_pid **pids)
 		{
 			// free(cmd);
 			ft_error("Error: can't run command", 126);
-			exit (126);
 		}
 	}
 	ft_lstadd_back_pid(pids, ft_lstnew_pid(pid));

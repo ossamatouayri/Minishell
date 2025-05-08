@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/08 15:52:38 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/08 16:00:13 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/08 19:11:30 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	ft_lstwait_pid(t_pid *lst, int *stat)
 {
 	if (!lst)
 		return ;
-	while (lst->next)
+	while (lst)
 	{
 		waitpid (lst->pid, stat, 0);
 		lst = lst->next;
