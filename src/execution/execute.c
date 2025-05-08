@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/08 16:07:02 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/08 18:25:31 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ void	run_cmd(char **cmd_args, t_pid **pids)
 		if (execve(cmd, cmd_args, NULL) == -1)
 		{
 			// free(cmd);
-			error("Error: can't run command", 126);
+			ft_error("Error: can't run command", 126);
 			exit (126);
 		}
 	}
@@ -95,7 +95,8 @@ int	execute(t_ex_tree *tree)
 	{
 		pids = NULL;
 		run_cmd(tree->cmdl->content, &pids);
-		return (global_ob.exit_statu);
+		ft_lstwait_pid(pids, &global_ob.exit_statu);
+		return (WEXITSTATUS (global_ob.exit_statu));
 	}
 	return (1);
 }

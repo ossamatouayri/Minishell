@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/08 16:03:55 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/08 16:49:35 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -149,5 +149,6 @@ void	ft_error(char *error, int statu);
 t_pid	*ft_lstnew_pid(int pid);
 t_pid	*ft_lstlast_pid(t_pid *lst);
 void	ft_lstadd_back_pid(t_pid **lst, t_pid *new);
+void	ft_lstwait_pid(t_pid *lst, int *stat);
 
 #endif
