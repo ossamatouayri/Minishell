@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/08 09:28:59 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/08 16:07:02 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,22 +52,29 @@ int	execute_builtin(t_cmdl *cmdl)
 	return (0);
 }
 
-int	run_cmd(char **cmd_args)
+void	run_cmd(char **cmd_args, t_pid **pids)
 {
 	int		pid;
 	char	*cmd;
 
 	pid = fork();
-	cmd = validate_cmd(cmd_args[0], env);
-	if (execve(cmd, cmd_args, env) == -1)
+	if (pid == 0)
 	{
-		free(cmd);
-		error("Error: can't run command", 126);
+		cmd = validate_cmd(cmd_args[0]);
+		if (execve(cmd, cmd_args, NULL) == -1)
+		{
+			// free(cmd);
+			error("Error: can't run command", 126);
+			exit (126);
+		}
 	}
+	ft_lstadd_back_pid(pids, ft_lstnew_pid(pid));
 }
 
 int	execute(t_ex_tree *tree)
 {
+	t_pid	*pids;
+
 	if (tree->cmdl->type == e_and)
 	{
 		return (!(!execute(tree->left) && !execute(tree->right)));
@@ -86,7 +93,9 @@ int	execute(t_ex_tree *tree)
 	}
 	else if (tree->cmdl->type == e_cmd)
 	{
-		return (run_cmd(tree->cmdl->content));
+		pids = NULL;
+		run_cmd(tree->cmdl->content, &pids);
+		return (global_ob.exit_statu);
 	}
 	return (1);
 }

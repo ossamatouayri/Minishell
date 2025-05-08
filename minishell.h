@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/07 10:00:14 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/08 15:57:46 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,6 @@
 # define FALSE 0
 # define EQUAL 0
 
-# include <unistd.h>
-# include <stdio.h>
-# include <stdlib.h>
-# include <fcntl.h>
-# include <stdio.h>
 # include <readline/readline.h>
 # include <readline/history.h>
 # include "libft/libft.h"
@@ -72,5 +67,7 @@ void	expands_commands(t_cmdl **cmds);
 t_ex_tree	*set_cmdl_in_tree(t_cmdl *cmdl);
 int			execute(t_ex_tree *tree);
 void		update_env(char *arg);
+char		*validate_cmd(char *cmd);
+char		*get_absolute_path(char *path, char *cmd);
 
 #endif

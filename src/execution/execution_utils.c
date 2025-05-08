@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/08 10:11:56 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/08 14:49:42 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,9 +32,11 @@ char	*validate_cmd(char *cmd)
 	char	*absolute_path;
 
 	ret = -1;
-	paths_line = get_paths_line(env);
+	paths_line = get_env_value("PATH");
 	paths = ft_split(paths_line, ':');
 	index = 0;
+	absolute_path = cmd;
+	ret = access(cmd, F_OK);
 	while (ret == -1 && paths[index] != NULL)
 	{
 		absolute_path = get_absolute_path(paths[index], cmd);
@@ -45,6 +47,6 @@ char	*validate_cmd(char *cmd)
 	}
 	// free_splited(paths);
 	if (ret == -1)
-		error("Error: program not found", 127);
+		ft_error("Error: program not found", 127); // free all
 	return (absolute_path);
 }
