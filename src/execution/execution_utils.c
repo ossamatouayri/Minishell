@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/08 14:49:42 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/08 21:01:11 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,4 +49,25 @@ char	*validate_cmd(char *cmd)
 	if (ret == -1)
 		ft_error("Error: program not found", 127); // free all
 	return (absolute_path);
+}
+
+char	**creat_2d_env(t_envp *lst)
+{
+	char	**env;
+	int		idx;
+	int		size;
+	char	*var;
+
+	size = ft_lstsize_env(global_ob.list_envs);
+	env = (char **)malloc((size + 1) * 8);
+	idx = 0;
+	while (lst)
+	{
+		var = ft_strjoin(lst->key, "=");
+		env[idx] = ft_strjoin(var, lst->value);
+		lst = lst->next;
+		idx++;
+	}
+	env[idx] = NULL;
+	return (env);
 }

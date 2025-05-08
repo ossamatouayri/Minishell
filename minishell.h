@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/08 15:57:46 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/08 21:03:33 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,5 +69,6 @@ int			execute(t_ex_tree *tree);
 void		update_env(char *arg);
 char		*validate_cmd(char *cmd);
 char		*get_absolute_path(char *path, char *cmd);
+char		**creat_2d_env(t_envp *lst);
 
 #endif
