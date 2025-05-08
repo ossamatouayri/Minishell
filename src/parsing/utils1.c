@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/07 14:47:24 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/07 20:08:41 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,4 +104,5 @@ void recreat_linked_list(t_cmdl **cmds,char *line,  char **cmd_args)
 		}
 		i++;
 	}
+	transform_linked_list(cmds);
 }
