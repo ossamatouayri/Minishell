@@ -6,69 +6,68 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/04/28 18:54:46 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/07 12:09:24 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-char *find_key(char *envp)
+void	update_env(char *arg)
 {
-	int i;
-	int len;
-	char *key;
+	int	len_to_plus;
+	int	len_to_equal;
+	t_envp	*node;
+	char	*key;
 
-	i = 0;
-	len  = len_to_equal(envp);
-	key = malloc(len + 1);
-	if (!key)
-		return (NULL);
-	while (i < len)
+	if (!ft_isalnum(arg[0]) || ft_isdigit(arg[0]))
 	{
-		key[i] = envp[i];
-		i++;
+		ft_putendl_fd("Error: export: non valid identifier", 2);
+		global_ob.exit_statu = 1;
+		return ;
 	}
-	key[i] = '\0';
-	return (key);
-}
-
-char *find_value(char *env)
-{
-	int i;
-	char *value;
-	int len;
-
-	i = 0;
-	env = env + len_to_equal(env);
-	if (*env && *env == '=')
-		env = env + 1;
-	len = ft_strlen(env);
-	value = malloc(len + 1);
-	if (!value)
-		return (NULL);
-	while (i < len)
+	len_to_plus = ft_strlento(arg, '+');
+	len_to_equal = ft_strlento(arg, '=');
+	if (len_to_plus != -1)
 	{
-		value[i] = env[i];
-		i++;
+		if (!ft_str_isalnum(arg, len_to_plus) || arg[len_to_plus + 1] != '=')
+		{
+			ft_putendl_fd("Error: export: non valid identifier", 2);
+			global_ob.exit_statu = 1;
+			return ;
+		}
+		key = ft_strndup(arg, len_to_plus);
+		node = get_env_node(key);
+		if (!node)
+			ft_lstadd_back_env(&global_ob.list_envs, ft_lstnew_env(key, arg + len_to_equal + 1));
+		else
+			node->value = ft_strjoin(node->value, arg + len_to_equal + 1);
 	}
-	value[i] = '\0';
-	return (value);
-}
-
-void creat_export(char **envp, t_envp **list_envs)
-{
-	int i;
-	t_envp *node;
-	char *key;
-	char *value;
-
-	i = 0;
-	while (envp[i])
+	else if (len_to_equal != -1)
 	{
-		key = find_key(envp[i]);
-		value = find_value(envp[i]);
-		node = ft_lstnew_env(key, value);
-		ft_lstadd_back_env(list_envs, node);
-		i++;
+		if (!ft_str_isalnum(arg, len_to_equal))
+		{
+			ft_putendl_fd("Error: export: non valid identifier", 2);
+			global_ob.exit_statu = 1;
+			return ;
+		}
+		key = ft_strndup(arg, len_to_equal);
+		node = get_env_node(key);
+		if (!node)
+			ft_lstadd_back_env(&global_ob.list_envs, ft_lstnew_env(ft_strndup(arg, len_to_equal), arg + len_to_equal + 1));
+		else
+			node->value = ft_strdup(arg + len_to_equal + 1);
+	}
+	else
+	{
+		if (!ft_str_isalnum(arg, ft_strlen(arg)))
+		{
+			ft_putendl_fd("Error: export: non valid identifier", 2);
+			global_ob.exit_statu = 1;
+			return ;
+		}
+		key = ft_strdup(arg);
+		node = get_env_node(key);
+		if (!node)
+			ft_lstadd_back_env(&global_ob.list_envs, ft_lstnew_env(key, NULL));
 	}
 }

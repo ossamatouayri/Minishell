@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
+#    By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/05/07 14:32:32 by ostouayr         ###   ########.fr        #
+#    Updated: 2025/05/09 17:52:42 by aabouriz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,8 +26,8 @@ SRCS        = main.c   $(PARSER_DIR)/utils.c $(PARSER_DIR)/utils1.c $(PARSER_DIR
 						$(PARSER_DIR)/utils6.c $(PARSER_DIR)/utils7.c \
 						$(BUILTINS_DIR)/b_echo.c $(BUILTINS_DIR)/b_exit.c $(BUILTINS_DIR)/b_cd.c \
 						$(BUILTINS_DIR)/b_env.c $(BUILTINS_DIR)/b_pwd.c $(BUILTINS_DIR)/b_unset.c \
-						$(BUILTINS_DIR)/b_export.c $(BUILTINS_DIR)/get_env_value.c \
-						$(EXECUTION_DIR)/tree_charger.c $(EXECUTION_DIR)/execute.c
+						$(BUILTINS_DIR)/b_export.c $(BUILTINS_DIR)/b_export_utils.c $(BUILTINS_DIR)/get_env_value.c \
+						$(EXECUTION_DIR)/tree_charger.c $(EXECUTION_DIR)/execute.c $(EXECUTION_DIR)/execution_utils.c
 OBJS        = $(SRCS:.c=.o)
 
 # Libraries
@@ -61,7 +61,11 @@ fclean: clean
 
 re: fclean all
 
-easy:re
+run:re
 	make clean
 	clear
 	@./minishell
+
+easy:re
+	make clean
+	clear

@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/05 20:51:29 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/09 14:26:37 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # include <stdio.h>
 # include <fcntl.h>
 # include <string.h>
+# include <sys/wait.h>
 
 # define NOT_FOUND -1
 
@@ -66,6 +67,13 @@ typedef struct s_cmdl
 	struct s_cmdl	*next;
 }	t_cmdl;
 
+typedef struct s_pipe
+{
+	int fd_read;
+	int fd_write;
+	struct s_pipe *next;
+} t_pipe;
+
 typedef struct s_ex_tree
 {
 	t_cmdl				*cmdl;
@@ -75,10 +83,22 @@ typedef struct s_ex_tree
 
 typedef struct s_envp
 {
-	char *key;
-	char *value;
-	struct s_envp *next;
+	char			*key;
+	char			*value;
+	struct s_envp	*next;
 }	t_envp;
+
+typedef struct s_pid
+{
+	int				pid;
+	struct s_pid	*next;
+}	t_pid;
+
+typedef struct s_heap
+{
+	void			*ptr;
+	struct s_heap	*next;
+}	t_heap;
 
 extern t_envp env;
 
@@ -135,5 +155,13 @@ void	ft_lstclear(t_cmdl **lst, void (*del)(char **));
 void	ft_lstiter(t_cmdl *lst, void (*f)(void *));
 t_cmdl	*ft_lstmap(t_cmdl *lst, void *(*f)(void *), void (*del)(char **));
 int		ft_lstsize_env(t_envp *lst);
+size_t	ft_strlento(const char *s, char to);
+int		ft_str_isalnum(char *s, int len);
+char	*ft_strndup(const char *s1, size_t len);
+void	ft_error(char *error, int statu);
+t_pid	*ft_lstnew_pid(int pid);
+t_pid	*ft_lstlast_pid(t_pid *lst);
+void	ft_lstadd_back_pid(t_pid **lst, t_pid *new);
+void	ft_lstwait_pid(t_pid *lst, int *stat);
 
 #endif
