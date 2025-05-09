@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils7.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:28:24 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/09 14:45:53 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/09 18:18:11 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,7 +107,7 @@ void transform_linked_list(t_cmdl **cmds)
 			tmp = node->next;
 			save->content = join_array(save->content, tmp->content);
 			node->next = tmp->next;
-			free(tmp);
+			// free(tmp);
 		}
 		else if (node->next && (node->type == e_cmd || node->type == e_builtin) && node->next->type == e_redirect)
 		{

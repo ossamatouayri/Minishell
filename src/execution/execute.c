@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/09 10:01:51 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/09 18:12:49 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,8 @@ int	execute(t_ex_tree *tree)
 		pids = NULL;
 		run_cmd(tree->cmdl->content, &pids);
 		ft_lstwait_pid(pids, &global_ob.exit_statu);
-		return (WEXITSTATUS (global_ob.exit_statu));
+		global_ob.exit_statu = WEXITSTATUS (global_ob.exit_statu);
+		return (global_ob.exit_statu);
 	}
 	return (1);
 }
