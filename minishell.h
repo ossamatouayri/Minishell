@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/08 11:35:40 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/09 14:19:46 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,8 +76,11 @@ int len_to_equal(char *envp);
 char *find_key(char *envp);
 void complete_split(char **result, char *str, char *charset);
 char	*ft_strncpy(char *dest, char *src,int n);
-int check_closed_parentheses(t_cmdl **cmds);
+int	check_closed_parentheses(t_cmdl **cmds);
 int check_redirections(char *content);
+void	transform_linked_list(t_cmdl **cmds);
+char **join_array(char **cmd, char **options);
+int count_array_legnth(char **arr);
 
 // this for execution part
 

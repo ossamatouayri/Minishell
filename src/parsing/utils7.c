@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:28:24 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/08 21:43:54 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/09 14:45:53 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,21 +54,65 @@ int is_operator_for_options(char *cmd)
 	return (0);
 }
 
+int count_array_length(char **arr)
+{
+	int i;
+
+	i = 0;
+	while (arr[i])
+		i++;
+	return (i);
+}
+
+char **join_array(char **cmd, char **options)
+{
+	char **command;
+	int i;
+	int size1;
+	int j;
+	int size2;
+
+	size1 = count_array_length(cmd);
+	size2 = count_array_length(options);
+	command = malloc((size1 + size2 + 1) * sizeof(char *));
+	if (!command)
+		return (NULL);
+	i = 0;
+	while (i < size1)
+	{
+		command[i] = cmd[i];
+		i++;
+	}
+	j = 0;
+	while (j < size2)
+	{
+		command[i] = options[j];
+		j++;
+		i++;
+	}
+	command[i] =  NULL;
+	return (command);
+}
 void transform_linked_list(t_cmdl **cmds)
 {
-	t_cmdl **node;
+	t_cmdl *node;
 	t_cmdl *tmp;
+	t_cmdl *save;
 
-	node = cmds;
-	while (*node)
+	node = *cmds;
+	while (node)
 	{
-		if (check_redirections((*node)->next->content[0]))
-			tmp = *node;
-		if (check_redirections((*node)->content[0]) && !check_redirections((*node)->next->next->content[0]))
+		if (node->next && node->type == e_file && (node->next->type == e_cmd || node->next->type == e_builtin))
 		{
-			tmp->content = add_to_array(tmp->content, (*node)->next->next->content);
-			(*node)->next = (*node)->next->next;
-
+			tmp = node->next;
+			save->content = join_array(save->content, tmp->content);
+			node->next = tmp->next;
+			free(tmp);
 		}
+		else if (node->next && (node->type == e_cmd || node->type == e_builtin) && node->next->type == e_redirect)
+		{
+			save = node;
+		}
+		node = node->next;
 	}
 }
