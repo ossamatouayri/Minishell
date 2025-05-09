@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:27:21 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/09 19:50:24 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/09 21:11:37 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ char *find_value(char *env)
 	if (*env && *env == '=')
 		env = env + 1;
 	len = ft_strlen(env);
-	value = ft_malloc(len + 1);
+	value = malloc(len + 1);
 	if (!value)
 		return (NULL);
 	while (i < len)

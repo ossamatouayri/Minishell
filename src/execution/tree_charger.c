@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/09 19:35:42 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/09 20:54:49 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,12 +85,10 @@ t_halfs	divide_cmdl(t_cmdl *cmdl, t_ex_tree *tree, int *found)
 	{
 		cmdl = saver;
 		halfs.right_half = ft_lstnew_tree(tree->cmdl->next);
-
 		halfs.left_half = ft_lstnew_tree(cmdl);
 		while (cmdl->next != tree->cmdl)
 			cmdl = cmdl->next;
 		cmdl->next = NULL;
-
 	}
 	return (halfs);
 }
