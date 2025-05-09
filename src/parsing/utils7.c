@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:28:24 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/09 18:18:11 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/09 19:35:42 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void expand_values(char **content)
 	while (content[i])
 	{
 		len = len_to_dollar(content[i]);
-		join = malloc(len);
+		join = ft_malloc(len);
 		ft_strncpy(join, content[i], len);
 		i++;
 	}
@@ -74,7 +74,7 @@ char **join_array(char **cmd, char **options)
 
 	size1 = count_array_length(cmd);
 	size2 = count_array_length(options);
-	command = malloc((size1 + size2 + 1) * sizeof(char *));
+	command = ft_malloc((size1 + size2 + 1) * sizeof(char *));
 	if (!command)
 		return (NULL);
 	i = 0;

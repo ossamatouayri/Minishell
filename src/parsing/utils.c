@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:31:33 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/09 17:29:47 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/09 19:35:42 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,7 @@ char	*copy_word(char *str, char *charset, int status)
 		len = 2;
 	else if (!checksep(str[i + 1], "<>&|"))
 		len = 1;
-	word = (char *)malloc(sizeof(char) * (len + 1));
+	word = (char *)ft_malloc(sizeof(char) * (len + 1));
 	if (!word)
 		return (NULL);
 	while (i < len)

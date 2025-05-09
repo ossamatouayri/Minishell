@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils5.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:23:04 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/07 14:23:15 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/09 19:51:53 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,7 @@ char *find_key(char *envp)
 
 	i = 0;
 	len  = len_to_equal(envp);
-	key = malloc(len + 1);
+	key = ft_malloc(len + 1);
 	if (!key)
 		return (NULL);
 	while (i < len)

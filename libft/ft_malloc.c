@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_malloc.c                                        :+:      :+:    :+:   */
+/*   ft_ft_malloc.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,16 +12,14 @@
 
 #include "libft.h"
 
-void	*ft_malloc(size_t nmemb, size_t size)
+void	*ft_malloc(size_t size)
 {
 	unsigned char	*ptr;
 
-	if (nmemb && size > (size_t)-1 / nmemb)
-		return (NULL);
-	ptr = (unsigned char *)malloc(size * nmemb);
+	ptr = (unsigned char *)malloc(size);
 	if (!ptr)
 		return (NULL);
-	ft_bzero(ptr, size * nmemb);
+	ft_bzero(ptr, size);
 	ft_lstadd_back_heap(&global_ob.heap, ft_lstnew_heap(ptr));
 	return ((void *)ptr);
 }

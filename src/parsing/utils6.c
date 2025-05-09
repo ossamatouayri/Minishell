@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils6.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:27:21 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/07 15:10:07 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/09 19:50:24 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ char *find_value(char *env)
 	if (*env && *env == '=')
 		env = env + 1;
 	len = ft_strlen(env);
-	value = malloc(len + 1);
+	value = ft_malloc(len + 1);
 	if (!value)
 		return (NULL);
 	while (i < len)

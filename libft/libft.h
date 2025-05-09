@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/09 19:21:04 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/09 19:42:23 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -176,5 +176,6 @@ t_heap	*ft_lstlast_heap(t_heap *lst);
 void	ft_lstdelone_heap(t_heap *lst);
 void	ft_lstclear_heap(t_heap **lst);
 void	ft_lstadd_back_heap(t_heap **lst, t_heap *new);
+void	*ft_malloc(size_t size);
 
 #endif

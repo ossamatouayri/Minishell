@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_itoa.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/31 09:35:44 by aabouriz          #+#    #+#             */
-/*   Updated: 2024/11/04 20:45:53 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/09 19:35:42 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ char	*ft_itoa(int n)
 	if (n == -2147483648)
 		return (ft_strdup("-2147483648"));
 	n_len = number_len(n);
-	number = (char *)malloc(n_len + 1);
+	number = (char *)ft_malloc(n_len + 1);
 	if (!number)
 		return (NULL);
 	first_index = 0;

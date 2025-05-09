@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils3.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:20:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/09 17:39:52 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/09 19:35:42 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ char	**advanced_split(char *str, char *charset)
 	len = count_words(str, charset);
 	if (len ==  -1)
 		return (ft_putstr_fd("syntax error\n", 1), NULL);
-	result = (char **)malloc(sizeof(char *) * (len + 1));
+	result = (char **)ft_malloc(sizeof(char *) * (len + 1));
 	if (!result)
 		return (0);
 	complete_split(result, str, charset);

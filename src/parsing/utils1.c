@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils1.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/09 14:35:21 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/09 19:58:05 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ void recreat_linked_list(t_cmdl **cmds,char *line,  char **cmd_args)
 	int len;
 
 	i = 0;
-	ft_lstclear(cmds, ft_free_matrix); // shall be removed and replaced by cmds = NULL
+	//ft_lstclear(cmds, ft_free_matrix); // shall be removed and replaced by cmds = NULL
 	len = count_words(line , "&|<>()");
 	while (i < len)
 	{

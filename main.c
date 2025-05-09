@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/09 17:53:04 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/09 19:48:03 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ int	main(int ac, char **av, char **envp)
 		execute(tree);
 		// handdle_builtins(cmds->content);
 		free(line);
+		ft_lstclear_heap (&global_ob.heap);
 		// ft_lstclear(&cmds, ft_free_matrix);
 		// ft_free_matrix(cmds->content);
 	}
