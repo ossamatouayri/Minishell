@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:20:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/07 14:21:23 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/09 17:39:52 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,19 +21,18 @@ int is_operator(char op)
 int check_many_operators(char *str)
 {
 	int i;
-	int len;
+	char quote;
 
 	i = 0;
 	while (str[i])
 	{
-		len = 0;
-		while (str[i] && is_operator(str[i]))
+		if (str[i] == '"' || str[i] == '\'')
 		{
-			len++;
+			quote = str[i];
 			i++;
 		}
-		if (len > 2)
-			return (0);
+		while (str[i] && str[i] != quote)
+			i++;
 		i++;
 	}
 	return (1);
@@ -50,7 +49,7 @@ char	**advanced_split(char *str, char *charset)
 	(void)i;
 	(void)j;
 	len = count_words(str, charset);
-	if (len ==  -1 || !check_many_operators(str))
+	if (len ==  -1)
 		return (ft_putstr_fd("syntax error\n", 1), NULL);
 	result = (char **)malloc(sizeof(char *) * (len + 1));
 	if (!result)
