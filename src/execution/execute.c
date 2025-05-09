@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/08 21:04:15 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/09 10:01:51 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,7 @@ void	run_cmd(char **cmd_args, t_pid **pids)
 int	execute(t_ex_tree *tree)
 {
 	t_pid	*pids;
+	int		vfd[2];
 
 	if (tree->cmdl->type == e_and)
 	{
@@ -86,7 +87,11 @@ int	execute(t_ex_tree *tree)
 	}
 	else if (tree->cmdl->type == e_pipe)
 	{
-		// to do
+		pipe(vfd);
+		dup2(vfd[1], 1);
+		execute(tree->left);
+		dup2(vfd[0], 0);
+		return (execute(tree->right));
 	}
 	else if (tree->cmdl->type == e_builtin)
 	{

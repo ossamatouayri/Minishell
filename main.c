@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/06 13:20:04 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/09 13:53:10 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ int	main(int ac, char **av, char **envp)
 		if (!line)
 		{
 			rl_clear_history();
+			ft_putendl_fd ("exit", 1);
 			exit(EXIT_SUCCESS);
 		}
 		add_history(line);

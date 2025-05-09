@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/08 16:49:35 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/09 14:26:37 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,13 @@ typedef struct s_cmdl
 	struct s_cmdl	*next;
 }	t_cmdl;
 
+typedef struct s_pipe
+{
+	int fd_read;
+	int fd_write;
+	struct s_pipe *next;
+} t_pipe;
+
 typedef struct s_ex_tree
 {
 	t_cmdl				*cmdl;
@@ -86,6 +93,12 @@ typedef struct s_pid
 	int				pid;
 	struct s_pid	*next;
 }	t_pid;
+
+typedef struct s_heap
+{
+	void			*ptr;
+	struct s_heap	*next;
+}	t_heap;
 
 extern t_envp env;
 
