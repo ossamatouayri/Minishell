@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/10 09:45:11 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 10:38:45 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,5 @@ int	main(int ac, char **av, char **envp)
 		// ft_lstclear(&cmds, ft_free_matrix);
 		// ft_free_matrix(cmds->content);
 	}
-	ft_lstclear_env (&gob.envlst);
 	return (0);
 }

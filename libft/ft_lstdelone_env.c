@@ -16,10 +16,16 @@ void	ft_lstdelone_env(t_envp *lst)
 {
 	if (lst)
 	{
-		free(lst->key);
-		lst->key = NULL;
-		free(lst->value);
-		lst->value = NULL;
+		if (lst->key)
+		{
+			free(lst->key);
+			lst->key = NULL;
+		}
+		if (lst->value)
+		{
+			free(lst->value);
+			lst->value = NULL;
+		}
 		free(lst);
 	}
 }

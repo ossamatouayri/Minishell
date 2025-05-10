@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/10 10:26:19 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 11:48:07 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ void	add_to_value(char *arg, int ltp, int lte)
 {
 	t_envp	*node;
 	char	*key;
+	char	*val;
 
 	if (!ft_str_isalnum(arg, ltp) || arg[ltp + 1] != '=')
 	{
@@ -32,10 +33,11 @@ void	add_to_value(char *arg, int ltp, int lte)
 	}
 	else
 	{
-		if (node->value)
-			free (node->value);
+		val = node->value;
 		free (key);
 		node->value = ft_strjoinm(node->value, arg + lte + 1);
+		if (val)
+			free (val);
 	}
 }
 
@@ -55,7 +57,7 @@ void	change_value(char *arg, int lte)
 	if (!node)
 	{
 		ft_lstadd_back_env(&gob.envlst, \
-			ft_lstnew_env(key, arg + lte + 1));
+			ft_lstnew_env(key, ft_strdupm(arg + lte + 1)));
 	}
 	else
 	{

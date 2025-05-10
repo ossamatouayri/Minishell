@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/10 10:14:24 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 12:03:53 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -148,6 +148,7 @@ void	ft_putendl_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
 void	ft_free_matrix(char **matrix);
 char	*ft_strjoinm(char const *s1, char const *s2);
+int		ft_strcmp(const char *s1, const char *s2);
 
 t_cmdl	*ft_lstnew_newlst(char **content, char *type);
 t_envp	*ft_lstlast_env(t_envp *lst);
@@ -180,5 +181,6 @@ void	ft_lstdelone_heap(t_heap *lst);
 void	ft_lstclear_heap(t_heap **lst);
 void	ft_lstadd_back_heap(t_heap **lst, t_heap *new);
 void	*ft_malloc(size_t size);
+void	ft_free(void **ptr);
 
 #endif

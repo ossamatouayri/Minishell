@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/31 09:36:20 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/09 19:35:42 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 11:11:28 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,15 +31,15 @@ static size_t	ft_count_words(char const *s, char c)
 	return (counter);
 }
 
-static void	free_split(char **splt, size_t words_index)
-{
-	while (words_index > 0)
-	{
-		words_index--;
-		free(splt[words_index]);
-	}
-	free(splt);
-}
+// static void	free_split(char **splt, size_t words_index)
+// {
+// 	while (words_index > 0)
+// 	{
+// 		words_index--;
+// 		free(splt[words_index]);
+// 	}
+// 	free(splt);
+// }
 
 static char	*dup_word(char const *s, char c)
 {
@@ -75,10 +75,7 @@ static char	**filler(char **splt, char const *s, char c, size_t words)
 		{
 			splt[words_index] = dup_word(s, c);
 			if (!splt[words_index])
-			{
-				free_split(splt, words_index);
 				return (NULL);
-			}
 			words_index++;
 		}
 		while (*s && *s != c)
