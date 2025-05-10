@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/10 13:10:34 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 21:41:33 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ int	main(int ac, char **av, char **envp)
 			if (cmds && check_syntax_error(&cmds, line))
 			{
 				recreat_linked_list(&cmds, line, cmd_args);
+				remove_quotes(&cmds); //this is work 100% just wait
 				// t_cmdl *node = cmds;
 				// while (node)
 				// {
@@ -58,11 +59,11 @@ int	main(int ac, char **av, char **envp)
 				// 	printf("\n");
 				// 	node = node->next;
 				// }
+				t_ex_tree *tree;
+				tree = set_cmdl_in_tree(cmds);
+				execute(tree);
 			}
 		}
-		t_ex_tree *tree;
-		tree = set_cmdl_in_tree(cmds);
-		execute(tree);
 		// handdle_builtins(cmds->content);
 		free(line);
 		ft_lstclear_heap (&gob.heap);

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   advanced_split.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:31:33 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/09 19:35:42 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 21:39:26 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,8 @@ int	count_words(char *str, char *charset)
 			if (str[i] == '&' && str[i + 1] != '&')
 				return (-1);
 			else if (str[i] == '&' && str[i + 1] == '&')
+				i++;
+			else if (str[i] == '|' && str[i + 1] == '|')
 				i++;
 			if (checksep(str[i], "()") || (str[i] != str[i - 1]))
 				op = 0;

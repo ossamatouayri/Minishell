@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/10 09:45:11 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 16:17:28 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,13 @@ int	check_closed_parentheses(t_cmdl **cmds);
 int check_redirections(char *content);
 void	transform_linked_list(t_cmdl **cmds);
 char **join_array(char **cmd, char **options);
-int count_array_legnth(char **arr);
+int count_array_length(char **arr);
+void remove_quotes(t_cmdl **cmds);
+char **apply_remove_quotes(char **content);
+char *remove_and_copy(char *content);
+int count_new_size(char *str);
+int check_quotes(char **content);
+
 
 // this for execution part
 

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils4.c                                           :+:      :+:    :+:   */
+/*   validat_syntax_err.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:22:15 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/07 14:22:27 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/10 18:57:00 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,13 +41,11 @@ int	is_place(t_cmdl **cmds)
 		if (node->next != NULL)
 		{
 			if (!is_valid_place_last(node->content[0]) && !is_valid_place_first(node->next->content[0]))
-			{
 				return (printf("syntax error near unexpected token `%s'\n", node->content[0]), 0);
-			}
-			else if (!is_valid_place_last(node->content[0]) && !is_valid_place_last(node->next->content[0]))
-			{
+			else if (!is_valid_place_first(node->content[0]) && !is_valid_place_first(node->next->content[0]))
 				return (printf("syntax error near unexpected token `%s'\n", node->content[0]), 0);
-			}
+			else if (check_redirections(node->content[0]) && check_redirections(node->next->content[0]))
+				return (printf("syntax error near unexpected token `%s'\n", node->content[0]), 0);
 		}
 		else if (node->next == NULL)
 		{
