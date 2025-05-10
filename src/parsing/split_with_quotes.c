@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils2.c                                           :+:      :+:    :+:   */
+/*   split_with_quotes.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 14:42:56 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/09 19:58:35 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 13:34:46 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,13 +77,6 @@ char	*copy_words(char *s, char c)
 	return (copy);
 }
 
-void	free_strings(char **strings, size_t i)
-{
-	while (i > 0)
-		free(strings[--i]);
-	free(strings);
-}
-
 char	**filler(char const *s, char c, size_t word_len)
 {
 	char	**strings;
@@ -103,7 +96,6 @@ char	**filler(char const *s, char c, size_t word_len)
 			strings[i] = copy_words((char *)s, c);
 			if (!strings[i])
 			{
-				//return (free_strings(strings, i), NULL);
 				return (NULL);
 			}
 			i++;
