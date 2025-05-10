@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:23:04 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/07 14:23:15 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/10 12:09:28 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,31 +73,29 @@ int check_for_unclosed_quote(char *str)
 	}
 	return (1);
 }
-int len_to_equal(char *envp)
-{
-	int i;
 
-	i = 0;
-	while (envp[i] && envp[i] != '=')
-		i++;
-	return (i);
+int is_operator(char op)
+{
+	if (op  == '&' || op == '|' || op == '>' || op == '<')
+		return (1);
+	return (0);
 }
-char *find_key(char *envp)
+int check_many_operators(char *str)
 {
 	int i;
-	int len;
-	char *key;
+	char quote;
 
 	i = 0;
-	len  = len_to_equal(envp);
-	key = malloc(len + 1);
-	if (!key)
-		return (NULL);
-	while (i < len)
+	while (str[i])
 	{
-		key[i] = envp[i];
+		if (str[i] == '"' || str[i] == '\'')
+		{
+			quote = str[i];
+			i++;
+		}
+		while (str[i] && str[i] != quote)
+			i++;
 		i++;
 	}
-	key[i] = '\0';
-	return (key);
+	return (1);
 }

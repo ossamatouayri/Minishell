@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils6.c                                           :+:      :+:    :+:   */
+/*   creat_env.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:27:21 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/07 15:10:07 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/10 12:08:56 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,24 +52,34 @@ void creat_env(char **envp, t_envp **list_envs)
 		i++;
 	}
 }
-int check_expand(char **content)
+
+int len_to_equal(char *envp)
 {
 	int i;
-	int j;
 
-	i = 1;
-	while (content[i])
+	i = 0;
+	while (envp[i] && envp[i] != '=')
+		i++;
+	return (i);
+}
+char *find_key(char *envp)
+{
+	int i;
+	int len;
+	char *key;
+
+	i = 0;
+	len  = len_to_equal(envp);
+	key = malloc(len + 1);
+	if (!key)
+		return (NULL);
+	while (i < len)
 	{
-		j = 0;
-		while (content[i][j])
-		{
-			if (content[i][j] == '$')
-				return (1);
-			j++;
-		}
+		key[i] = envp[i];
 		i++;
 	}
-	return (0);
+	key[i] = '\0';
+	return (key);
 }
 
 int len_to_dollar(char *str)

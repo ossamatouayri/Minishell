@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+         #
+#    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/05/09 17:52:42 by aabouriz         ###   ########.fr        #
+#    Updated: 2025/05/10 12:21:09 by ostouayr         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,9 +21,10 @@ PARSER_DIR   = ./src/parsing
 EXECUTION_DIR   = ./src/execution
 
 # Files and objects
-SRCS        = main.c   $(PARSER_DIR)/utils.c $(PARSER_DIR)/utils1.c $(PARSER_DIR)/utils2.c \
-						$(PARSER_DIR)/utils3.c $(PARSER_DIR)/utils4.c $(PARSER_DIR)/utils5.c \
-						$(PARSER_DIR)/utils6.c $(PARSER_DIR)/utils7.c \
+SRCS        = main.c   $(PARSER_DIR)/validat_syntax_err2.c $(PARSER_DIR)/validat_syntax_err.c \
+						$(PARSER_DIR)/utils1.c $(PARSER_DIR)/split_with_quotes.c \
+						$(PARSER_DIR)/creat_linked_list.c $(PARSER_DIR)/expand_variables.c \
+						$(PARSER_DIR)/creat_env.c $(PARSER_DIR)/advanced_split.c \
 						$(BUILTINS_DIR)/b_echo.c $(BUILTINS_DIR)/b_exit.c $(BUILTINS_DIR)/b_cd.c \
 						$(BUILTINS_DIR)/b_env.c $(BUILTINS_DIR)/b_pwd.c $(BUILTINS_DIR)/b_unset.c \
 						$(BUILTINS_DIR)/b_export.c $(BUILTINS_DIR)/b_export_utils.c $(BUILTINS_DIR)/get_env_value.c \
