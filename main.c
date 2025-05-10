@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/10 14:13:26 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 18:16:27 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,13 @@ t_gob	gob;
 
 int	main(int ac, char **av, char **envp)
 {
-	char	*line;
-	char	**cmd_args;
-	t_cmdl *cmds;
+	char		*line;
+	char		**cmd_args;
+	t_cmdl		*cmds;
+	t_ex_tree	*tree;
+
 	(void)ac;
 	(void)av;
-	(void)envp;
 
 	cmds = NULL;
 	gob.envlst = NULL;
@@ -58,11 +59,11 @@ int	main(int ac, char **av, char **envp)
 				// 	printf("\n");
 				// 	node = node->next;
 				// }
+				tree = set_cmdl_in_tree(cmds);
+				execute(tree);
 			}
 		}
-		t_ex_tree *tree;
-		tree = set_cmdl_in_tree(cmds);
-		execute(tree);
+
 		// handdle_builtins(cmds->content);
 		free(line);
 		ft_lstclear_heap (&gob.heap);
