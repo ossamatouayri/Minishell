@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/10 09:44:23 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 12:13:18 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,20 +55,28 @@ static unsigned long	ft_atoul(const char *str)
 	return (nbr * sign);
 }
 
+void	free_all(void)
+{
+	ft_lstclear_env(&gob.envlst);
+	ft_lstclear_heap(&gob.heap);
+}
+
 void	b_exit(char **args)
 {
 	unsigned long	number;
 
 	if (!args[0])
 	{
-		// free all
+		free_all();
+		ft_putendl_fd ("exit", 1);
 		exit (gob.exit_statu);
 	}
 	number = ft_atoul(args[0]);
 	if (is_numeric(args[0]) == FALSE || number > 9223372036854775807UL)
 	{
 		ft_putendl_fd("Error: exit: numeric argument required", 2);
-		// free all
+		free_all();
+		ft_putendl_fd ("exit", 1);
 		exit (2);
 	}
 	if (args[1] != NULL)
@@ -77,6 +85,7 @@ void	b_exit(char **args)
 		gob.exit_statu = 1;
 		return ;
 	}
-	// free all
+	free_all();
+	ft_putendl_fd ("exit", 1);
 	exit ((unsigned char)number);
 }
