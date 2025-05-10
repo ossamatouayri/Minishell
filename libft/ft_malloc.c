@@ -20,6 +20,6 @@ void	*ft_malloc(size_t size)
 	if (!ptr)
 		return (NULL);
 	ft_bzero(ptr, size);
-	ft_lstadd_back_heap(&global_ob.heap, ft_lstnew_heap(ptr));
+	ft_lstadd_back_heap(&gob.heap, ft_lstnew_heap(ptr));
 	return ((void *)ptr);
 }

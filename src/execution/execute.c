@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/09 18:12:49 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 09:45:11 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,17 +22,17 @@ int	execute_builtin(t_cmdl *cmdl)
 	else if (cmdl->builtin_type == e_pwd)
 	{
 		b_pwd(cmdl->content + 1);
-		return (global_ob.exit_statu);
+		return (gob.exit_statu);
 	}
 	else if (cmdl->builtin_type == e_env)
 	{
 		b_env(cmdl->content + 1);
-		return (global_ob.exit_statu);
+		return (gob.exit_statu);
 	}
 	else if (cmdl->builtin_type == e_cd)
 	{
 		b_cd(cmdl->content + 1);
-		return (global_ob.exit_statu);
+		return (gob.exit_statu);
 	}
 	else if (cmdl->builtin_type == e_unset)
 	{
@@ -42,12 +42,12 @@ int	execute_builtin(t_cmdl *cmdl)
 	else if (cmdl->builtin_type == e_exit)
 	{
 		b_exit(cmdl->content + 1);
-		return (global_ob.exit_statu);
+		return (gob.exit_statu);
 	}
 	else if (cmdl->builtin_type == e_export)
 	{
 		b_export(cmdl->content + 1);
-		return (global_ob.exit_statu);
+		return (gob.exit_statu);
 	}
 	return (0);
 }
@@ -62,7 +62,7 @@ void	run_cmd(char **cmd_args, t_pid **pids)
 	if (pid == 0)
 	{
 		cmd = validate_cmd(cmd_args[0]);
-		env = creat_2d_env(global_ob.list_envs);
+		env = creat_2d_env(gob.envlst);
 		if (execve(cmd, cmd_args, env) == -1)
 		{
 			// free(cmd);
@@ -101,9 +101,9 @@ int	execute(t_ex_tree *tree)
 	{
 		pids = NULL;
 		run_cmd(tree->cmdl->content, &pids);
-		ft_lstwait_pid(pids, &global_ob.exit_statu);
-		global_ob.exit_statu = WEXITSTATUS (global_ob.exit_statu);
-		return (global_ob.exit_statu);
+		ft_lstwait_pid(pids, &gob.exit_statu);
+		gob.exit_statu = WEXITSTATUS (gob.exit_statu);
+		return (gob.exit_statu);
 	}
 	return (1);
 }

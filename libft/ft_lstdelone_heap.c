@@ -16,8 +16,11 @@ void	ft_lstdelone_heap(t_heap *lst)
 {
 	if (lst)
 	{
-		free(lst->ptr);
-		lst->ptr = NULL;
+		if (lst->ptr)
+		{
+			free(lst->ptr);
+			lst->ptr = NULL;
+		}
 		free(lst);
 	}
 }

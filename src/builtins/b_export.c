@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/07 14:13:05 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 09:49:38 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int	is_printed(t_envp *node, t_envp **memory)
 t_envp	*smallest_env(t_envp *env, t_envp **memory)
 {
 	t_envp	*sml;
-	int		difference;
+	int		diff;
 
 	if (!env)
 		return (NULL);
@@ -42,8 +42,8 @@ t_envp	*smallest_env(t_envp *env, t_envp **memory)
 	sml = env;
 	while (env)
 	{
-		difference = ft_strncmp(env->key, sml->key, ft_strlen(sml->key) + 1);
-		if (!is_printed(env, memory) && difference < 0)
+		diff = ft_strncmp(env->key, sml->key, ft_strlen(sml->key) + 1);
+		if (!is_printed(env, memory) && diff < 0)
 			sml = env;
 		env = env->next;
 	}
@@ -62,7 +62,7 @@ void	print_export(void)
 
 	memory = NULL;
 	node = NULL;
-	node = smallest_env(global_ob.list_envs, &memory);
+	node = smallest_env(gob.envlst, &memory);
 	while (node)
 	{
 		printf ("declare -x %s", node->key);
@@ -74,7 +74,7 @@ void	print_export(void)
 				printf ("=\"%s\"", node->value);
 		}
 		printf ("\n");
-		node = smallest_env(global_ob.list_envs, &memory);
+		node = smallest_env(gob.envlst, &memory);
 	}
 }
 
@@ -83,7 +83,7 @@ void	b_export(char **args)
 	int	iter;
 
 	iter = 0;
-	global_ob.exit_statu = 0;
+	gob.exit_statu = 0;
 	if (args[0] == NULL)
 	{
 		print_export();

@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/01 13:38:52 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 09:44:23 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ void	b_exit(char **args)
 	if (!args[0])
 	{
 		// free all
-		exit (global_ob.exit_statu);
+		exit (gob.exit_statu);
 	}
 	number = ft_atoul(args[0]);
 	if (is_numeric(args[0]) == FALSE || number > 9223372036854775807UL)
@@ -74,7 +74,7 @@ void	b_exit(char **args)
 	if (args[1] != NULL)
 	{
 		ft_putendl_fd("Error: exit: too many arguments", 2);
-		global_ob.exit_statu = 1;
+		gob.exit_statu = 1;
 		return ;
 	}
 	// free all

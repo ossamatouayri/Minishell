@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/09 19:42:23 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 10:14:24 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,15 +100,15 @@ typedef struct s_heap
 	struct s_heap	*next;
 }	t_heap;
 
-typedef struct s_global_ob
+typedef struct s_gob
 {
-	t_envp	*list_envs;
+	t_envp	*envlst;
 	t_heap	*heap;
 	int		exit_statu;
 
-}	t_global_ob;
+}	t_gob;
 
-extern t_global_ob	global_ob; // to be understood
+extern t_gob	gob; // to be understood
 
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);
@@ -133,6 +133,8 @@ char	*ft_strnstr(const char *big, const char *little, size_t len);
 int		ft_atoi(const char *str);
 void	*ft_calloc(size_t nmemb, size_t size);
 char	*ft_strdup(const char *s1);
+char	*ft_strdupm(const char *s1);
+char	*ft_strndupm(const char *s1, size_t len);
 char	*ft_substr(const char *s, unsigned int start, size_t len);
 char	*ft_strjoin(char const *s1, char const *s2);
 char	*ft_strtrim(const char *s1, char const *set);
@@ -145,6 +147,7 @@ void	ft_putstr_fd(char *s, int fd);
 void	ft_putendl_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
 void	ft_free_matrix(char **matrix);
+char	*ft_strjoinm(char const *s1, char const *s2);
 
 t_cmdl	*ft_lstnew_newlst(char **content, char *type);
 t_envp	*ft_lstlast_env(t_envp *lst);
