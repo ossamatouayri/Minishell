@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/09 14:26:37 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 12:03:53 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,10 +69,10 @@ typedef struct s_cmdl
 
 typedef struct s_pipe
 {
-	int fd_read;
-	int fd_write;
-	struct s_pipe *next;
-} t_pipe;
+	int				fd_read;
+	int				fd_write;
+	struct s_pipe	*next;
+}	t_pipe;
 
 typedef struct s_ex_tree
 {
@@ -100,7 +100,15 @@ typedef struct s_heap
 	struct s_heap	*next;
 }	t_heap;
 
-extern t_envp env;
+typedef struct s_gob
+{
+	t_envp	*envlst;
+	t_heap	*heap;
+	int		exit_statu;
+
+}	t_gob;
+
+extern t_gob	gob; // to be understood
 
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);
@@ -125,6 +133,8 @@ char	*ft_strnstr(const char *big, const char *little, size_t len);
 int		ft_atoi(const char *str);
 void	*ft_calloc(size_t nmemb, size_t size);
 char	*ft_strdup(const char *s1);
+char	*ft_strdupm(const char *s1);
+char	*ft_strndupm(const char *s1, size_t len);
 char	*ft_substr(const char *s, unsigned int start, size_t len);
 char	*ft_strjoin(char const *s1, char const *s2);
 char	*ft_strtrim(const char *s1, char const *set);
@@ -137,6 +147,8 @@ void	ft_putstr_fd(char *s, int fd);
 void	ft_putendl_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
 void	ft_free_matrix(char **matrix);
+char	*ft_strjoinm(char const *s1, char const *s2);
+int		ft_strcmp(const char *s1, const char *s2);
 
 t_cmdl	*ft_lstnew_newlst(char **content, char *type);
 t_envp	*ft_lstlast_env(t_envp *lst);
@@ -163,5 +175,12 @@ t_pid	*ft_lstnew_pid(int pid);
 t_pid	*ft_lstlast_pid(t_pid *lst);
 void	ft_lstadd_back_pid(t_pid **lst, t_pid *new);
 void	ft_lstwait_pid(t_pid *lst, int *stat);
+t_heap	*ft_lstnew_heap(void *ptr);
+t_heap	*ft_lstlast_heap(t_heap *lst);
+void	ft_lstdelone_heap(t_heap *lst);
+void	ft_lstclear_heap(t_heap **lst);
+void	ft_lstadd_back_heap(t_heap **lst, t_heap *new);
+void	*ft_malloc(size_t size);
+void	ft_free(void **ptr);
 
 #endif

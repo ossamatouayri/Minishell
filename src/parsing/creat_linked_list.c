@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   creat_linked_list.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/10 12:11:49 by ostouayr         ###   ########.fr       */
+/*   Created: 2025/05/07 14:28:24 by ostouayr          #+#    #+#             */
+/*   Updated: 2025/05/10 13:20:53 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ void recreat_linked_list(t_cmdl **cmds,char *line,  char **cmd_args)
 	int len;
 
 	i = 0;
-	ft_lstclear(cmds, ft_free_matrix); // shall be removed and replaced by cmds = NULL
+	*cmds = NULL;
 	len = count_words(line , "&|<>()");
 	while (i < len)
 	{
@@ -66,30 +66,6 @@ void recreat_linked_list(t_cmdl **cmds,char *line,  char **cmd_args)
 	transform_linked_list(cmds);
 }
 
-void transform_linked_list(t_cmdl **cmds)
-{
-	t_cmdl *node;
-	t_cmdl *tmp;
-	t_cmdl *save;
-
-	node = *cmds;
-	while (node)
-	{
-		if (node->next && node->type == e_file && (node->next->type == e_cmd || node->next->type == e_builtin))
-		{
-			tmp = node->next;
-			save->content = join_array(save->content, tmp->content);
-			node->next = tmp->next;
-			free(tmp);
-		}
-		else if (node->next && (node->type == e_cmd || node->type == e_builtin) && node->next->type == e_redirect)
-		{
-			save = node;
-		}
-		node = node->next;
-	}
-}
-
 int count_array_length(char **arr)
 {
 	int i;
@@ -110,7 +86,7 @@ char **join_array(char **cmd, char **options)
 
 	size1 = count_array_length(cmd);
 	size2 = count_array_length(options);
-	command = malloc((size1 + size2 + 1) * sizeof(char *));
+	command = ft_malloc((size1 + size2 + 1) * sizeof(char *));
 	if (!command)
 		return (NULL);
 	i = 0;
@@ -128,4 +104,27 @@ char **join_array(char **cmd, char **options)
 	}
 	command[i] =  NULL;
 	return (command);
+}
+void transform_linked_list(t_cmdl **cmds)
+{
+	t_cmdl *node;
+	t_cmdl *tmp;
+	t_cmdl *save;
+
+	node = *cmds;
+	while (node)
+	{
+		if (node->next && node->type == e_file && (node->next->type == e_cmd || node->next->type == e_builtin))
+		{
+			tmp = node->next;
+			save->content = join_array(save->content, tmp->content);
+			node->next = tmp->next;
+			// free(tmp);
+		}
+		else if (node->next && (node->type == e_cmd || node->type == e_builtin) && node->next->type == e_redirect)
+		{
+			save = node;
+		}
+		node = node->next;
+	}
 }

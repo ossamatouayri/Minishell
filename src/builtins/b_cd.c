@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/07 19:03:58 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 09:45:11 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,13 +26,13 @@ void	swap_env_wd(char *save)
 	node = get_env_node("OLDPWD");
 	oldpwd = ft_strdup(save);
 	if (node == NULL)
-		ft_lstadd_back_env(&global_ob.list_envs, ft_lstnew_env(ft_strdup("OLDPWD"), oldpwd));
+		ft_lstadd_back_env(&gob.envlst, ft_lstnew_env(ft_strdup("OLDPWD"), oldpwd));
 	else
 		node->value = oldpwd;
 	node = get_env_node("PWD");
 	pwd = ft_strdup(cwd);
 	if (node == NULL)
-		ft_lstadd_back_env(&global_ob.list_envs, ft_lstnew_env(ft_strdup("PWD"), pwd));
+		ft_lstadd_back_env(&gob.envlst, ft_lstnew_env(ft_strdup("PWD"), pwd));
 	else
 		node->value = pwd;
 	free (cwd);
@@ -47,7 +47,7 @@ void	b_cd(char **args)
 	if (args[0] != NULL && args[1] != NULL)
 	{
 		ft_putendl_fd("Error: cd: too many arguments", 2);
-		global_ob.exit_statu = 1;
+		gob.exit_statu = 1;
 		return ;
 	}
 	if (args[0] == NULL)
@@ -56,13 +56,13 @@ void	b_cd(char **args)
 		if (path == NULL)
 		{
 			ft_putendl_fd("Error: cd: HOME is unsat", 2);
-			global_ob.exit_statu = 1;
+			gob.exit_statu = 1;
 			return ;
 		}
 		if (chdir(path) < 0)
 		{
 			ft_putendl_fd("Error: cd: HOME path not found", 2);
-			global_ob.exit_statu = 1;
+			gob.exit_statu = 1;
 			return ;
 		}
 		swap_env_wd(cwd);
@@ -74,13 +74,13 @@ void	b_cd(char **args)
 		if (path == NULL)
 		{
 			ft_putendl_fd("Error: cd: OLDPWD is unsat", 2);
-			global_ob.exit_statu = 1;
+			gob.exit_statu = 1;
 			return ;
 		}
 		if (chdir(path) < 0)
 		{
 			ft_putendl_fd("Error: cd: old path not found", 2);
-			global_ob.exit_statu = 1;
+			gob.exit_statu = 1;
 			return ;
 		}
 		swap_env_wd(cwd);
@@ -91,11 +91,11 @@ void	b_cd(char **args)
 		if (chdir(args[0]) < 0)
 		{
 			ft_putendl_fd("Error: cd: path not found", 2);
-			global_ob.exit_statu = 1;
+			gob.exit_statu = 1;
 			return ;
 		}
 		swap_env_wd(cwd);
 	}
-	global_ob.exit_statu = 0;
+	gob.exit_statu = 0;
 	free (cwd);
 }

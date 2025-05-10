@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   creat_env.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:27:21 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/10 12:08:56 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/10 13:13:05 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ char *find_value(char *env)
 	return (value);
 }
 
-void creat_env(char **envp, t_envp **list_envs)
+void creat_env(char **envp, t_envp **envlst)
 {
 	int i;
 	t_envp *node;
@@ -48,7 +48,7 @@ void creat_env(char **envp, t_envp **list_envs)
 		key = find_key(envp[i]);
 		value = find_value(envp[i]);
 		node = ft_lstnew_env(key, value);
-		ft_lstadd_back_env(list_envs, node);
+		ft_lstadd_back_env(envlst, node);
 		i++;
 	}
 }

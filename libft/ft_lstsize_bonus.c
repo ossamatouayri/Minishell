@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstsize_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/05 10:57:29 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/03/08 17:54:52 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/09 19:35:42 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,9 @@ int	main(void)
 	t_list	*current;
 	int		arr[4] = {42, 1337, 21, 1336};
 
-	head = (t_list *)malloc (sizeof (t_list));
-	head->next = (t_list *)malloc (sizeof (t_list));
-	head->next->next = (t_list *)malloc (sizeof (t_list));
+	head = (t_list *)ft_malloc (sizeof (t_list));
+	head->next = (t_list *)ft_malloc (sizeof (t_list));
+	head->next->next = (t_list *)ft_malloc (sizeof (t_list));
 	head->next->next->next = NULL;
 	head->content = &arr[0];
 	head->next->content = &arr[1];

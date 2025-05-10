@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils3.c                                           :+:      :+:    :+:   */
+/*   utils1.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/07 14:20:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/10 12:12:16 by ostouayr         ###   ########.fr       */
+/*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
+/*   Updated: 2025/05/10 13:23:31 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ char	**advanced_split(char *str, char *charset)
 	len = count_words(str, charset);
 	if (len ==  -1)
 		return (ft_putstr_fd("syntax error\n", 1), NULL);
-	result = (char **)malloc(sizeof(char *) * (len + 1));
+	result = (char **)ft_malloc(sizeof(char *) * (len + 1));
 	if (!result)
 		return (0);
 	complete_split(result, str, charset);

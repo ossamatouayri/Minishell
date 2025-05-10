@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/09 17:52:47 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 09:45:11 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,15 +31,6 @@ void	b_env(char **args);
 char	*get_env_value(char *key);
 t_envp	*get_env_node(char *key);
 
-typedef struct s_global_ob
-{
-	t_envp *list_envs;
-	int		exit_statu;
-
-}	t_global_ob;
-
-extern t_global_ob	global_ob; // to be understood
-
 //  this for parsing part
 
 void	ft_check_operator(char **cmd_args, int i, char *line);
@@ -58,7 +49,7 @@ char	*copy_words(char *s, char c);
 int		count_words_with_quotes(char *s, char c);
 int		len_to_separator(char *s, char c);
 int		check_for_unclosed_quote(char *str);
-void	creat_env(char **envp, t_envp **list_envs);
+void	creat_env(char **envp, t_envp **envlst);
 int		check_expand(char **content);
 void	expands_commands(t_cmdl **cmds);
 

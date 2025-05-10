@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/31 09:36:20 by aabouriz          #+#    #+#             */
-/*   Updated: 2024/10/31 09:36:23 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 11:11:28 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,15 +31,15 @@ static size_t	ft_count_words(char const *s, char c)
 	return (counter);
 }
 
-static void	free_split(char **splt, size_t words_index)
-{
-	while (words_index > 0)
-	{
-		words_index--;
-		free(splt[words_index]);
-	}
-	free(splt);
-}
+// static void	free_split(char **splt, size_t words_index)
+// {
+// 	while (words_index > 0)
+// 	{
+// 		words_index--;
+// 		free(splt[words_index]);
+// 	}
+// 	free(splt);
+// }
 
 static char	*dup_word(char const *s, char c)
 {
@@ -49,7 +49,7 @@ static char	*dup_word(char const *s, char c)
 	counter = 0;
 	while (s[counter] && s[counter] != c)
 		counter++;
-	word = (char *)malloc(counter + 1);
+	word = (char *)ft_malloc(counter + 1);
 	if (!word)
 		return (NULL);
 	counter = 0;
@@ -75,10 +75,7 @@ static char	**filler(char **splt, char const *s, char c, size_t words)
 		{
 			splt[words_index] = dup_word(s, c);
 			if (!splt[words_index])
-			{
-				free_split(splt, words_index);
 				return (NULL);
-			}
 			words_index++;
 		}
 		while (*s && *s != c)
@@ -96,7 +93,7 @@ char	**ft_split(char const *s, char c)
 	if (!s)
 		return (NULL);
 	words = ft_count_words(s, c);
-	splt = (char **)malloc(sizeof(char *) * (words + 1));
+	splt = (char **)ft_malloc(sizeof(char *) * (words + 1));
 	if (!splt)
 		return (NULL);
 	splt = filler(splt, s, c, words);

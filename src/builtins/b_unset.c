@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/02 15:23:31 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/10 09:45:11 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	delete_env_node(char *key)
 	t_envp	*temp;
 	t_envp	*node;
 
-	temp = global_ob.list_envs;
+	temp = gob.envlst;
 	node = get_env_node(key);
 	if (node == NULL)
 		return ;
@@ -29,13 +29,13 @@ void	delete_env_node(char *key)
 		return ;
 	if (temp == node)
 	{
-		global_ob.list_envs = temp->next;
-		// delete the node
+		gob.envlst = temp->next;
+		ft_lstdelone_env(node);
 	}
 	else if (temp->next == node)
 	{
 		temp->next = node->next;
-		// delete node
+		ft_lstdelone_env(node);
 	}
 }
 

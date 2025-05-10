@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/31 09:36:41 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/07 14:39:04 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/09 19:35:42 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 		s2 = "";
 	s1_len = ft_strlen(s1);
 	s2_len = ft_strlen(s2);
-	join = (char *)malloc(s1_len + s2_len + 1);
+	join = (char *)ft_malloc(s1_len + s2_len + 1);
 	if (!join)
 		return (NULL);
 	ft_strlcpy(join, s1, s1_len + 1);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils2.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 14:42:56 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/05 20:38:39 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/09 19:58:35 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ char	*copy_words(char *s, char c)
 
 	i = 0;
 	count_len = len_to_separator(s, c);
-	copy = (char *) malloc((count_len + 1) * sizeof(char));
+	copy = (char *) ft_malloc((count_len + 1) * sizeof(char));
 	if (!copy)
 		return (NULL);
 	while (i < count_len)
@@ -90,7 +90,7 @@ char	**filler(char const *s, char c, size_t word_len)
 	size_t	i;
 	char quote;
 
-	strings = (char **) malloc((word_len + 1) * sizeof(char *));
+	strings = (char **) ft_malloc((word_len + 1) * sizeof(char *));
 	if (!strings)
 		return (NULL);
 	i = 0;
@@ -102,7 +102,10 @@ char	**filler(char const *s, char c, size_t word_len)
 		{
 			strings[i] = copy_words((char *)s, c);
 			if (!strings[i])
-				return (free_strings(strings, i), NULL);
+			{
+				//return (free_strings(strings, i), NULL);
+				return (NULL);
+			}
 			i++;
 		}
 		while (*s && *s != c)

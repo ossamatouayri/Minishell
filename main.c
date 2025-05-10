@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/10 12:22:47 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/10 13:10:34 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-t_global_ob	global_ob;
+t_gob	gob;
 
 int	main(int ac, char **av, char **envp)
 {
@@ -24,8 +24,8 @@ int	main(int ac, char **av, char **envp)
 	(void)envp;
 
 	cmds = NULL;
-	global_ob.list_envs = NULL;
-	creat_env(envp, &global_ob.list_envs);
+	gob.envlst = NULL;
+	creat_env(envp, &gob.envlst);
 	while (1)
 	{
 		line = readline("minishell$ ");
@@ -33,6 +33,8 @@ int	main(int ac, char **av, char **envp)
 		{
 			rl_clear_history();
 			ft_putendl_fd ("exit", 1);
+			ft_lstclear_heap (&gob.heap);
+			ft_lstclear_env (&gob.envlst);
 			exit(EXIT_SUCCESS);
 		}
 		add_history(line);
@@ -63,6 +65,7 @@ int	main(int ac, char **av, char **envp)
 		execute(tree);
 		// handdle_builtins(cmds->content);
 		free(line);
+		ft_lstclear_heap (&gob.heap);
 		// ft_lstclear(&cmds, ft_free_matrix);
 		// ft_free_matrix(cmds->content);
 	}
