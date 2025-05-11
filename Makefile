@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
+#    By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/05/10 12:21:09 by ostouayr         ###   ########.fr        #
+#    Updated: 2025/05/11 09:10:00 by aabouriz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -66,6 +66,11 @@ run:re
 	make clean
 	clear
 	@./minishell
+
+check: re
+	make clean
+	clear
+	@bash run.sh
 
 easy:re
 	make clean

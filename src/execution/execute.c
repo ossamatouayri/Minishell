@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/10 18:10:11 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/11 09:59:42 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,41 @@ int	execute_builtin(t_cmdl *cmdl)
 	return (0);
 }
 
-void	run_cmd(char **cmd_args, t_pid **pids)
+void	redirections(t_cmdl *cmdl)
+{
+	int	fd;
+
+	while (cmdl)
+	{
+		if (cmdl->token_type == e_in)
+		{
+			fd = open (cmdl->next->content[0], O_RDONLY);
+			if (fd == -1)
+				ft_error("Error: file not found", 1);
+			dup2(0, fd);
+			//close (fd);
+		}
+		else if (cmdl->token_type == e_out)
+		{
+			fd = open (cmdl->next->content[0], O_WRONLY | O_CREAT);
+			if (fd == -1)
+				ft_error("Error: Can't open file or creat it", 1);
+			dup2(1, fd);
+			//close (fd);
+		}
+		else if (cmdl->token_type == e_appand)
+		{
+			fd = open (cmdl->next->content[0], O_APPEND | O_CREAT);
+			if (fd == -1)
+				ft_error("Error: Can't open file or creat it", 1);
+			dup2(1, fd);
+			//close (fd);
+		}
+		cmdl = cmdl->next;
+	}
+}
+
+void	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 {
 	int		pid;
 	char	*cmd;
@@ -61,6 +95,7 @@ void	run_cmd(char **cmd_args, t_pid **pids)
 	pid = fork();
 	if (pid == 0)
 	{
+		redirections(cmdl);
 		cmd = validate_cmd(cmd_args[0]);
 		env = creat_2d_env(gob.envlst);
 		if (execve(cmd, cmd_args, env) == -1)
@@ -99,7 +134,7 @@ int	execute(t_ex_tree *tree)
 	else if (tree->cmdl->type == e_cmd)
 	{
 		pids = NULL;
-		run_cmd(tree->cmdl->content, &pids);
+		run_cmd(tree->cmdl, tree->cmdl->content, &pids);
 		ft_lstwait_pid(pids, &gob.exit_statu);
 		gob.exit_statu = WEXITSTATUS (gob.exit_statu);
 		return (gob.exit_statu);

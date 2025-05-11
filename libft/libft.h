@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/10 12:03:53 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/11 09:19:15 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,6 @@ typedef struct s_gob
 	t_envp	*envlst;
 	t_heap	*heap;
 	int		exit_statu;
-
 }	t_gob;
 
 extern t_gob	gob; // to be understood
