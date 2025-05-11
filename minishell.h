@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/10 16:17:28 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/11 17:16:29 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,6 @@ int		len_to_separator(char *s, char c);
 int		check_for_unclosed_quote(char *str);
 void	creat_env(char **envp, t_envp **envlst);
 int		check_expand(char **content);
-void	expands_commands(t_cmdl **cmds);
 
 int check_is_operator(char *operator);
 int	is_place(t_cmdl **cmds);
@@ -72,6 +71,10 @@ char **apply_remove_quotes(char **content);
 char *remove_and_copy(char *content);
 int count_new_size(char *str);
 int check_quotes(char **content);
+int search_for_dollar(char **content);
+int should_expand(char **content);
+void expand_commands(t_cmdl **cmds);
+char **expand_values(char **str);
 
 
 // this for execution part
