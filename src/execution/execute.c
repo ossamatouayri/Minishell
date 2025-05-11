@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/11 17:52:44 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/11 18:07:02 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ void	redirections(t_cmdl *cmdl)
 			if (fd == -1)
 				ft_error("Error: file not found", 1);
 			dup2(fd, 0);
-			//close (fd);
+			close (fd);
 		}
 		else if (cmdl->type == e_redirect && cmdl->token_type == e_out)
 		{
@@ -72,7 +72,7 @@ void	redirections(t_cmdl *cmdl)
 			if (fd == -1)
 				ft_error("Error: Can't open file or creat it", 1);
 			dup2(fd, 1);
-			//close (fd);
+			close (fd);
 		}
 		else if (cmdl->type == e_redirect && cmdl->token_type == e_appand)
 		{
@@ -80,7 +80,7 @@ void	redirections(t_cmdl *cmdl)
 			if (fd == -1)
 				ft_error("Error: Can't open file or creat it", 1);
 			dup2(fd, 1);
-			//close (fd);
+			close (fd);
 		}
 		cmdl = cmdl->next;
 	}
