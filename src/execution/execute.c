@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/11 09:59:42 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/11 11:26:04 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,28 +58,28 @@ void	redirections(t_cmdl *cmdl)
 
 	while (cmdl)
 	{
-		if (cmdl->token_type == e_in)
+		if (cmdl->type == e_redirect && cmdl->token_type == e_in)
 		{
 			fd = open (cmdl->next->content[0], O_RDONLY);
 			if (fd == -1)
 				ft_error("Error: file not found", 1);
-			dup2(0, fd);
+			dup2(fd, 0);
 			//close (fd);
 		}
-		else if (cmdl->token_type == e_out)
+		else if (cmdl->type == e_redirect && cmdl->token_type == e_out)
 		{
-			fd = open (cmdl->next->content[0], O_WRONLY | O_CREAT);
+			fd = open (cmdl->next->content[0], O_RDWR | O_CREAT);
 			if (fd == -1)
 				ft_error("Error: Can't open file or creat it", 1);
-			dup2(1, fd);
+			dup2(fd, 1);
 			//close (fd);
 		}
-		else if (cmdl->token_type == e_appand)
+		else if (cmdl->type == e_redirect && cmdl->token_type == e_appand)
 		{
 			fd = open (cmdl->next->content[0], O_APPEND | O_CREAT);
 			if (fd == -1)
 				ft_error("Error: Can't open file or creat it", 1);
-			dup2(1, fd);
+			dup2(fd, 1);
 			//close (fd);
 		}
 		cmdl = cmdl->next;
