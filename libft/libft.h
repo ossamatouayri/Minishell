@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/11 09:19:15 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/12 09:34:41 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,21 +58,22 @@ typedef enum s_token_type
 	e_cmd_args
 }	t_token_type;
 
-typedef struct s_cmdl
-{
-	char 			**content;
-	t_type			type;
-	t_token_type	token_type;
-	t_builtin_type	builtin_type;
-	struct s_cmdl	*next;
-}	t_cmdl;
-
 typedef struct s_pipe
 {
 	int				fd_read;
 	int				fd_write;
 	struct s_pipe	*next;
 }	t_pipe;
+
+typedef struct s_cmdl
+{
+	char 			**content;
+	t_type			type;
+	t_token_type	token_type;
+	t_builtin_type	builtin_type;
+	t_pipe			pipe;
+	struct s_cmdl	*next;
+}	t_cmdl;
 
 typedef struct s_ex_tree
 {
