@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   creat_env.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:27:21 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/10 13:13:05 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/12 11:57:51 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,7 @@ int len_to_dollar(char *str)
 	i = 0;
 	while (str[i])
 	{
-		if (str[i] == '$')
+		if (str[i] == '$' || str[i] == '\'' || str[i] == '\"')
 			return (i);
 		i++;
 	}

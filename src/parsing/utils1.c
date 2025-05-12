@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils1.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/10 13:23:31 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/11 18:08:50 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ char	**advanced_split(char *str, char *charset)
 	(void)j;
 	len = count_words(str, charset);
 	if (len ==  -1)
-		return (ft_putstr_fd("syntax error\n", 1), NULL);
+		return (ft_putstr_fd("syntax error near unexpected token \n", 1), NULL);
 	result = (char **)ft_malloc(sizeof(char *) * (len + 1));
 	if (!result)
 		return (0);
