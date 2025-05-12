@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/12 09:34:41 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/12 18:17:31 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,7 @@ typedef struct s_pipe
 {
 	int				fd_read;
 	int				fd_write;
+	int				option;
 	struct s_pipe	*next;
 }	t_pipe;
 

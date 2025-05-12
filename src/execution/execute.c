@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/12 11:57:49 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/12 18:51:23 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,6 +96,10 @@ void	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 	if (pid == 0)
 	{
 		redirections(cmdl);
+		if (cmdl->pipe.option == 1)
+			close (cmdl->pipe.fd_read);
+		else if (cmdl->pipe.option == 0)
+			close (cmdl->pipe.fd_write);
 		cmd = validate_cmd(cmd_args[0]);
 		env = creat_2d_env(gob.envlst);
 		if (execve(cmd, cmd_args, env) == -1)
@@ -111,6 +115,16 @@ int	execute(t_ex_tree *tree)
 	t_pid	*pids;
 	int		vfd[2];
 
+	if (tree->cmdl->pipe.option == 1)
+	{
+		dup2(tree->cmdl->pipe.fd_write, 1);
+		close (tree->cmdl->pipe.fd_write);
+	}
+	else if (tree->cmdl->pipe.option == 0)
+	{
+		dup2(tree->cmdl->pipe.fd_read, 0);
+		close (tree->cmdl->pipe.fd_write);
+	}
 	if (tree->cmdl->type == e_and)
 	{
 		return (!(!execute(tree->left) && !execute(tree->right)));
@@ -124,7 +138,11 @@ int	execute(t_ex_tree *tree)
 		pipe(vfd);
 		tree->left->cmdl->pipe.fd_write = vfd[1];
 		tree->left->cmdl->pipe.fd_read = vfd[0];
+		tree->left->cmdl->pipe.option = 1;
 		execute(tree->left);
+		tree->right->cmdl->pipe.fd_write = vfd[1];
+		tree->right->cmdl->pipe.fd_read = vfd[0];
+		tree->right->cmdl->pipe.option = 0;
 		return (execute(tree->right));
 	}
 	else if (tree->cmdl->type == e_builtin)
