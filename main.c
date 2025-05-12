@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/12 13:40:11 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/12 20:59:14 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,23 +47,23 @@ int	main(int ac, char **av, char **envp)
 			if (cmds && check_syntax_error(&cmds, line))
 			{
 				recreat_linked_list(&cmds, line, cmd_args);
-				t_cmdl *node = cmds;
-				while (node)
-				{
-					int i = 0;
-					while (node->content[i])
-					{
-						printf("-%d-", node->pipe.fd_read);
-						i++;
-					}
-					printf("\n");
-					node = node->next;
-				}
+				expand_commands(&cmds);
+				// t_cmdl *node = cmds;
+				// while (node)
+				// {
+				// 	int i = 0;
+				// 	while (node->content[i])
+				// 	{
+				// 		printf("-%d-", node->pipe.fd_read);
+				// 		i++;
+				// 	}
+				// 	printf("\n");
+				// 	node = node->next;
+				// }
 				tree = set_cmdl_in_tree(cmds);
 				execute(tree);
 			}
 		}
-
 		// handdle_builtins(cmds->content);
 		free(line);
 		ft_lstclear_heap (&gob.heap);

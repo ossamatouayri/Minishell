@@ -94,60 +94,58 @@ char *search_for_value(char *str)
 	}
 	return (new);
 }
+char *extract_key(char *str)
+{
+	int len;
+	char *key;
 
-int count_len_after_expand(char *str)
+	len = len_to_dollar(str);
+	key = ft_malloc(len + 1);
+	ft_strncpy(key, str, len);
+	key[len] = '\0';
+	return (key);
+}
+
+int count_until_quote(char *str, char quote)
 {
 	int i;
-	int total;
-	int new_len;
-	char quote;
-	int len;
-	t_envp *node;
 
-	node = gob.envlst;
 	i = 0;
-	total = 0;
-	new_len = 0;
+	while (str[i] && str[i] != quote)
+	{
+		i++;
+	}
+	return (i);
+}
+
+char *change_value_expand(char *str)
+{
+	int len;
+	char quote;
+	char *key;
+	char *new;
+	char *save;
+	int index;
+	int expand;
+	t_envp *node;
+	int i;
+
+	i = 0;
+	len = 0;
+	expand = 1;
+	index = 0;
+	node = gob.envlst;
+	new = NULL;
 	while (str[i])
 	{
 		if (str[i] == '\'' || str[i] == '\"')
 		{
 			quote = str[i];
 			i++;
+			len = count_until_quote(str + i, quote);
 		}
-		if (str[i] == '$' && quote != '\'')
-		{
-			while (str[i] && str[i] == '$')
-				i++;
-			len = len_to_dollar(str + i);
-			while (node)
-			{
-				if (!ft_strncmp(str + i, node->key, len))
-				{
-					total += ft_strlen(node->value);
-					i += len;
-				}
-				node = node->next;
-			}
-		}
-		while (str[i] && str[i] != quote)
-			i++;
-		i++;
 	}
-	return (total + new_len);
-}
-
-char *change_value_expand(char *str)
-{
-	// char *save;
-	// char *new;
-	int new_len;
-	// int i;
-
-	// i = 0;
-	new_len = count_len_after_expand(str);
-	printf("%d\n", new_len);
-	return (str);
+	return (new);
 }
 char **expand_values(char **str)
 {
