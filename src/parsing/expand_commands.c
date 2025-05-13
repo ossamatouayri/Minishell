@@ -103,51 +103,62 @@ char *extract_key(char *str, int len)
 	key[len] = '\0';
 	return (key);
 }
-
-int count_variable_len(char *str)
+int count_key(char *str)
 {
 	int i;
+
+	i = 0;
+	while (str[i] && str[i] != '$' && ft_isalnum(str[i]))
+		i++;
+	return (i);
+}
+int count_variable_len(char *str)
+{
 	int len;
 	char *key;
 	t_envp *node;
+	int total;
 
-	i = 1;
-	len = 0;
+	len = count_key(str + 1);
+	key = extract_key(str + 1, len);
 	node = gob.envlst;
-	while (str[i] && str[i] != '$' && !ft_isalnum(str[i]))
-	{
-		len++;
-		i++;
-	}
-	key = extract_key(str, len);
+	total = 0;
 	while (node)
 	{
 		if (!ft_strcmp(key, node->key))
 		{
-			len += ft_strlen(node->value);
+			total = ft_strlen(node->value);
+			break;
 		}
 		node = node->next;
 	}
-	return (i);
+	return (total);
 }
 
 int count_len_atfer_expand(char *str)
 {
 	int i;
 	int len;
+	int variable;
 
 	i = 0;
+	variable = 0;
 	len = 0;
 	while (str[i])
 	{
-		if (str[i] == '$' && !inside_single_quote(str, i))
+		if (str[i] == '$' && !inside_single_quote(str, i) && str[i + 1] != '$')
 		{
-			len += count_variable_len(str + i);
+			variable = count_variable_len(str + i);
+			len += variable;
+			i += count_key(str + i + 1) + 1;
 		}
-		len++;
-		i++;
+		else
+		{
+			len++;
+			i++;
+		}
 	}
-	return (0);
+	return (len);
 }
 
 
@@ -174,20 +185,66 @@ int inside_single_quote(char *str, int i)
 	}
 	return (0);
 }
+char *expand_variable(char *str)
+{
+	int i;
+	int len;
+	char *expanded;
+	char *key;
+	t_envp *node;
+
+	node = gob.envlst;
+	len = count_variable_len(str);
+	expanded = ft_malloc(len + 1);
+	if (!expanded)
+		return (NULL);
+	i = count_key(str + 1);
+	key = extract_key(str + 1, i);
+	while (node)
+	{
+		if (!ft_strcmp(key, node->key))
+		{
+			expanded = node->value;
+			break;
+		}
+		node = node->next;
+	}
+	return (expanded);
+}
 char *change_value_expand(char *str)
 {
 	int i;
+	char *new;
+	int len;
+	int variable;
+	char *join;
 
 	i = 0;
+	variable = 0;
+	len = count_len_atfer_expand(str);
+	printf("len is:%d\n", len);
+	new = ft_malloc(len + 1);
 	while (str[i])
 	{
-		if (str[i] == '$' && inside_single_quote(str, i))
+		if (str[i] == '$' && !inside_single_quote(str, i) && str[i + 1] != '$')
 		{
-			printf("yes\n");
+			join = expand_variable(str + i);
+			if (!count_key(str + i + 1))
+			{
+				len = ft_strlen(new);
+				new[len] = str[i];
+			}else
+				new = ft_strjoin(new, join);
+			i += count_key(str + i + 1) + 1;
 		}
-		i++;
+		else
+		{
+			len = ft_strlen(new);
+			new[len] = str[i];
+			i++;
+		}
 	}
-	return (str);
+	return (new);
 }
 char **expand_values(char **str)
 {
