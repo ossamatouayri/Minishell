@@ -94,59 +94,99 @@ char *search_for_value(char *str)
 	}
 	return (new);
 }
-
-int count_len_after_expand(char *str)
+char *extract_key(char *str, int len)
 {
-	int i;
-	int total;
-	int new_len;
-	char quote;
-	int len;
-	t_envp *node;
+	char *key;
 
-	node = gob.envlst;
-	i = 0;
-	total = 0;
-	new_len = 0;
-	while (str[i])
-	{
-		if (str[i] == '\'' || str[i] == '\"')
-		{
-			quote = str[i];
-			i++;
-		}
-		if (str[i] == '$' && quote != '\'')
-		{
-			while (str[i] && str[i] == '$')
-				i++;
-			len = len_to_dollar(str + i);
-			while (node)
-			{
-				if (!ft_strncmp(str + i, node->key, len))
-				{
-					total += ft_strlen(node->value);
-					i += len;
-				}
-				node = node->next;
-			}
-		}
-		while (str[i] && str[i] != quote)
-			i++;
-		i++;
-	}
-	return (total + new_len);
+	key = ft_malloc(len + 1);
+	ft_strncpy(key, str, len);
+	key[len] = '\0';
+	return (key);
 }
 
+int count_variable_len(char *str)
+{
+	int i;
+	int len;
+	char *key;
+	t_envp *node;
+
+	i = 1;
+	len = 0;
+	node = gob.envlst;
+	while (str[i] && str[i] != '$' && !ft_isalnum(str[i]))
+	{
+		len++;
+		i++;
+	}
+	key = extract_key(str, len);
+	while (node)
+	{
+		if (!ft_strcmp(key, node->key))
+		{
+			len += ft_strlen(node->value);
+		}
+		node = node->next;
+	}
+	return (i);
+}
+
+int count_len_atfer_expand(char *str)
+{
+	int i;
+	int len;
+
+	i = 0;
+	len = 0;
+	while (str[i])
+	{
+		if (str[i] == '$' && !inside_single_quote(str, i))
+		{
+			len += count_variable_len(str + i);
+		}
+		len++;
+		i++;
+	}
+	return (0);
+}
+
+
+int inside_single_quote(char *str, int i)
+{
+	int j;
+	char quote;
+
+	j = 0;
+	while (str[j])
+	{
+		if (str[j] == '\'' || str[j] == '\"')
+		{
+			quote = str[j];
+			j++;
+		}
+		while (str[j] && str[j] != quote)
+		{
+			if (str[j] == '$' && j == i && quote == '\'')
+				return (1);
+			j++;
+		}
+		j++;
+	}
+	return (0);
+}
 char *change_value_expand(char *str)
 {
-	// char *save;
-	// char *new;
-	int new_len;
-	// int i;
+	int i;
 
-	// i = 0;
-	new_len = count_len_after_expand(str);
-	printf("%d\n", new_len);
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] == '$' && inside_single_quote(str, i))
+		{
+			printf("yes\n");
+		}
+		i++;
+	}
 	return (str);
 }
 char **expand_values(char **str)

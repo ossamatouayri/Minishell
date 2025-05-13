@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/13 09:41:03 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/13 14:33:35 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,7 @@ int search_for_dollar(char **content);
 int should_expand(char **content);
 void expand_commands(t_cmdl **cmds);
 char **expand_values(char **str);
+int inside_single_quote(char *str, int i);
 
 
 // this for execution part
