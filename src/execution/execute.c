@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execute.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/12 19:17:37 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/13 09:56:12 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,6 +115,7 @@ int	execute(t_ex_tree *tree)
 	t_pid	*pids;
 	int		vfd[2];
 
+	printf ("-> %s > %d\n", tree->cmdl->content[0], tree->cmdl->pipe.option);
 	if (tree->cmdl->pipe.option == 1)
 	{
 		dup2(tree->cmdl->pipe.fd_write, 1);
@@ -123,7 +124,7 @@ int	execute(t_ex_tree *tree)
 	else if (tree->cmdl->pipe.option == 0)
 	{
 		dup2(tree->cmdl->pipe.fd_read, 0);
-		close (tree->cmdl->pipe.fd_write);
+		close (tree->cmdl->pipe.fd_read);
 	}
 	if (tree->cmdl->type == e_and)
 	{
