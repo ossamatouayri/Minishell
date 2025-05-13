@@ -3,17 +3,17 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: blessed <blessed@student.42.fr>            +#+  +:+       +#+         #
+#    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/05/13 09:40:56 by blessed          ###   ########.fr        #
+#    Updated: 2025/05/13 21:59:46 by ostouayr         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 # Compiler and flags
 NAME        = minishell
 CC          = cc
-CFLAGS      = -Wall -Wextra -Werror -I.
+CFLAGS      = -Wall -Wextra -Werror -I -g.
 
 # Directories
 BUILTINS_DIR     = ./src/builtins

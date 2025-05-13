@@ -160,6 +160,9 @@ int count_len_atfer_expand(char *str)
 	}
 	return (len);
 }
+#define single_quoted 1
+#define double_quoted 0
+#define quoted 2
 
 
 int inside_single_quote(char *str, int i)
@@ -168,6 +171,7 @@ int inside_single_quote(char *str, int i)
 	char quote;
 
 	j = 0;
+
 	while (str[j])
 	{
 		if (str[j] == '\'' || str[j] == '\"')
@@ -181,6 +185,8 @@ int inside_single_quote(char *str, int i)
 				return (1);
 			j++;
 		}
+		if (str[j] == quote)
+			quote = '\0';
 		j++;
 	}
 	return (0);
@@ -195,21 +201,18 @@ char *expand_variable(char *str)
 
 	node = gob.envlst;
 	len = count_variable_len(str);
-	expanded = ft_malloc(len + 1);
-	if (!expanded)
-		return (NULL);
 	i = count_key(str + 1);
 	key = extract_key(str + 1, i);
 	while (node)
 	{
 		if (!ft_strcmp(key, node->key))
 		{
-			expanded = node->value;
-			break;
+			expanded = ft_strdup(node->value);
+			return (expanded);
 		}
 		node = node->next;
 	}
-	return (expanded);
+	return (NULL);
 }
 char *change_value_expand(char *str)
 {
@@ -222,28 +225,32 @@ char *change_value_expand(char *str)
 	i = 0;
 	variable = 0;
 	len = count_len_atfer_expand(str);
-	printf("len is:%d\n", len);
 	new = ft_malloc(len + 1);
 	while (str[i])
 	{
 		if (str[i] == '$' && !inside_single_quote(str, i) && str[i + 1] != '$')
 		{
 			join = expand_variable(str + i);
+			len += ft_strlen(join);
 			if (!count_key(str + i + 1))
 			{
-				len = ft_strlen(new);
 				new[len] = str[i];
+				len++;
 			}else
+			{
 				new = ft_strjoin(new, join);
+				printf("this is:%s\n", new);
+			}
 			i += count_key(str + i + 1) + 1;
 		}
 		else
 		{
-			len = ft_strlen(new);
 			new[len] = str[i];
+			len++;
 			i++;
 		}
 	}
+	new[len] = '\0';
 	return (new);
 }
 char **expand_values(char **str)
