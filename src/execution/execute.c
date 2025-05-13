@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execute.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/13 17:40:47 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/13 18:27:55 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,7 +112,6 @@ void	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 
 int	execute(t_ex_tree *tree, t_pid **pids)
 {
-	t_pid	*pids;
 	int		vfd[2];
 
 	printf ("-> %s > %d\n", tree->cmdl->content[0], tree->cmdl->pipe.option);
@@ -128,11 +127,19 @@ int	execute(t_ex_tree *tree, t_pid **pids)
 	// }
 	if (tree->cmdl->type == e_and)
 	{
-		return (!(!execute(tree->left) && !execute(tree->right)));
+		execute(tree->left, pids);
+		ft_lstwait_pid(*pids, &gob.exit_statu);
+		gob.exit_statu = WEXITSTATUS (gob.exit_statu);
+		if (gob.exit_statu == 0)
+			execute(tree->right, pids);
 	}
 	else if (tree->cmdl->type == e_or)
 	{
-		return (!(!execute(tree->left) || !execute(tree->right)));
+		execute(tree->left, pids);
+		ft_lstwait_pid(*pids, &gob.exit_statu);
+		gob.exit_statu = WEXITSTATUS (gob.exit_statu);
+		if (gob.exit_statu != 0)
+			execute(tree->right, pids);
 	}
 	else if (tree->cmdl->type == e_pipe)
 	{
@@ -144,14 +151,14 @@ int	execute(t_ex_tree *tree, t_pid **pids)
 		int in = dup(0);
 		dup2(vfd[1], 1);
 		close(vfd[1]);
-		execute(tree->left);
+		execute(tree->left, pids);
 		dup2(1, out);
 		dup2(vfd[0], 0);
 		close(vfd[0]);
 		tree->right->cmdl->pipe.fd_write = vfd[1];
 		tree->right->cmdl->pipe.fd_read = vfd[0];
 		tree->right->cmdl->pipe.option = 0;
-		execute(tree->right);
+		execute(tree->right, pids);
 		dup2(0, in);
 		return (gob.exit_statu);
 	}
@@ -162,8 +169,6 @@ int	execute(t_ex_tree *tree, t_pid **pids)
 	else if (tree->cmdl->type == e_cmd)
 	{
 		run_cmd(tree->cmdl, tree->cmdl->content, pids);
-		ft_lstwait_pid(pids, &gob.exit_statu);
-		gob.exit_statu = WEXITSTATUS (gob.exit_statu);
 		return (gob.exit_statu);
 	}
 	return (1);

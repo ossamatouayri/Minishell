@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/13 09:40:54 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/13 18:58:27 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,14 @@ int	main(int ac, char **av, char **envp)
 	char		**cmd_args;
 	t_cmdl		*cmds;
 	t_ex_tree	*tree;
+	t_pid		*pids;
 
 	(void)ac;
 	(void)av;
 
 	cmds = NULL;
 	gob.envlst = NULL;
+	pids = NULL;
 	creat_env(envp, &gob.envlst);
 	while (1)
 	{
@@ -60,7 +62,10 @@ int	main(int ac, char **av, char **envp)
 				// 	node = node->next;
 				// }
 				tree = set_cmdl_in_tree(cmds);
-				execute(tree);
+				execute(tree, &pids);
+				printf ("%p -_- %d\n", pids, gob.exit_statu);
+				ft_lstwait_pid(pids, &gob.exit_statu);
+				gob.exit_statu = WEXITSTATUS (gob.exit_statu);
 			}
 		}
 		free(line);

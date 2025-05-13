@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/13 09:41:03 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/13 18:13:53 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ char **expand_values(char **str);
 // this for execution part
 
 t_ex_tree	*set_cmdl_in_tree(t_cmdl *cmdl);
-int			execute(t_ex_tree *tree);
+int			execute(t_ex_tree *tree, t_pid **pids);
 void		update_env(char *arg);
 char		*validate_cmd(char *cmd);
 char		*get_absolute_path(char *path, char *cmd);
