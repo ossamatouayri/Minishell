@@ -132,6 +132,8 @@ int count_variable_len(char *str)
 		}
 		node = node->next;
 	}
+	if (!str[1])
+		total = 1;
 	return (total);
 }
 
@@ -219,38 +221,38 @@ char *change_value_expand(char *str)
 	int i;
 	char *new;
 	int len;
-	int variable;
+	int l;
 	char *join;
 
 	i = 0;
-	variable = 0;
 	len = count_len_atfer_expand(str);
 	new = ft_malloc(len + 1);
+	if (!new)
+		return (NULL);
+	l = 0;
 	while (str[i])
 	{
 		if (str[i] == '$' && !inside_single_quote(str, i) && str[i + 1] != '$')
 		{
 			join = expand_variable(str + i);
-			len += ft_strlen(join);
+			l += ft_strlen(join);
 			if (!count_key(str + i + 1))
 			{
-				new[len] = str[i];
-				len++;
+				new[l] = str[i];
+				l++;
 			}else
 			{
-				new = ft_strjoin(new, join);
-				printf("this is:%s\n", new);
+				ft_strlcat(new, join, len + 1);
 			}
 			i += count_key(str + i + 1) + 1;
 		}
 		else
 		{
-			new[len] = str[i];
-			len++;
+			new[l] = str[i];
+			l++;
 			i++;
 		}
 	}
-	new[len] = '\0';
 	return (new);
 }
 char **expand_values(char **str)
