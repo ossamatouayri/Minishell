@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/14 19:22:28 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/14 19:32:57 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ int	main(int ac, char **av, char **envp)
 	char		*line;
 	char		**cmd_args;
 	t_cmdl		*cmds;
+	t_ex_tree	*tree;
+	t_pid		*pids;
 
 	(void)ac;
 	(void)av;
@@ -59,9 +61,12 @@ int	main(int ac, char **av, char **envp)
 				// 	printf("\n");
 				// 	node = node->next;
 				// }
-				t_ex_tree	*tree;
+				// t_ex_tree	*tree;
 				tree = set_cmdl_in_tree(cmds);
-				execute(tree);
+				pids = NULL;
+				execute(tree, &pids);
+				ft_lstwait_pid(pids, &gob.exit_statu);
+				gob.exit_statu = WEXITSTATUS (gob.exit_statu);
 			}
 		}
 		free(line);
