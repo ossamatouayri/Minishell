@@ -162,10 +162,6 @@ int count_len_atfer_expand(char *str)
 	}
 	return (len);
 }
-#define single_quoted 1
-#define double_quoted 0
-#define quoted 2
-
 
 int inside_single_quote(char *str, int i)
 {
@@ -173,8 +169,7 @@ int inside_single_quote(char *str, int i)
 	char quote;
 
 	j = 0;
-
-	while (str[j])
+	while (str[j] != '\0')
 	{
 		if (str[j] == '\'' || str[j] == '\"')
 		{
@@ -183,16 +178,21 @@ int inside_single_quote(char *str, int i)
 		}
 		while (str[j] && str[j] != quote)
 		{
+			if(quote != '\'' && quote != '\"' && (str[j] == '\'' || str[j] == '\"'))
+				break;
 			if (str[j] == '$' && j == i && quote == '\'')
 				return (1);
 			j++;
 		}
-		if (str[j] == quote)
+		if (str[j] && str[j] == quote)
+		{
 			quote = '\0';
-		j++;
+			j++;
+		}
 	}
 	return (0);
 }
+
 char *expand_variable(char *str)
 {
 	int i;
