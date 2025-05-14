@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/14 19:22:32 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/14 19:52:19 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ void	redirections(t_cmdl *cmdl)
 			fd = open (cmdl->next->content[0], O_RDONLY);
 			if (fd == -1)
 				ft_error("Error: file not found", 1);
-			dup2(fd, 0); // it fail search why?
+			dup2(fd, 0); // dup may fail search why?
 			close (fd);
 		}
 		else if (cmdl->type == e_redirect && cmdl->token_type == e_out)
