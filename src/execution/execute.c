@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/13 18:27:55 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/14 09:32:34 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,7 +114,7 @@ int	execute(t_ex_tree *tree, t_pid **pids)
 {
 	int		vfd[2];
 
-	printf ("-> %s > %d\n", tree->cmdl->content[0], tree->cmdl->pipe.option);
+	// printf ("-> %s > %d\n", tree->cmdl->content[0], tree->cmdl->pipe.option);
 	// if (tree->cmdl->pipe.option == 1)
 	// {
 	// 	dup2(tree->cmdl->pipe.fd_write, 1);
@@ -152,14 +152,14 @@ int	execute(t_ex_tree *tree, t_pid **pids)
 		dup2(vfd[1], 1);
 		close(vfd[1]);
 		execute(tree->left, pids);
-		dup2(1, out);
+		dup2(out, 1);
 		dup2(vfd[0], 0);
 		close(vfd[0]);
 		tree->right->cmdl->pipe.fd_write = vfd[1];
 		tree->right->cmdl->pipe.fd_read = vfd[0];
 		tree->right->cmdl->pipe.option = 0;
 		execute(tree->right, pids);
-		dup2(0, in);
+		dup2(in, 0);
 		return (gob.exit_statu);
 	}
 	else if (tree->cmdl->type == e_builtin)
