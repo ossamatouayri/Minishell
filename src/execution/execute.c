@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/15 17:43:33 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/15 18:10:16 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,16 +108,14 @@ int	execute(t_ex_tree *tree, t_pid **pids)
 
 	if (tree->cmdl->type == e_and)
 	{
-		execute(tree->left, pids);
-		ft_lstwait_pid(*pids, &gob.exit_statu);
+		(execute(tree->left, pids), ft_lstwait_pid(*pids, &gob.exit_statu));
 		gob.exit_statu = WEXITSTATUS (gob.exit_statu);
 		if (gob.exit_statu == 0)
 			execute(tree->right, pids);
 	}
 	else if (tree->cmdl->type == e_or)
 	{
-		execute(tree->left, pids);
-		ft_lstwait_pid(*pids, &gob.exit_statu);
+		(execute(tree->left, pids), ft_lstwait_pid(*pids, &gob.exit_statu));
 		gob.exit_statu = WEXITSTATUS (gob.exit_statu);
 		if (gob.exit_statu != 0)
 			execute(tree->right, pids);
@@ -127,22 +125,11 @@ int	execute(t_ex_tree *tree, t_pid **pids)
 		pipe(vfd);
 		out = dup(1);
 		in = dup(0);
-		tree->left->cmdl->pipe.fd_write = vfd[1];
-		tree->left->cmdl->pipe.fd_read = vfd[0];
 		tree->left->cmdl->pipe.option = 1;
-		dup2(vfd[1], 1);
-		close(vfd[1]);
-		execute(tree->left, pids);
-		dup2(out, 1);
-		close (out);
-		dup2(vfd[0], 0);
-		close(vfd[0]);
-		tree->right->cmdl->pipe.fd_write = vfd[1];
-		tree->right->cmdl->pipe.fd_read = vfd[0];
+		(dup2(vfd[1], 1), close(vfd[1]), execute(tree->left, pids));
+		(dup2(out, 1), close (out), dup2(vfd[0], 0), close(vfd[0]));
 		tree->right->cmdl->pipe.option = 0;
-		execute(tree->right, pids);
-		dup2(in, 0);
-		close (in);
+		(execute(tree->right, pids), dup2(in, 0), close (in));
 	}
 	else if (tree->cmdl->type == e_builtin)
 	{
