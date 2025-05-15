@@ -3,54 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   execute.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/14 19:52:19 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/15 09:37:39 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
-
-int	execute_builtin(t_cmdl *cmdl)
-{
-	if (cmdl->builtin_type == e_echo)
-	{
-		b_echo(cmdl->content + 1);
-		return (0);
-	}
-	else if (cmdl->builtin_type == e_pwd)
-	{
-		b_pwd(cmdl->content + 1);
-		return (gob.exit_statu);
-	}
-	else if (cmdl->builtin_type == e_env)
-	{
-		b_env(cmdl->content + 1);
-		return (gob.exit_statu);
-	}
-	else if (cmdl->builtin_type == e_cd)
-	{
-		b_cd(cmdl->content + 1);
-		return (gob.exit_statu);
-	}
-	else if (cmdl->builtin_type == e_unset)
-	{
-		b_unset(cmdl->content + 1);
-		return (0);
-	}
-	else if (cmdl->builtin_type == e_exit)
-	{
-		b_exit(cmdl->content + 1);
-		return (gob.exit_statu);
-	}
-	else if (cmdl->builtin_type == e_export)
-	{
-		b_export(cmdl->content + 1);
-		return (gob.exit_statu);
-	}
-	return (0);
-}
 
 void	redirections(t_cmdl *cmdl)
 {
@@ -86,6 +46,55 @@ void	redirections(t_cmdl *cmdl)
 	}
 }
 
+int	execute_builtin(t_cmdl *cmdl)
+{
+	int	out;
+	int	in;
+	out = dup(1);
+	in = dup(0);
+	redirections(cmdl);
+	if (cmdl->builtin_type == e_echo)
+	{
+		b_echo(cmdl->content + 1);
+		return (0);
+	}
+	else if (cmdl->builtin_type == e_pwd)
+	{
+		b_pwd(cmdl->content + 1);
+		return (gob.exit_statu);
+	}
+	else if (cmdl->builtin_type == e_env)
+	{
+		b_env(cmdl->content + 1);
+		return (gob.exit_statu);
+	}
+	else if (cmdl->builtin_type == e_cd)
+	{
+		b_cd(cmdl->content + 1);
+		return (gob.exit_statu);
+	}
+	else if (cmdl->builtin_type == e_unset)
+	{
+		b_unset(cmdl->content + 1);
+		return (0);
+	}
+	else if (cmdl->builtin_type == e_exit)
+	{
+		b_exit(cmdl->content + 1);
+		return (gob.exit_statu);
+	}
+	else if (cmdl->builtin_type == e_export)
+	{
+		b_export(cmdl->content + 1);
+		return (gob.exit_statu);
+	}
+	dup2(out, 1);
+	close (out);
+	dup2(in, 0);
+	close (in);
+	return (0);
+}
+
 void	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 {
 	int		pid;
@@ -115,6 +124,7 @@ int	execute(t_ex_tree *tree, t_pid **pids)
 	int		vfd[2];
 	int		out;
 	int		in;
+	int		pid;
 
 	if (tree->cmdl->type == e_and)
 	{
@@ -144,6 +154,7 @@ int	execute(t_ex_tree *tree, t_pid **pids)
 		close(vfd[1]);
 		execute(tree->left, pids);
 		dup2(out, 1);
+		close (out);
 		dup2(vfd[0], 0);
 		close(vfd[0]);
 		tree->right->cmdl->pipe.fd_write = vfd[1];
@@ -151,16 +162,23 @@ int	execute(t_ex_tree *tree, t_pid **pids)
 		tree->right->cmdl->pipe.option = 0;
 		execute(tree->right, pids);
 		dup2(in, 0);
-		return (gob.exit_statu);
+		close (in);
 	}
 	else if (tree->cmdl->type == e_builtin)
 	{
-		return (execute_builtin(tree->cmdl));
+		if (tree->cmdl->pipe.option != -1)
+		{
+			pid = fork();
+			if (pid == 0)
+			{
+				ft_lstadd_back_pid(pids, ft_lstnew_pid(pid));
+				exit (execute_builtin(tree->cmdl));
+			}
+		}
+		else
+			return (execute_builtin(tree->cmdl));
 	}
 	else if (tree->cmdl->type == e_cmd)
-	{
 		run_cmd(tree->cmdl, tree->cmdl->content, pids);
-		return (gob.exit_statu);
-	}
-	return (1);
+	return (gob.exit_statu);
 }
