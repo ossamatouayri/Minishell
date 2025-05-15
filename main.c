@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/14 19:32:57 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/15 16:12:11 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@ int	main(int ac, char **av, char **envp)
 	char		*line;
 	char		**cmd_args;
 	t_cmdl		*cmds;
-	t_ex_tree	*tree;
-	t_pid		*pids;
+	// t_ex_tree	*tree;
+	// t_pid		*pids;
 
 	(void)ac;
 	(void)av;
@@ -49,24 +49,24 @@ int	main(int ac, char **av, char **envp)
 			{
 				recreat_linked_list(&cmds, line, cmd_args);
 				expand_commands(&cmds);
-				// t_cmdl *node = cmds;
-				// while (node)
-				// {
-				// 	int i = 0;
-				// 	while (node->content[i])
-				// 	{
-				// 		printf("-%s-", node->content[i]);
-				// 		i++;
-				// 	}
-				// 	printf("\n");
-				// 	node = node->next;
-				// }
+				t_cmdl *node = cmds;
+				while (node)
+				{
+					int i = 0;
+					while (node->content[i])
+					{
+						printf("-%s-", node->content[i]);
+						i++;
+					}
+					printf("\n");
+					node = node->next;
+				}
 				// t_ex_tree	*tree;
-				tree = set_cmdl_in_tree(cmds);
-				pids = NULL;
-				execute(tree, &pids);
-				ft_lstwait_pid(pids, &gob.exit_statu);
-				gob.exit_statu = WEXITSTATUS (gob.exit_statu);
+				// tree = set_cmdl_in_tree(cmds);
+				// pids = NULL;
+				// execute(tree, &pids);
+				// ft_lstwait_pid(pids, &gob.exit_statu);
+				// gob.exit_statu = WEXITSTATUS (gob.exit_statu);
 			}
 		}
 		free(line);

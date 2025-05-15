@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:31:33 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/10 21:39:26 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/15 17:44:37 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ int	count_words(char *str, char *charset)
 				i++;
 			else if (str[i] == '|' && str[i + 1] == '|')
 				i++;
-			if (checksep(str[i], "()") || (str[i] != str[i - 1]))
+			if (i && (checksep(str[i], "()") || (str[i] != str[i - 1])))
 				op = 0;
 			if (op++ == 0)
 				len++;
@@ -69,7 +69,8 @@ int	count_words(char *str, char *charset)
 				while (str[i] != '\0' && str[i] != quote)
 					i++;
 			}
-			i++;
+			if (str[i])
+				i++;
 		}
 		op = 0;
 	}
@@ -91,7 +92,8 @@ int	lentosep(char *str, char *charset)
 			while (str[i] != '\0' && str[i] != quote)
 			i++;
 		}
-		i++;
+		if (str[i])
+			i++;
 	}
 	return (i);
 }
@@ -152,7 +154,8 @@ void complete_split(char **result, char *str, char *charset)
 				while (*str != '\0' && *str != quote)
 					str++;
 			}
-			str++;
+			if (*str)
+				str++;
 		}
 		i = 0;
 	}

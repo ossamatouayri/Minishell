@@ -283,7 +283,9 @@ void expand_commands(t_cmdl **cmds)
 	node = *cmds;
 	while (node)
 	{
-		if (search_for_dollar(node->content))
+		if (!ft_strcmp(node->content[0], "<<"))
+			node = node->next;
+		else if (search_for_dollar(node->content))
 		{
 			node->content = expand_values(node->content);
 		}

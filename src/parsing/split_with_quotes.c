@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   split_with_quotes.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 14:42:56 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/10 13:34:46 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/15 17:46:29 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ int	count_words_with_quotes(char *s, char c)
 				while (*s && *s != quote)
 					s++;
 			}
+		if (*s)
 			s++;
 		}
 	}
@@ -53,7 +54,8 @@ int len_to_separator(char *s, char c)
 			while(s[i] && s[i] != quote)
 				i++;
 		}
-		i++;
+		if (s[i])
+			i++;
 	}
 	return (i);
 }
@@ -109,6 +111,7 @@ char	**filler(char const *s, char c, size_t word_len)
 				while (*s && *s != quote)
 					s++;
 			}
+		if (*s)
 			s++;
 		}
 	}
