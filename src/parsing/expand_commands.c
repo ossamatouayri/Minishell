@@ -122,7 +122,7 @@ int count_variable_len(char *str)
 	len = count_key(str + 1);
 	key = extract_key(str + 1, len);
 	node = gob.envlst;
-	total = 0;
+	total = 1;
 	while (node)
 	{
 		if (!ft_strcmp(key, node->key))
@@ -132,8 +132,6 @@ int count_variable_len(char *str)
 		}
 		node = node->next;
 	}
-	if (!str[1])
-		total = 1;
 	return (total);
 }
 
