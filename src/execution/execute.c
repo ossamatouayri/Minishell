@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/15 09:37:39 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/15 15:11:47 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,49 +50,29 @@ int	execute_builtin(t_cmdl *cmdl)
 {
 	int	out;
 	int	in;
+
 	out = dup(1);
 	in = dup(0);
 	redirections(cmdl);
 	if (cmdl->builtin_type == e_echo)
-	{
 		b_echo(cmdl->content + 1);
-		return (0);
-	}
 	else if (cmdl->builtin_type == e_pwd)
-	{
 		b_pwd(cmdl->content + 1);
-		return (gob.exit_statu);
-	}
 	else if (cmdl->builtin_type == e_env)
-	{
 		b_env(cmdl->content + 1);
-		return (gob.exit_statu);
-	}
 	else if (cmdl->builtin_type == e_cd)
-	{
 		b_cd(cmdl->content + 1);
-		return (gob.exit_statu);
-	}
 	else if (cmdl->builtin_type == e_unset)
-	{
 		b_unset(cmdl->content + 1);
-		return (0);
-	}
 	else if (cmdl->builtin_type == e_exit)
-	{
 		b_exit(cmdl->content + 1);
-		return (gob.exit_statu);
-	}
 	else if (cmdl->builtin_type == e_export)
-	{
 		b_export(cmdl->content + 1);
-		return (gob.exit_statu);
-	}
 	dup2(out, 1);
 	close (out);
 	dup2(in, 0);
 	close (in);
-	return (0);
+	return (gob.exit_statu);
 }
 
 void	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
@@ -105,10 +85,10 @@ void	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 	if (pid == 0)
 	{
 		redirections(cmdl);
-		if (cmdl->pipe.option == 1)
-			close (cmdl->pipe.fd_read);
-		else if (cmdl->pipe.option == 0)
-			close (cmdl->pipe.fd_write);
+		// if (cmdl->pipe.option == 1)
+		// 	close (cmdl->pipe.fd_read);
+		// else if (cmdl->pipe.option == 0)
+		// 	close (cmdl->pipe.fd_write);
 		cmd = validate_cmd(cmd_args[0]);
 		env = creat_2d_env(gob.envlst);
 		if (execve(cmd, cmd_args, env) == -1)
