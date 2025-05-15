@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/15 15:11:47 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/15 17:43:33 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -160,5 +160,12 @@ int	execute(t_ex_tree *tree, t_pid **pids)
 	}
 	else if (tree->cmdl->type == e_cmd)
 		run_cmd(tree->cmdl, tree->cmdl->content, pids);
+	else if (tree->cmdl->type == e_redirect)
+	{
+		out = dup(1);
+		in = dup(0);
+		redirections(tree->cmdl);
+		(dup2(out, 1), close (out), dup2(in, 0), close (in));
+	}
 	return (gob.exit_statu);
 }

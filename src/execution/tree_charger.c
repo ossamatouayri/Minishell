@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/15 15:15:36 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/15 16:34:45 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,7 +103,8 @@ t_ex_tree *set_cmdl_in_tree(t_cmdl *cmdl)
 		return (NULL);
 	tree = ft_lstnew_tree(NULL);
 	halfs = divide_cmdl(cmdl, tree, &found);
-	//printf ("%s\n", halfs.right_half->cmdl->content[0]);
+	// printf ("%s\n", halfs.right_half->cmdl->content[0]);
+	// printf ("%s\n", halfs.left_half->cmdl->content[0]);
 	if (found == TRUE)
 	{
 		tree->left = set_cmdl_in_tree(halfs.left_half->cmdl);
