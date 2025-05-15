@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstnew_newlst.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 14:19:36 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/12 18:19:20 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/15 22:05:33 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,6 +112,7 @@ t_cmdl	*ft_lstnew_newlst(char **content, char *type)
 	new->pipe.fd_read = -1;
 	new->pipe.fd_write = -1;
 	new->pipe.option = -1;
+	new->fd = -1;
 	new->next = NULL;
 	complet_lstnew_lst(&new, content, type);
 	return (new);

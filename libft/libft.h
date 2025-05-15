@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/14 21:37:29 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/15 21:42:01 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,7 @@ typedef struct s_cmdl
 {
 	char 			**content;
 	t_type			type;
+	int				fd;
 	t_token_type	token_type;
 	t_builtin_type	builtin_type;
 	t_pipe			pipe;

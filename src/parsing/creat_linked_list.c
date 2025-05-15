@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   creat_linked_list.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:28:24 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/10 13:20:53 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/15 18:38:21 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,9 +112,11 @@ void transform_linked_list(t_cmdl **cmds)
 	t_cmdl *save;
 
 	node = *cmds;
+	save = NULL;
 	while (node)
 	{
-		if (node->next && node->type == e_file && (node->next->type == e_cmd || node->next->type == e_builtin))
+		if (node->next && save && node->type == e_file
+			&& (node->next->type == e_cmd || node->next->type == e_builtin))
 		{
 			tmp = node->next;
 			save->content = join_array(save->content, tmp->content);
