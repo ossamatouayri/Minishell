@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:28:24 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/15 18:38:21 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/16 22:29:00 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void creat_linked_list(t_cmdl **cmds, char **cmd_args, char *line)
 	int len;
 
 	i = 0;
-	len = count_words(line ,"&|<>()");
+	len = count_words(line);
 	while (i < len)
 	{
 		arr = ft_split_with_quotes(cmd_args[i], ' ');
@@ -43,7 +43,7 @@ void recreat_linked_list(t_cmdl **cmds,char *line,  char **cmd_args)
 
 	i = 0;
 	*cmds = NULL;
-	len = count_words(line , "&|<>()");
+	len = count_words(line);
 	while (i < len)
 	{
 		arr = ft_split_with_quotes(cmd_args[i], ' ');

@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/16 20:35:00 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/16 22:27:32 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ char	**advanced_split(char *str, char *charset)
 	j = 0;
 	(void)i;
 	(void)j;
-	len = count_words(str, charset);
+	len = count_words(str);
 	if (len ==  -1)
 		return (ft_putstr_fd("syntax error near unexpected token \n", 1), NULL);
 	result = (char **)ft_malloc(sizeof(char *) * (len + 1));
