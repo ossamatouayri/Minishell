@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/14 19:31:31 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/16 11:13:13 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,30 +52,31 @@ int		check_for_unclosed_quote(char *str);
 void	creat_env(char **envp, t_envp **envlst);
 int		check_expand(char **content);
 
-int check_is_operator(char *operator);
-int	is_place(t_cmdl **cmds);
-int check_for_unclosed_quote(char *str);
-char *find_value(char *env);
-int len_to_dollar(char *str);
-int len_to_equal(char *envp);
-char *find_key(char *envp);
-void complete_split(char **result, char *str, char *charset);
+int		check_is_operator(char *operator);
+int		is_place(t_cmdl **cmds);
+int		check_for_unclosed_quote(char *str);
+char	*find_value(char *env);
+int		len_to_dollar(char *str);
+int		len_to_equal(char *envp);
+char	*find_key(char *envp);
+void	complete_split(char **result, char *str, char *charset);
 char	*ft_strncpy(char *dest, char *src,int n);
-int	check_closed_parentheses(t_cmdl **cmds);
-int check_redirections(char *content);
+int		check_closed_parentheses(t_cmdl **cmds);
+int		check_redirections(char *content);
 void	transform_linked_list(t_cmdl **cmds);
-char **join_array(char **cmd, char **options);
-int count_array_length(char **arr);
-void remove_quotes(t_cmdl **cmds);
-char **apply_remove_quotes(char **content);
-char *remove_and_copy(char *content);
-int count_new_size(char *str);
-int check_quotes(char **content);
-int search_for_dollar(char **content);
-int should_expand(char **content);
-void expand_commands(t_cmdl **cmds);
-char **expand_values(char **str);
-int inside_single_quote(char *str, int i);
+char	**join_array(char **cmd, char **options);
+int		count_array_length(char **arr);
+void	remove_quotes(t_cmdl **cmds);
+char	**apply_remove_quotes(char **content);
+char	*remove_and_copy(char *content);
+int		count_new_size(char *str);
+int		check_quotes(char **content);
+int		search_for_dollar(char **content);
+int		should_expand(char **content);
+void	expand_commands(t_cmdl **cmds);
+char	**expand_values(char **str);
+int		inside_single_quote(char *str, int i);
+void	sorter(t_cmdl **cmdl);
 
 
 // this for execution part

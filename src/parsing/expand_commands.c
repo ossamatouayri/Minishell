@@ -194,13 +194,13 @@ int inside_single_quote(char *str, int i)
 char *expand_variable(char *str)
 {
 	int i;
-	int len;
+	// int len;
 	char *expanded;
 	char *key;
 	t_envp *node;
 
 	node = gob.envlst;
-	len = count_variable_len(str);
+	// len = count_variable_len(str);
 	i = count_key(str + 1);
 	key = extract_key(str + 1, i);
 	while (node)
