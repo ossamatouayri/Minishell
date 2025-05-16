@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sorter.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 18:41:27 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/16 11:34:09 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/16 15:04:26 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ void	sorter(t_cmdl **cmdl)
 {
 	if (is_there_cmd(*cmdl) == TRUE)
 	{
-		printf ("hi\n");
+		// printf ("hi\n");
 		while ((*cmdl)->type != e_cmd && (*cmdl)->type != e_builtin)
 		{
 			// printf ("hi\n");

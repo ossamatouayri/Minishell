@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execute.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/16 11:18:48 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/16 15:04:14 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,7 @@ int	execute(t_ex_tree *tree, t_pid **pids)
 
 	if (tree->cmdl->type == e_redirect)
 		sorter(&(tree->cmdl));
-	printf ("%s\n", tree->cmdl->content[0]);
+	// printf ("%s\n", tree->cmdl->content[0]);
 	if (tree->cmdl->type == e_and)
 	{
 		(execute(tree->left, pids), ft_lstwait_pid(*pids, &gob.exit_statu));
