@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/15 21:42:01 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/16 15:43:31 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -172,7 +172,7 @@ int		ft_lstsize_env(t_envp *lst);
 size_t	ft_strlento(const char *s, char to);
 int		ft_str_isalnum(char *s, int len);
 char	*ft_strndup(const char *s1, size_t len);
-void	ft_error(char *error, int statu);
+void	ft_error(char *error, int statu, int is_exit);
 t_pid	*ft_lstnew_pid(int pid);
 t_pid	*ft_lstlast_pid(t_pid *lst);
 void	ft_lstadd_back_pid(t_pid **lst, t_pid *new);

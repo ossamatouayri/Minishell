@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execution_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/10 11:17:57 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/16 15:50:24 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,7 @@ char	*validate_cmd(char *cmd)
 	}
 	if (ret == -1)
 	{
-
-		ft_error("Error: program not found", 127);
+		ft_error("Error: program not found", 127, 1);
 	}
 	return (absolute_path);
 }

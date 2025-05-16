@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   execute.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/16 11:18:48 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/16 15:49:28 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-void	redirections(t_cmdl *cmdl)
+void	redirections(t_cmdl *cmdl, int is_exit)
 {
 	int	fd;
 
@@ -22,7 +22,10 @@ void	redirections(t_cmdl *cmdl)
 		{
 			fd = open (cmdl->next->content[0], O_RDONLY);
 			if (fd == -1)
-				ft_error("Error: file not found", 1);
+			{
+				ft_error("Error: file not found", 1, is_exit);
+				return ;
+			}
 			dup2(fd, 0); // dup may fail search why?
 			close (fd);
 		}
@@ -30,7 +33,10 @@ void	redirections(t_cmdl *cmdl)
 		{
 			fd = open (cmdl->next->content[0], O_TRUNC | O_WRONLY | O_CREAT, 0644);
 			if (fd == -1)
-				ft_error("Error: Can't open file or creat it", 1);
+			{
+				ft_error("Error: Can't open file or creat it", 1, is_exit);
+				return ;
+			}
 			dup2(fd, 1);
 			close (fd);
 		}
@@ -38,7 +44,10 @@ void	redirections(t_cmdl *cmdl)
 		{
 			fd = open (cmdl->next->content[0], O_WRONLY | O_APPEND | O_CREAT, 0644);
 			if (fd == -1)
-				ft_error("Error: Can't open file or creat it", 1);
+			{
+				ft_error("Error: Can't open file or creat it", 1, is_exit);
+				return ;
+			}
 			dup2(fd, 1);
 			close (fd);
 		}
@@ -46,14 +55,14 @@ void	redirections(t_cmdl *cmdl)
 	}
 }
 
-int	execute_builtin(t_cmdl *cmdl)
+int	execute_builtin(t_cmdl *cmdl, int is_exit)
 {
 	int	out;
 	int	in;
 
 	out = dup(1);
 	in = dup(0);
-	redirections(cmdl);
+	redirections(cmdl, is_exit);
 	if (cmdl->builtin_type == e_echo)
 		b_echo(cmdl->content + 1);
 	else if (cmdl->builtin_type == e_pwd)
@@ -84,7 +93,7 @@ void	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 	pid = fork();
 	if (pid == 0)
 	{
-		redirections(cmdl);
+		redirections(cmdl, 1);
 		// if (cmdl->pipe.option == 1)
 		// 	close (cmdl->pipe.fd_read);
 		// else if (cmdl->pipe.option == 0)
@@ -93,7 +102,7 @@ void	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 		env = creat_2d_env(gob.envlst);
 		if (execve(cmd, cmd_args, env) == -1)
 		{
-			ft_error("Error: can't run command", 126);
+			ft_error("Error: can't run command", 126, 1);
 		}
 	}
 	ft_lstadd_back_pid(pids, ft_lstnew_pid(pid));
@@ -108,7 +117,6 @@ int	execute(t_ex_tree *tree, t_pid **pids)
 
 	if (tree->cmdl->type == e_redirect)
 		sorter(&(tree->cmdl));
-	printf ("%s\n", tree->cmdl->content[0]);
 	if (tree->cmdl->type == e_and)
 	{
 		(execute(tree->left, pids), ft_lstwait_pid(*pids, &gob.exit_statu));
@@ -142,11 +150,11 @@ int	execute(t_ex_tree *tree, t_pid **pids)
 			if (pid == 0)
 			{
 				ft_lstadd_back_pid(pids, ft_lstnew_pid(pid));
-				exit (execute_builtin(tree->cmdl));
+				exit (execute_builtin(tree->cmdl, 1));
 			}
 		}
 		else
-			return (execute_builtin(tree->cmdl));
+			return (execute_builtin(tree->cmdl, 0));
 	}
 	else if (tree->cmdl->type == e_cmd)
 		run_cmd(tree->cmdl, tree->cmdl->content, pids);
@@ -154,7 +162,7 @@ int	execute(t_ex_tree *tree, t_pid **pids)
 	{
 		out = dup(1);
 		in = dup(0);
-		redirections(tree->cmdl);
+		redirections(tree->cmdl, 0);
 		(dup2(out, 1), close (out), dup2(in, 0), close (in));
 	}
 	return (gob.exit_statu);
