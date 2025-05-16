@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   validat_syntax_err2.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:23:04 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/10 13:10:43 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/16 21:05:46 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@ int check_syntax_inside_parentheses(t_cmdl **cmds)
 			if (!ft_strncmp(node->content[0], "(", 1) && !check_is_operator(node->next->content[0]) && \
 				ft_strncmp(node->next->content[0], "(", 1))
 				return (printf("syntax error near unexpected token `%s'\n", node->next->content[0]), 0);
-			else if (!check_is_operator(node->content[0]) && !ft_strncmp(node->next->content[0], ")", 1))
+			else if ((check_redirections(node->content[0]) || !check_is_operator(node->content[0]))
+				&& !ft_strncmp(node->next->content[0], ")", 1))
 				return (printf("syntax error near unexpected token `%s'\n", node->next->content[0]), 0);
 			else if (!ft_strncmp(node->content[0], "(", 1) && !ft_strncmp(node->next->content[0], ")", 1))
 				return (printf("syntax error near unexpected token `%s'\n", node->next->content[0]), 0);

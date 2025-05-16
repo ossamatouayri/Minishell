@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/16 16:47:36 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/16 20:34:09 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	main(int ac, char **av, char **envp)
 	char		**cmd_args;
 	t_cmdl		*cmds;
 	// t_ex_tree	*tree;
-	// t_pid		*pids;
+	t_pid		*pids;
 
 	(void)ac;
 	(void)av;
@@ -62,12 +62,12 @@ int	main(int ac, char **av, char **envp)
 				// 	printf("\n");
 				// 	node = node->next;
 				// }
-				// t_ex_tree	*tree;
-				// tree = set_cmdl_in_tree(cmds);
-				// pids = NULL;
-				// execute(tree, &pids);
-				// ft_lstwait_pid(pids, &gob.exit_statu);
-				// gob.exit_statu = WEXITSTATUS (gob.exit_statu);
+				t_ex_tree	*tree;
+				tree = set_cmdl_in_tree(cmds);
+				pids = NULL;
+				execute(tree, &pids);
+				ft_lstwait_pid(pids, &gob.exit_statu);
+				gob.exit_statu = WEXITSTATUS (gob.exit_statu);
 			}
 		}
 		free(line);

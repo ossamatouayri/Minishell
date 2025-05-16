@@ -70,14 +70,14 @@ int	open_her_doc(char *delimiter)
 	while (1)
 	{
 		line = readline("heredoc>");
-		if (!ft_strcmp(line, new))
+		if (!line || !ft_strcmp(line, new))
 			break;
 		if (!expand)
-			write(fds[1], line, ft_strlen(line));
+			ft_putendl_fd(line, fds[1]);
 		else
 		{
 			line_ex = change_value_expand_here_doc(line);
-			write(fds[1], line_ex, ft_strlen(line_ex));
+			ft_putendl_fd(line_ex, fds[1]);
 		}
 		free(line);
 	}
