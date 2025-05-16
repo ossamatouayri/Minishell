@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/16 15:49:28 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/16 18:34:02 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,8 @@ void	redirections(t_cmdl *cmdl, int is_exit)
 			dup2(fd, 1);
 			close (fd);
 		}
+		else if (cmdl->type == e_redirect && cmdl->token_type == e_heredoc)
+			(dup2(cmdl->fd, 0), close (cmdl->fd));
 		cmdl = cmdl->next;
 	}
 }
