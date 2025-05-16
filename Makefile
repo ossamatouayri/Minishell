@@ -6,7 +6,7 @@
 #    By: blessed <blessed@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/05/16 15:52:22 by blessed          ###   ########.fr        #
+#    Updated: 2025/05/16 22:28:53 by blessed          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,11 +23,11 @@ EXECUTION_DIR   = ./src/execution
 # Files and objects
 SRCS        = main.c   $(PARSER_DIR)/validat_syntax_err2.c $(PARSER_DIR)/validat_syntax_err.c \
 						$(PARSER_DIR)/utils1.c $(PARSER_DIR)/split_with_quotes.c \
-						$(PARSER_DIR)/creat_linked_list.c $(PARSER_DIR)/expand_variables.c \
+						$(PARSER_DIR)/creat_linked_list.c\
 						$(PARSER_DIR)/creat_env.c $(PARSER_DIR)/advanced_split.c \
 						$(PARSER_DIR)/remove_quotes.c $(PARSER_DIR)/expand_commands.c \
-						$(PARSER_DIR)/creat_here_doc.c \
-						$(PARSER_DIR)/sorter.c \
+						$(PARSER_DIR)/creat_here_doc.c $(PARSER_DIR)/complete_expand_commands.c \
+						$(PARSER_DIR)/sorter.c $(PARSER_DIR)/expand_commands_utils.c\
 						$(BUILTINS_DIR)/b_echo.c $(BUILTINS_DIR)/b_exit.c $(BUILTINS_DIR)/b_cd.c \
 						$(BUILTINS_DIR)/b_env.c $(BUILTINS_DIR)/b_pwd.c $(BUILTINS_DIR)/b_unset.c \
 						$(BUILTINS_DIR)/b_export.c $(BUILTINS_DIR)/b_export_utils.c $(BUILTINS_DIR)/get_env_value.c \

@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:22:15 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/10 18:57:00 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/16 20:44:02 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,9 +80,7 @@ int check_closed_parentheses(t_cmdl **cmds)
 int check_is_operator(char *operator)
 {
 	if (ft_strncmp(operator, "&&", 2) && ft_strncmp(operator, "||", 2) \
-	&& ft_strncmp(operator, "|", 1) && ft_strncmp(operator, "&", 1)
-	&& ft_strncmp(operator, ">", 1) && ft_strncmp(operator, ">>", 1)
-	&& ft_strncmp(operator, "<", 1) && ft_strncmp(operator, "<<", 1))
+	&& ft_strncmp(operator, "|", 1) && ft_strncmp(operator, "&", 1))
 		return (1);
 	return (0);
 }

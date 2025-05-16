@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils1.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/11 18:08:50 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/16 20:35:00 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,32 @@ int check_redirections(char *content)
 		!ft_strncmp(content, "<", 2) || !ft_strncmp(content, "<<", 3))
 		return (1);
 	return (0);
+}
+
+int count_len_after_remove_quotes(char *delimiter)
+{
+	int i;
+	char quote;
+	int len;
+
+	i = 0;
+	len = 0;
+	while (delimiter[i])
+	{
+		if (delimiter[i] == '\'' || delimiter[i] == '\"')
+		{
+			quote = delimiter[i];
+			i++;
+		}
+		while (delimiter[i] && delimiter[i] != quote)
+		{
+			len++;
+			i++;
+		}
+		if (delimiter[i])
+			i++;
+	}
+	return (len);
 }
 
 char	**advanced_split(char *str, char *charset)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/16 11:13:13 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/16 17:06:45 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,25 @@ void	expand_commands(t_cmdl **cmds);
 char	**expand_values(char **str);
 int		inside_single_quote(char *str, int i);
 void	sorter(t_cmdl **cmdl);
+void creat_her_docs(t_cmdl **cmds);
+int	open_her_doc(char *delimiter);
+char *creat_new_delimiter(char *delimiter);
+int count_len_after_remove_quotes(char *delimiter);
+int check_expand_inside(char *delimiter);
+int check_dollar_in(char *str);
+char *search_for_value(char *str);
+char *extract_key(char *str, int len);
+int count_key(char *str);
+int count_variable_len(char *str);
+int count_len_atfer_expand(char *str);
+int inside_single_quote(char *str, int i);
+char *expand_variable(char *str);
+char *change_value_expand(char *str);
+char **expand_values(char **str);
+void expand_commands(t_cmdl **cmds);
+
+char *change_value_expand_here_doc(char *str);
+
 
 
 // this for execution part

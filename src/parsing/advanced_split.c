@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:31:33 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/15 17:44:37 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/16 21:19:35 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ int	checksep(char c, char *charset)
 	int	i;
 
 	i = 0;
+	if (!c)
+		return (0);
 	while (charset[i])
 	{
 		if (c == charset[i])
@@ -42,15 +44,13 @@ int	count_words(char *str, char *charset)
 	{
 		while ((str[i] != '\0' && checksep(str[i], charset)))
 		{
-			if (checksep(str[i + 1], "<>&|") && str[i] != str[i + 1])
-				return (-1);
 			if (str[i] == '&' && str[i + 1] != '&')
 				return (-1);
 			else if (str[i] == '&' && str[i + 1] == '&')
 				i++;
 			else if (str[i] == '|' && str[i + 1] == '|')
 				i++;
-			if (i && (checksep(str[i], "()") || (str[i] != str[i - 1])))
+			if (i && (checksep(str[i], "()&|") || (str[i] != str[i - 1])))
 				op = 0;
 			if (op++ == 0)
 				len++;
@@ -108,8 +108,10 @@ char	*copy_word(char *str, char *charset, int status)
 	len = 0;
 	if (status == 1)
 		len = lentosep(str, charset);
-	else if (checksep(str[i + 1], "<>&|"))
+	else if (checksep(str[i + 1], "<>&|") && str[i] == str[i + 1])
 		len = 2;
+	else if (checksep(str[i + 1], "<>&|") && str[i] != str[i + 1])
+		len = 1;
 	else if (!checksep(str[i + 1], "<>&|"))
 		len = 1;
 	word = (char *)ft_malloc(sizeof(char) * (len + 1));
@@ -137,9 +139,9 @@ void complete_split(char **result, char *str, char *charset)
 		{
 			if (i == 0 || checksep(*str, charset))
 				result[j++] = copy_word(str, charset, 0);
-			if (checksep(*(str + 1),"<>&|"))
+			if (checksep(*(str + 1),"<>&|") && *str == *(str + 1))
 				str += 2;
-			else if (!checksep(*(str + 1),"<>&|"))
+			else
 				str++;
 			i++;
 		}
@@ -159,5 +161,4 @@ void complete_split(char **result, char *str, char *charset)
 		}
 		i = 0;
 	}
-	result[j] = NULL;
 }
