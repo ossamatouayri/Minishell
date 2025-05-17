@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   advanced_split.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:31:33 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/16 21:19:35 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/17 12:57:49 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,48 +30,70 @@ int	checksep(char c, char *charset)
 	return (0);
 }
 
-int	count_words(char *str, char *charset)
+int	complet_count_words(char *str, int *i, int *len, int *op)
+{
+	char	*charset;
+
+	charset = "&|<>()";
+	while ((str[*i] != '\0' && checksep(str[*i], charset)))
+	{
+		if (str[*i] == '&' && str[*i + 1] != '&')
+			return (-1);
+		else if (str[*i] == '&' && str[*i + 1] == '&')
+			*i = *i + 1;
+		else if (str[*i] == '|' && str[*i + 1] == '|')
+			*i = *i + 1;
+		if (*i && (checksep(str[*i], "()&|") || (str[*i] != str[*i - 1])))
+			*op = 0;
+		if (*op == 0)
+		{
+			*op = *op + 1;
+			*len = *len + 1;
+		}
+		*i = *i + 1;
+	}
+	return (0);
+}
+
+void	complet_count_words2(char *str, int *i)
+{
+	char	quote;
+	char	*charset;
+
+	charset = "&|<>()";
+	while ((str[*i] != '\0' && !checksep(str[*i], charset)))
+	{
+		if (str[*i] != '\0' && (str[*i] == '"' || str[*i] == '\''))
+		{
+			quote = str[*i];
+			*i = *i + 1;
+			while (str[*i] != '\0' && str[*i] != quote)
+			{
+				*i = *i + 1;
+			}
+		}
+		if (str[*i])
+			*i = *i + 1;
+	}
+}
+
+int	count_words(char *str)
 {
 	int	i;
 	int	len;
 	int	op;
-	char quote;
 
 	op = 0;
 	i = 0;
 	len = 0;
 	while (str[i] != '\0')
 	{
-		while ((str[i] != '\0' && checksep(str[i], charset)))
-		{
-			if (str[i] == '&' && str[i + 1] != '&')
-				return (-1);
-			else if (str[i] == '&' && str[i + 1] == '&')
-				i++;
-			else if (str[i] == '|' && str[i + 1] == '|')
-				i++;
-			if (i && (checksep(str[i], "()&|") || (str[i] != str[i - 1])))
-				op = 0;
-			if (op++ == 0)
-				len++;
-			i++;
-		}
+		complet_count_words(str, &i, &len, &op);
 		if (op > 2)
 			return (-1);
 		if (str[i] != '\0')
 			len++;
-		while ((str[i] != '\0' && !checksep(str[i], charset)))
-		{
-			if (str[i] != '\0' && (str[i] == '"' || str[i] == '\''))
-			{
-				quote = str[i];
-				i++;
-				while (str[i] != '\0' && str[i] != quote)
-					i++;
-			}
-			if (str[i])
-				i++;
-		}
+		complet_count_words2(str, &i);
 		op = 0;
 	}
 	return (len);
@@ -79,18 +101,19 @@ int	count_words(char *str, char *charset)
 
 int	lentosep(char *str, char *charset)
 {
-	int	i;
-	char quote;
+	int		i;
+	char	quote;
 
 	i = 0;
-	while ((str[i] == '"' || str[i] == '\'') || (str[i] != '\0' && !checksep(str[i], charset)))
+	while ((str[i] == '"' || str[i] == '\'')
+		|| (str[i] != '\0' && !checksep(str[i], charset)))
 	{
 		if (str[i] != '\0' && (str[i] == '"' || str[i] == '\''))
 		{
 			quote = str[i];
 			i++;
 			while (str[i] != '\0' && str[i] != quote)
-			i++;
+				i++;
 		}
 		if (str[i])
 			i++;
@@ -125,11 +148,12 @@ char	*copy_word(char *str, char *charset, int status)
 	word[i] = '\0';
 	return (word);
 }
-void complete_split(char **result, char *str, char *charset)
+
+void	complete_split(char **result, char *str, char *charset)
 {
-	int i;
-	int j;
-	char quote;
+	int		i;
+	int		j;
+	char	quote;
 
 	i = 0;
 	j = 0;
@@ -139,7 +163,7 @@ void complete_split(char **result, char *str, char *charset)
 		{
 			if (i == 0 || checksep(*str, charset))
 				result[j++] = copy_word(str, charset, 0);
-			if (checksep(*(str + 1),"<>&|") && *str == *(str + 1))
+			if (checksep(*(str + 1), "<>&|") && *str == *(str + 1))
 				str += 2;
 			else
 				str++;
