@@ -135,7 +135,7 @@ void creat_her_docs(t_cmdl **cmds)
 			node->fd = open_her_doc(node->next->content[0]);
 			char buff[10];
 			read(node->fd,buff, 10);
-			printf("buff is :%s\n", buff);
+			// printf("buff is :%s\n", buff);
 		}
 		node = node->next;
 	}

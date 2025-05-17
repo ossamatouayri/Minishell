@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tree_charger.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/16 15:05:52 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/17 12:08:46 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,30 @@ t_ex_tree	*ft_lstnew_tree(t_cmdl *node_cmdl)
 	return (new);
 }
 
+int	is_between_paren(t_cmdl *cmdl)
+{
+	int	pcounter;
+	int	found;
+
+	pcounter = 0;
+	found = FALSE;
+	if (cmdl->type != e_open)
+		return (FALSE);
+	while (cmdl)
+	{
+		if (cmdl->type == e_open)
+			pcounter++;
+		else if (cmdl->type == e_close)
+			pcounter--;
+		if (pcounter != 0)
+			found = TRUE;
+		if (found == TRUE && pcounter == FALSE && cmdl->next != NULL)
+			return (FALSE);
+		cmdl = cmdl->next;
+	}
+	return (TRUE);
+}
+
 t_halfs	divide_cmdl(t_cmdl *cmdl, t_ex_tree *tree, int *found)
 {
 	t_halfs halfs;
@@ -41,7 +65,7 @@ t_halfs	divide_cmdl(t_cmdl *cmdl, t_ex_tree *tree, int *found)
 	halfs.right_half = NULL;
 	halfs.left_half = NULL;
 	saver = cmdl;
-	if (cmdl->type == e_open)
+	if (is_between_paren(cmdl))
 	{
 		cmdl = cmdl->next;
 		saver = cmdl;
@@ -103,8 +127,6 @@ t_ex_tree *set_cmdl_in_tree(t_cmdl *cmdl)
 		return (NULL);
 	tree = ft_lstnew_tree(NULL);
 	halfs = divide_cmdl(cmdl, tree, &found);
-	// printf ("%s\n", halfs.right_half->cmdl->content[0]);
-	// printf ("%s\n", halfs.left_half->cmdl->content[0]);
 	if (found == TRUE)
 	{
 		tree->left = set_cmdl_in_tree(halfs.left_half->cmdl);
