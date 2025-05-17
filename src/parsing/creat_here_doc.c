@@ -84,6 +84,33 @@ int	open_her_doc(char *delimiter)
 	close(fds[1]);
 	return (fds[0]);
 }
+
+int count_len_atfer_expand_here_doc(char *str)
+{
+	int i;
+	int len;
+	int variable;
+
+	i = 0;
+	variable = 0;
+	len = 0;
+	while (str[i])
+	{
+		if (str[i] == '$' && str[i + 1] != '$')
+		{
+			variable = count_variable_len(str + i);
+			len += variable;
+			i += count_key(str + i + 1) + 1;
+		}
+		else
+		{
+			len++;
+			i++;
+		}
+	}
+	return (len);
+}
+
 char *change_value_expand_here_doc(char *str)
 {
 	int i;
@@ -93,7 +120,8 @@ char *change_value_expand_here_doc(char *str)
 	char *join;
 
 	i = 0;
-	len = count_len_atfer_expand(str);
+	len = count_len_atfer_expand_here_doc(str);
+	printf("%d\n", len);
 	new = ft_malloc(len + 1);
 	if (!new)
 		return (NULL);
@@ -108,7 +136,8 @@ char *change_value_expand_here_doc(char *str)
 			{
 				new[l] = str[i];
 				l++;
-			}else
+			}
+			else
 			{
 				ft_strlcat(new, join, len + 1);
 			}
