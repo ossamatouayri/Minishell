@@ -131,12 +131,7 @@ void creat_her_docs(t_cmdl **cmds)
 	while (node)
 	{
 		if (node->token_type == e_heredoc)
-		{
 			node->fd = open_her_doc(node->next->content[0]);
-			char buff[10];
-			read(node->fd,buff, 10);
-			printf("buff is :%s\n", buff);
-		}
 		node = node->next;
 	}
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/16 20:34:09 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/17 13:00:08 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,13 +53,19 @@ int	main(int ac, char **av, char **envp)
 				// t_cmdl *node = cmds;
 				// while (node)
 				// {
-				// 	int i = 0;
-				// 	while (node->content[i])
+				// 	if (node->token_type == e_heredoc)
 				// 	{
-				// 		printf("|%s|", node->content[i]);
-				// 		i++;
+				// 		char buff[100];
+				// 		read(node->fd,buff, 100);
+				// 		printf("buff is :%s\n", buff);
 				// 	}
-				// 	printf("\n");
+				// 	// int i = 0;
+				// 	// while (node->content[i])
+				// 	// {
+				// 	// 	printf("|%s|", node->content[i]);
+				// 	// 	i++;
+				// 	// }
+				// 	// printf("\n");
 				// 	node = node->next;
 				// }
 				t_ex_tree	*tree;

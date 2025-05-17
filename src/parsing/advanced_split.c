@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   advanced_split.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:31:33 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/16 23:13:58 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/17 12:57:49 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ int	complet_count_words(char *str, int *i, int *len, int *op)
 			*i = *i + 1;
 		else if (str[*i] == '|' && str[*i + 1] == '|')
 			*i = *i + 1;
-		if (i && (checksep(str[*i], "()&|") || (str[*i] != str[*i - 1])))
+		if (*i && (checksep(str[*i], "()&|") || (str[*i] != str[*i - 1])))
 			*op = 0;
 		if (*op == 0)
 		{
