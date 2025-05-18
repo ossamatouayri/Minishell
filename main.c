@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/17 13:00:08 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/18 17:16:11 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,22 +50,23 @@ int	main(int ac, char **av, char **envp)
 				recreat_linked_list(&cmds, line, cmd_args);
 				expand_commands(&cmds);
 				creat_her_docs(&cmds);
+				expand_wildcard(&cmds);
 				// t_cmdl *node = cmds;
 				// while (node)
 				// {
-				// 	if (node->token_type == e_heredoc)
-				// 	{
-				// 		char buff[100];
-				// 		read(node->fd,buff, 100);
-				// 		printf("buff is :%s\n", buff);
-				// 	}
-				// 	// int i = 0;
-				// 	// while (node->content[i])
+				// 	// if (node->token_type == e_heredoc)
 				// 	// {
-				// 	// 	printf("|%s|", node->content[i]);
-				// 	// 	i++;
+				// 	// 	// char buff[100];
+				// 	// 	// read(node->fd,buff, 100);
+				// 	// 	// printf("buff is :%s\n", buff);
 				// 	// }
-				// 	// printf("\n");
+				// 	int i = 0;
+				// 	while (node->content[i])
+				// 	{
+				// 		printf("|%s|%u|", node->content[i],node->token_type);
+				// 		i++;
+				// 	}
+				// 	printf("\n");
 				// 	node = node->next;
 				// }
 				t_ex_tree	*tree;

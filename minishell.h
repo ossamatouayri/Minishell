@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/16 22:27:53 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/18 19:02:25 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 
 # include <readline/readline.h>
 # include <readline/history.h>
+# include <dirent.h>
 # include "libft/libft.h"
 
 void	b_pwd(char **args);
@@ -96,7 +97,7 @@ void expand_commands(t_cmdl **cmds);
 
 char *change_value_expand_here_doc(char *str);
 
-
+void	expand_wildcard(t_cmdl **cmds);
 
 // this for execution part
 
