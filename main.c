@@ -6,13 +6,13 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/19 18:45:35 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/19 22:24:45 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-t_gob	gob;
+t_gob	g_ob;
 
 int	main(int ac, char **av, char **envp)
 {

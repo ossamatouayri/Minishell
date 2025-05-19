@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/19 18:37:46 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/19 22:31:41 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,8 @@ t_halfs	divide(int *found, t_cmdl *saver, t_cmdl **cmdl, t_tree *tree)
 {
 	t_halfs	halfs;
 
+	halfs.right_half = NULL;
+	halfs.left_half = NULL;
 	if (*found == TRUE)
 	{
 		(*cmdl) = saver;

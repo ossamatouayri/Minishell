@@ -6,7 +6,7 @@
 #    By: blessed <blessed@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/05/19 18:15:20 by blessed          ###   ########.fr        #
+#    Updated: 2025/05/19 21:27:29 by blessed          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -51,7 +51,7 @@ $(NAME): $(SRCS) $(LIBFT)
 
 $(LIBFT):
 	@echo "- Building libft..."
-	@make bonus -s -C libft
+	@make -s -C libft
 
 clean:
 	@echo "- Cleaning object files..."

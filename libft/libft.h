@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/19 18:45:35 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/19 21:19:31 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -185,5 +185,7 @@ void	ft_lstadd_back_heap(t_heap **lst, t_heap *new);
 void	*ft_malloc(size_t size);
 void	ft_free(void **ptr);
 t_tree	*ft_lstnew_tree(t_cmdl *node_cmdl);
+size_t	ft_strlenuntil(const char *s, char to);
+int		ft_strcmp_super(char *s1, char *s2);
 
 #endif
