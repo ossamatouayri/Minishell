@@ -51,6 +51,11 @@ char *expand_variable(char *str)
 
 	node = gob.envlst;
 	i = count_key(str + 1);
+	if (str[i] && str[i] == '?')
+	{
+		expanded = ft_itoa(gob.exit_statu);
+		return (expanded);
+	}
 	key = extract_key(str + 1, i);
 	while (node)
 	{
@@ -84,21 +89,13 @@ char *change_value_expand(char *str)
 			join = expand_variable(str + i);
 			l += ft_strlen(join);
 			if (!count_key(str + i + 1))
-			{
-				new[l] = str[i];
-				l++;
-			}else
-			{
+				new[l++] = str[i];
+			else
 				ft_strlcat(new, join, len + 1);
-			}
 			i += count_key(str + i + 1) + 1;
 		}
 		else
-		{
-			new[l] = str[i];
-			l++;
-			i++;
-		}
+			new[l++] = str[i++];
 	}
 	return (new);
 }

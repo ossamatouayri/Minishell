@@ -12,18 +12,22 @@
 
 #include "../../minishell.h"
 
-void	expand_wildcard(t_cmdl **cmds)
-{
-	t_cmdl *node;
-	int i;
+// void	expand_wildcard(t_cmdl **cmds)
+// {
+// 	t_cmdl *node;
+// 	int i;
+// 	t_cmdl *tmp;
 
-	node = *cms;
-	i = 0;
-	while (node)
-	{
-		while (node->content[i])
-		{
-			if (ft_strchr(node->content[i], '*'))
-		}
-	}
-}
+// 	node = *cmds;
+// 	i = 0;
+// 	while (node)
+// 	{
+// 		while (node->content[i])
+// 		{
+// 			if (ft_strchr(node->content[i], '*'))
+// 			{
+// 				node->content = creat_new_array(node->content);
+// 			}
+// 		}
+// 	}
+// }

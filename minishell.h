@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/18 19:02:25 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/19 18:05:15 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define MINISHELL_H
 
 # define TRUE 1
+# define SYN_ERR 2
 # define FALSE 0
 # define EQUAL 0
 
@@ -96,6 +97,7 @@ char **expand_values(char **str);
 void expand_commands(t_cmdl **cmds);
 
 char *change_value_expand_here_doc(char *str);
+void ft_put_message(int status, char *str);
 
 void	expand_wildcard(t_cmdl **cmds);
 

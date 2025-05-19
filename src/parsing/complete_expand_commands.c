@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 17:15:45 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/16 17:15:58 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/19 17:05:40 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ int count_key(char *str)
 	int i;
 
 	i = 0;
+	if (str[i] && str[i] == '?')
+		return (1);
 	while (str[i] && str[i] != '$' && ft_isalnum(str[i]))
 		i++;
 	return (i);

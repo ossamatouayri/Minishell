@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/18 17:16:11 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/19 21:36:15 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,20 +50,14 @@ int	main(int ac, char **av, char **envp)
 				recreat_linked_list(&cmds, line, cmd_args);
 				expand_commands(&cmds);
 				creat_her_docs(&cmds);
-				expand_wildcard(&cmds);
+				// expand_wildcard(&cmds);
 				// t_cmdl *node = cmds;
 				// while (node)
 				// {
-				// 	// if (node->token_type == e_heredoc)
-				// 	// {
-				// 	// 	// char buff[100];
-				// 	// 	// read(node->fd,buff, 100);
-				// 	// 	// printf("buff is :%s\n", buff);
-				// 	// }
-				// 	int i = 0;
+				// 		int i = 0;
 				// 	while (node->content[i])
 				// 	{
-				// 		printf("|%s|%u|", node->content[i],node->token_type);
+				// 		printf("|%s", node->content[i]);
 				// 		i++;
 				// 	}
 				// 	printf("\n");
