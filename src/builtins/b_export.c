@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_export.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/10 12:04:34 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/19 18:45:35 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ void	print_export(void)
 
 	memory = NULL;
 	node = NULL;
-	node = smallest_env(gob.envlst, &memory);
+	node = smallest_env(g_ob.envlst, &memory);
 	while (node)
 	{
 		printf ("declare -x %s", node->key);
@@ -74,7 +74,7 @@ void	print_export(void)
 				printf ("=\"%s\"", node->value);
 		}
 		printf ("\n");
-		node = smallest_env(gob.envlst, &memory);
+		node = smallest_env(g_ob.envlst, &memory);
 	}
 	ft_lstclear_env(&memory);
 }
@@ -84,7 +84,7 @@ void	b_export(char **args)
 	int	iter;
 
 	iter = 0;
-	gob.exit_statu = 0;
+	g_ob.exit_statu = 0;
 	if (args[0] == NULL)
 	{
 		print_export();

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_env.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/10 09:45:11 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/19 18:45:35 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static void	print_env(void)
 {
 	t_envp	*temp;
 
-	temp = gob.envlst;
+	temp = g_ob.envlst;
 	while (temp)
 	{
 		if (temp->value != NULL)
@@ -29,19 +29,19 @@ void	b_env(char **args)
 {
 	if (args[0] != NULL)
 	{
-		gob.exit_statu = 1;
+		g_ob.exit_statu = 1;
 		ft_putendl_fd("Error: env: too many arguments", 2);
 		return ;
 	}
-	else if (gob.envlst == NULL)
+	else if (g_ob.envlst == NULL)
 	{
-		gob.exit_statu = 1;
+		g_ob.exit_statu = 1;
 		ft_putendl_fd("Error: env: env not found", 2);
 		return ;
 	}
 	else
 	{
 		print_env();
-		gob.exit_statu = 0;
+		g_ob.exit_statu = 0;
 	}
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_commands_utils.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 17:14:31 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/16 17:14:51 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/19 18:45:33 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,7 @@ char *search_for_value(char *str)
 
 	if (!str)
 		return (NULL);
-	node = gob.envlst;
+	node = g_ob.envlst;
 	new = NULL;
 	while (node)
 	{

@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/16 15:50:24 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/19 18:45:35 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ char	*get_absolute_path(char *path, char *cmd)
 
 	exe = ft_strjoin(path, "/");
 	abs_path = ft_strjoin(exe, cmd);
-	// free(exe);
 	return (abs_path);
 }
 
@@ -57,7 +56,7 @@ char	**creat_2d_env(t_envp *lst)
 	int		size;
 	char	*var;
 
-	size = ft_lstsize_env(gob.envlst);
+	size = ft_lstsize_env(g_ob.envlst);
 	env = (char **)ft_malloc((size + 1) * 8);
 	idx = 0;
 	while (lst)
@@ -69,4 +68,28 @@ char	**creat_2d_env(t_envp *lst)
 	}
 	env[idx] = NULL;
 	return (env);
+}
+
+void	divide_by_pipe(t_tree *tree, t_cmdl **cmdl, t_cmdl *saver, int *found)
+{
+	int	pcounter;
+
+	pcounter = 0;
+	if (!*found)
+	{
+		(*cmdl) = saver;
+		while ((*cmdl))
+		{
+			if ((*cmdl)->type == e_open)
+				pcounter++;
+			else if ((*cmdl)->type == e_close)
+				pcounter--;
+			if (pcounter == 0 && (*cmdl)->type == e_pipe)
+			{
+				*found = TRUE;
+				tree->cmdl = (*cmdl);
+			}
+			(*cmdl) = (*cmdl)->next;
+		}
+	}
 }

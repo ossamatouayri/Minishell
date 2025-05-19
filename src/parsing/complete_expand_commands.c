@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complete_expand_commands.c                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 17:15:45 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/16 17:15:58 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/19 18:45:35 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int count_variable_len(char *str)
 
 	len = count_key(str + 1);
 	key = extract_key(str + 1, len);
-	node = gob.envlst;
+	node = g_ob.envlst;
 	total = 1;
 	while (node)
 	{

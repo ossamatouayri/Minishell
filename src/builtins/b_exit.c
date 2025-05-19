@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_exit.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/10 12:13:18 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/05/19 18:45:35 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,8 +57,8 @@ static unsigned long	ft_atoul(const char *str)
 
 void	free_all(void)
 {
-	ft_lstclear_env(&gob.envlst);
-	ft_lstclear_heap(&gob.heap);
+	ft_lstclear_env(&g_ob.envlst);
+	ft_lstclear_heap(&g_ob.heap);
 }
 
 void	b_exit(char **args)
@@ -69,7 +69,7 @@ void	b_exit(char **args)
 	{
 		free_all();
 		ft_putendl_fd ("exit", 1);
-		exit (gob.exit_statu);
+		exit (g_ob.exit_statu);
 	}
 	number = ft_atoul(args[0]);
 	if (is_numeric(args[0]) == FALSE || number > 9223372036854775807UL)
@@ -82,7 +82,7 @@ void	b_exit(char **args)
 	if (args[1] != NULL)
 	{
 		ft_putendl_fd("Error: exit: too many arguments", 2);
-		gob.exit_statu = 1;
+		g_ob.exit_statu = 1;
 		return ;
 	}
 	free_all();

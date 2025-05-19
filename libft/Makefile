@@ -16,7 +16,7 @@ BONUS_FILES_C = ft_lstnew_bonus.c ft_lstadd_front_bonus.c ft_lstsize_bonus.c \
 			ft_lstadd_back_pid.c ft_lstwait_pid.c ft_lstsize_env.c \
 			ft_lstnew_heap.c ft_lstlast_heap.c \
 			ft_lstadd_back_heap.c ft_lstclear_heap.c ft_lstdelone_heap.c \
-			ft_malloc.c ft_free.c
+			ft_malloc.c ft_free.c ft_lstnew_tree.c
 
 OBJF = $(SRC_FILES_C:.c=.o)
 

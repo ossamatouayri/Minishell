@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/16 22:27:53 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/19 18:34:29 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,13 @@
 # include <readline/readline.h>
 # include <readline/history.h>
 # include "libft/libft.h"
+
+
+typedef struct s_halfs
+{
+	t_tree	*left_half;
+	t_tree	*right_half;
+}	t_halfs;
 
 void	b_pwd(char **args);
 void	b_exit(char **args);
@@ -77,34 +84,41 @@ void	expand_commands(t_cmdl **cmds);
 char	**expand_values(char **str);
 int		inside_single_quote(char *str, int i);
 void	sorter(t_cmdl **cmdl);
-void creat_her_docs(t_cmdl **cmds);
-int	open_her_doc(char *delimiter);
-char *creat_new_delimiter(char *delimiter);
-int count_len_after_remove_quotes(char *delimiter);
-int check_expand_inside(char *delimiter);
-int check_dollar_in(char *str);
-char *search_for_value(char *str);
-char *extract_key(char *str, int len);
-int count_key(char *str);
-int count_variable_len(char *str);
-int count_len_atfer_expand(char *str);
-int inside_single_quote(char *str, int i);
-char *expand_variable(char *str);
-char *change_value_expand(char *str);
-char **expand_values(char **str);
-void expand_commands(t_cmdl **cmds);
+void	creat_her_docs(t_cmdl **cmds);
+int		open_her_doc(char *delimiter);
+char	*creat_new_delimiter(char *delimiter);
+int		count_len_after_remove_quotes(char *delimiter);
+int		check_expand_inside(char *delimiter);
+int		check_dollar_in(char *str);
+char	*search_for_value(char *str);
+char	*extract_key(char *str, int len);
+int		count_key(char *str);
+int		count_variable_len(char *str);
+int		count_len_atfer_expand(char *str);
+int		inside_single_quote(char *str, int i);
+char	*expand_variable(char *str);
+char	*change_value_expand(char *str);
+char	**expand_values(char **str);
+void	expand_commands(t_cmdl **cmds);
 
-char *change_value_expand_here_doc(char *str);
+char	*change_value_expand_here_doc(char *str);
 
 
 
 // this for execution part
 
-t_ex_tree	*set_cmdl_in_tree(t_cmdl *cmdl);
-int			execute(t_ex_tree *tree, t_pid **pids);
-void		update_env(char *arg);
-char		*validate_cmd(char *cmd);
-char		*get_absolute_path(char *path, char *cmd);
-char		**creat_2d_env(t_envp *lst);
-
+t_tree	*set_cmdl_in_tree(t_cmdl *cmdl);
+int		execute(t_tree *tree, t_pid **pids);
+void	update_env(char *arg);
+char	*validate_cmd(char *cmd);
+char	*get_absolute_path(char *path, char *cmd);
+char	**creat_2d_env(t_envp *lst);
+void	divide_by_pipe(t_tree *tree, t_cmdl **cmdl, t_cmdl *saver, int *found);
+void	redirections(t_cmdl *cmdl, int is_exit);
+int		execute_builtin(t_cmdl *cmdl, int is_exit);
+void	appender(t_cmdl *cmdl, int is_exit);
+void	truncater(t_cmdl *cmdl, int is_exit);
+void	piping(t_tree *tree, t_pid **pids);
+void	redirect(t_tree *tree);
+int		handle_builtins(t_tree *tree, t_pid **pids);
 #endif
