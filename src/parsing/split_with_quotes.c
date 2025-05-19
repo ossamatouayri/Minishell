@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 14:42:56 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/15 17:46:29 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/19 21:40:17 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,11 @@ int	count_words_with_quotes(char *s, char c)
 	count = 0;
 	while (*s)
 	{
-		while (*s && *s == c)
+		while (*s && (*s == c || *s == '\t'))
 			s++;
 		if (*s)
 			count++;
-		while (*s && *s != c)
+		while (*s && (*s != c && *s != '\t'))
 		{
 			if (*s && (*s == '"' || *s == '\''))
 			{
@@ -45,7 +45,7 @@ int len_to_separator(char *s, char c)
 	char quote;
 
 	i = 0;
-	while (s[i] && ((s[i] == '"' || s[i] == '\'') || (s[i] != c)))
+	while (s[i] && ((s[i] == '"' || s[i] == '\'') || (s[i] != c && s[i] != '\t')))
 	{
 		if (s[i] && (s[i]  == '"' || s[i] == '\''))
 		{
@@ -91,7 +91,7 @@ char	**filler(char const *s, char c, size_t word_len)
 	i = 0;
 	while (i < word_len)
 	{
-		while (*s && *s == c)
+		while (*s && (*s == c || *s == '\t'))
 			s++;
 		if (*s)
 		{
@@ -102,7 +102,7 @@ char	**filler(char const *s, char c, size_t word_len)
 			}
 			i++;
 		}
-		while (*s && *s != c)
+		while (*s && (*s != c && *s != '\t'))
 		{
 			if (*s && (*s == '"' || *s == '\''))
 			{

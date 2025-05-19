@@ -121,7 +121,6 @@ char *change_value_expand_here_doc(char *str)
 
 	i = 0;
 	len = count_len_atfer_expand_here_doc(str);
-	printf("%d\n", len);
 	new = ft_malloc(len + 1);
 	if (!new)
 		return (NULL);

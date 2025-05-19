@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/16 22:27:53 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/19 22:43:50 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,13 @@
 # define MINISHELL_H
 
 # define TRUE 1
+# define SYN_ERR 2
 # define FALSE 0
 # define EQUAL 0
 
 # include <readline/readline.h>
 # include <readline/history.h>
+# include <dirent.h>
 # include "libft/libft.h"
 
 void	b_pwd(char **args);
@@ -93,10 +95,13 @@ char *expand_variable(char *str);
 char *change_value_expand(char *str);
 char **expand_values(char **str);
 void expand_commands(t_cmdl **cmds);
+int	complet_count_words(char *str, int *i, int *len, int *op);
+void	complet_count_words2(char *str, int *i);
 
 char *change_value_expand_here_doc(char *str);
+void ft_put_message(int status, char *str);
 
-
+void	expand_wildcard(t_cmdl **cmds);
 
 // this for execution part
 

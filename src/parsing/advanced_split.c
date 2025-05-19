@@ -3,79 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   advanced_split.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:31:33 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/17 12:57:49 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/19 22:30:09 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-int	checksep(char c, char *charset)
-{
-	int	i;
-
-	i = 0;
-	if (!c)
-		return (0);
-	while (charset[i])
-	{
-		if (c == charset[i])
-		{
-			return (1);
-		}
-		i++;
-	}
-	return (0);
-}
-
-int	complet_count_words(char *str, int *i, int *len, int *op)
-{
-	char	*charset;
-
-	charset = "&|<>()";
-	while ((str[*i] != '\0' && checksep(str[*i], charset)))
-	{
-		if (str[*i] == '&' && str[*i + 1] != '&')
-			return (-1);
-		else if (str[*i] == '&' && str[*i + 1] == '&')
-			*i = *i + 1;
-		else if (str[*i] == '|' && str[*i + 1] == '|')
-			*i = *i + 1;
-		if (*i && (checksep(str[*i], "()&|") || (str[*i] != str[*i - 1])))
-			*op = 0;
-		if (*op == 0)
-		{
-			*op = *op + 1;
-			*len = *len + 1;
-		}
-		*i = *i + 1;
-	}
-	return (0);
-}
-
-void	complet_count_words2(char *str, int *i)
-{
-	char	quote;
-	char	*charset;
-
-	charset = "&|<>()";
-	while ((str[*i] != '\0' && !checksep(str[*i], charset)))
-	{
-		if (str[*i] != '\0' && (str[*i] == '"' || str[*i] == '\''))
-		{
-			quote = str[*i];
-			*i = *i + 1;
-			while (str[*i] != '\0' && str[*i] != quote)
-			{
-				*i = *i + 1;
-			}
-		}
-		if (str[*i])
-			*i = *i + 1;
-	}
-}
 
 int	count_words(char *str)
 {
@@ -88,7 +24,8 @@ int	count_words(char *str)
 	len = 0;
 	while (str[i] != '\0')
 	{
-		complet_count_words(str, &i, &len, &op);
+		if (complet_count_words(str, &i, &len, &op) == -1)
+			return (-1);
 		if (op > 2)
 			return (-1);
 		if (str[i] != '\0')
