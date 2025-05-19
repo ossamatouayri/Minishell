@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/19 18:05:15 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/19 22:43:50 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,6 +95,8 @@ char *expand_variable(char *str);
 char *change_value_expand(char *str);
 char **expand_values(char **str);
 void expand_commands(t_cmdl **cmds);
+int	complet_count_words(char *str, int *i, int *len, int *op);
+void	complet_count_words2(char *str, int *i);
 
 char *change_value_expand_here_doc(char *str);
 void ft_put_message(int status, char *str);
