@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/20 13:08:44 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/20 13:23:08 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,7 @@ char	*expand_variable(char *str);
 char	*change_value_expand(char *str);
 char	**expand_values(char **str);
 void	expand_commands(t_cmdl **cmds);
-void ft_put_message(int status, char *str);
+void	ft_put_message(int status, char *str);
 char	*change_value_expand_here_doc(char *str);
 
 
@@ -122,4 +122,5 @@ void	truncater(t_cmdl *cmdl, int is_exit);
 void	piping(t_tree *tree, t_pid **pids);
 void	redirect(t_tree *tree);
 int		handle_builtins(t_tree *tree, t_pid **pids);
+
 #endif
