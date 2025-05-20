@@ -3,31 +3,31 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/20 12:54:53 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/19 23:19:13 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-t_gob	gob;
+t_gob	g_ob;
 
 int	main(int ac, char **av, char **envp)
 {
 	char		*line;
 	char		**cmd_args;
 	t_cmdl		*cmds;
-	// t_ex_tree	*tree;
+	// t_tree	*tree;
 	t_pid		*pids;
 
 	(void)ac;
 	(void)av;
 
 	cmds = NULL;
-	gob.envlst = NULL;
-	creat_env(envp, &gob.envlst);
+	g_ob.envlst = NULL;
+	creat_env(envp, &g_ob.envlst);
 	while (1)
 	{
 		line = readline("minishell$ ");
@@ -35,8 +35,8 @@ int	main(int ac, char **av, char **envp)
 		{
 			rl_clear_history();
 			ft_putendl_fd ("exit", 1);
-			ft_lstclear_heap (&gob.heap);
-			ft_lstclear_env (&gob.envlst);
+			ft_lstclear_heap (&g_ob.heap);
+			ft_lstclear_env (&g_ob.envlst);
 			exit(EXIT_SUCCESS);
 		}
 		add_history(line);
@@ -50,29 +50,34 @@ int	main(int ac, char **av, char **envp)
 				recreat_linked_list(&cmds, line, cmd_args);
 				expand_commands(&cmds);
 				creat_her_docs(&cmds);
-				// expand_wildcard(&cmds);
 				// t_cmdl *node = cmds;
 				// while (node)
 				// {
-				// 		int i = 0;
-				// 	while (node->content[i])
+				// 	if (node->token_type == e_heredoc)
 				// 	{
-				// 		printf("|%s", node->content[i]);
-				// 		i++;
+				// 		char buff[100];
+				// 		read(node->fd,buff, 100);
+				// 		printf("buff is :%s\n", buff);
 				// 	}
-				// 	printf("\n");
+				// 	// int i = 0;
+				// 	// while (node->content[i])
+				// 	// {
+				// 	// 	printf("|%s|", node->content[i]);
+				// 	// 	i++;
+				// 	// }
+				// 	// printf("\n");
 				// 	node = node->next;
 				// }
-				t_ex_tree	*tree;
+				t_tree	*tree;
 				tree = set_cmdl_in_tree(cmds);
 				pids = NULL;
 				execute(tree, &pids);
-				ft_lstwait_pid(pids, &gob.exit_statu);
-				gob.exit_statu = WEXITSTATUS (gob.exit_statu);
+				ft_lstwait_pid(pids, &g_ob.exit_statu);
+				g_ob.exit_statu = WEXITSTATUS (g_ob.exit_statu);
 			}
 		}
 		free(line);
-		ft_lstclear_heap (&gob.heap);
+		ft_lstclear_heap (&g_ob.heap);
 	}
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/16 15:43:31 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/19 21:19:31 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ typedef struct s_pipe
 
 typedef struct s_cmdl
 {
-	char 			**content;
+	char			**content;
 	t_type			type;
 	int				fd;
 	t_token_type	token_type;
@@ -82,7 +82,7 @@ typedef struct s_ex_tree
 	t_cmdl				*cmdl;
 	struct s_ex_tree	*left;
 	struct s_ex_tree	*right;
-}	t_ex_tree;
+}	t_tree;
 
 typedef struct s_envp
 {
@@ -110,14 +110,14 @@ typedef struct s_gob
 	int		exit_statu;
 }	t_gob;
 
-extern t_gob	gob; // to be understood
+extern t_gob	g_ob; // to be understood
 
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);
 int		ft_isalnum(int c);
 int		ft_isascii(int c);
 int		ft_isprint(int c);
-int	ft_strlen(const char *str);
+int		ft_strlen(const char *str);
 void	*ft_memset(void *b, int c, size_t len);
 void	ft_bzero(void *s, size_t n);
 void	*ft_memcpy(void *dst, const void *src, size_t n);
@@ -184,5 +184,8 @@ void	ft_lstclear_heap(t_heap **lst);
 void	ft_lstadd_back_heap(t_heap **lst, t_heap *new);
 void	*ft_malloc(size_t size);
 void	ft_free(void **ptr);
+t_tree	*ft_lstnew_tree(t_cmdl *node_cmdl);
+size_t	ft_strlenuntil(const char *s, char to);
+int		ft_strcmp_super(char *s1, char *s2);
 
 #endif

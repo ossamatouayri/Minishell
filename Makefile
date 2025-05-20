@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
+#    By: blessed <blessed@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/05/19 18:28:14 by ostouayr         ###   ########.fr        #
+#    Updated: 2025/05/19 21:27:29 by blessed          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,7 +23,7 @@ EXECUTION_DIR   = ./src/execution
 # Files and objects
 SRCS        = main.c   $(PARSER_DIR)/validat_syntax_err2.c $(PARSER_DIR)/validat_syntax_err.c \
 						$(PARSER_DIR)/utils1.c $(PARSER_DIR)/split_with_quotes.c \
-						$(PARSER_DIR)/creat_linked_list.c $(PARSER_DIR)/expand_wildcard.c\
+						$(PARSER_DIR)/creat_linked_list.c\
 						$(PARSER_DIR)/creat_env.c $(PARSER_DIR)/advanced_split.c \
 						$(PARSER_DIR)/remove_quotes.c $(PARSER_DIR)/expand_commands.c \
 						$(PARSER_DIR)/creat_here_doc.c $(PARSER_DIR)/complete_expand_commands.c \
@@ -31,7 +31,8 @@ SRCS        = main.c   $(PARSER_DIR)/validat_syntax_err2.c $(PARSER_DIR)/validat
 						$(BUILTINS_DIR)/b_echo.c $(BUILTINS_DIR)/b_exit.c $(BUILTINS_DIR)/b_cd.c \
 						$(BUILTINS_DIR)/b_env.c $(BUILTINS_DIR)/b_pwd.c $(BUILTINS_DIR)/b_unset.c \
 						$(BUILTINS_DIR)/b_export.c $(BUILTINS_DIR)/b_export_utils.c $(BUILTINS_DIR)/get_env_value.c \
-						$(EXECUTION_DIR)/tree_charger.c $(EXECUTION_DIR)/execute.c $(EXECUTION_DIR)/execution_utils.c
+						$(EXECUTION_DIR)/tree_charger.c $(EXECUTION_DIR)/execute.c $(EXECUTION_DIR)/execution_utils.c \
+						$(EXECUTION_DIR)/dupping_utils.c
 OBJS        = $(SRCS:.c=.o)
 
 # Libraries
@@ -50,7 +51,7 @@ $(NAME): $(SRCS) $(LIBFT)
 
 $(LIBFT):
 	@echo "- Building libft..."
-	@make bonus -s -C libft
+	@make -s -C libft
 
 clean:
 	@echo "- Cleaning object files..."

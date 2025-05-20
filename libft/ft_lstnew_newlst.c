@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstnew_newlst.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 14:19:36 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/15 22:05:33 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/19 18:46:10 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void complet_lstnew_lst(t_cmdl **new, char **content, char *type)
+void	complet_lstnew_lst(t_cmdl **new, char **content, char *type)
 {
 	if (!ft_strncmp(type, "<", 2))
 	{

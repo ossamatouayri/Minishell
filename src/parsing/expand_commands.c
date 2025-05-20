@@ -49,11 +49,11 @@ char *expand_variable(char *str)
 	char *key;
 	t_envp *node;
 
-	node = gob.envlst;
+	node = g_ob.envlst;
 	i = count_key(str + 1);
 	if (str[i] && str[i] == '?')
 	{
-		expanded = ft_itoa(gob.exit_statu);
+		expanded = ft_itoa(g_ob.exit_statu);
 		return (expanded);
 	}
 	key = extract_key(str + 1, i);

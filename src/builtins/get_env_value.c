@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_env_value.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/20 12:54:12 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/19 23:21:02 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ char	*get_env_value(char *key)
 {
 	t_envp	*temp;
 
-	temp = gob.envlst;
+	temp = g_ob.envlst;
 	while (temp)
 	{
 		if (!ft_strncmp(temp->key, key, ft_strlen(key) + 1))
@@ -30,7 +30,7 @@ t_envp	*get_env_node(char *key)
 {
 	t_envp	*temp;
 
-	temp = gob.envlst;
+	temp = g_ob.envlst;
 	while (temp)
 	{
 		if (!ft_strncmp(temp->key, key, ft_strlen(key) + 1))

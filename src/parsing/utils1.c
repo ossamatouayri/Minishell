@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/19 18:05:41 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/20 13:09:08 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ void ft_put_message(int status, char *str)
 			ft_putstr_fd("syntax error near unexpected token \n", 1);
 		else
 			printf("syntax error near unexpected token `%s'\n", str);
-		gob.exit_statu = 2;
+		g_ob.exit_statu = 2;
 	}
 }
 
