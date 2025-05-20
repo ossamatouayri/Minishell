@@ -1,0 +1,124 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   minishell.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
+/*   Updated: 2025/05/19 18:34:29 by blessed          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef MINISHELL_H
+# define MINISHELL_H
+
+# define TRUE 1
+# define FALSE 0
+# define EQUAL 0
+
+# include <readline/readline.h>
+# include <readline/history.h>
+# include "libft/libft.h"
+
+
+typedef struct s_halfs
+{
+	t_tree	*left_half;
+	t_tree	*right_half;
+}	t_halfs;
+
+void	b_pwd(char **args);
+void	b_exit(char **args);
+void	b_echo(char **args);
+void	b_cd(char **args);
+void	b_unset(char **args);
+void	b_export(char **args);
+void	b_env(char **args);
+char	*get_env_value(char *key);
+t_envp	*get_env_node(char *key);
+
+//  this for parsing part
+
+void	ft_check_operator(char **cmd_args, int i, char *line);
+char	**advanced_split(char *str, char *charset);
+char	*copy_word(char *str, char *charset, int status);
+int		lentosep(char *str, char *charset);
+int		count_words(char *str);
+int		checksep(char c, char *charset);
+void	creat_linked_list(t_cmdl **list,char **cmd_args,  char *line);
+void	recreat_linked_list(t_cmdl **cmds, char *line, char **cmd_args);
+int		check_syntax_error(t_cmdl **cmds, char *line);
+char	**ft_split_with_quotes(char const *s, char c);
+char	**filler(char const *s, char c, size_t word_len);
+void	free_strings(char **strings, size_t i);
+char	*copy_words(char *s, char c);
+int		count_words_with_quotes(char *s, char c);
+int		len_to_separator(char *s, char c);
+int		check_for_unclosed_quote(char *str);
+void	creat_env(char **envp, t_envp **envlst);
+int		check_expand(char **content);
+
+int		check_is_operator(char *operator);
+int		is_place(t_cmdl **cmds);
+int		check_for_unclosed_quote(char *str);
+char	*find_value(char *env);
+int		len_to_dollar(char *str);
+int		len_to_equal(char *envp);
+char	*find_key(char *envp);
+void	complete_split(char **result, char *str, char *charset);
+char	*ft_strncpy(char *dest, char *src,int n);
+int		check_closed_parentheses(t_cmdl **cmds);
+int		check_redirections(char *content);
+void	transform_linked_list(t_cmdl **cmds);
+char	**join_array(char **cmd, char **options);
+int		count_array_length(char **arr);
+void	remove_quotes(t_cmdl **cmds);
+char	**apply_remove_quotes(char **content);
+char	*remove_and_copy(char *content);
+int		count_new_size(char *str);
+int		check_quotes(char **content);
+int		search_for_dollar(char **content);
+int		should_expand(char **content);
+void	expand_commands(t_cmdl **cmds);
+char	**expand_values(char **str);
+int		inside_single_quote(char *str, int i);
+void	sorter(t_cmdl **cmdl);
+void	creat_her_docs(t_cmdl **cmds);
+int		open_her_doc(char *delimiter);
+char	*creat_new_delimiter(char *delimiter);
+int		count_len_after_remove_quotes(char *delimiter);
+int		check_expand_inside(char *delimiter);
+int		check_dollar_in(char *str);
+char	*search_for_value(char *str);
+char	*extract_key(char *str, int len);
+int		count_key(char *str);
+int		count_variable_len(char *str);
+int		count_len_atfer_expand(char *str);
+int		inside_single_quote(char *str, int i);
+char	*expand_variable(char *str);
+char	*change_value_expand(char *str);
+char	**expand_values(char **str);
+void	expand_commands(t_cmdl **cmds);
+
+char	*change_value_expand_here_doc(char *str);
+
+
+
+// this for execution part
+
+t_tree	*set_cmdl_in_tree(t_cmdl *cmdl);
+int		execute(t_tree *tree, t_pid **pids);
+void	update_env(char *arg);
+char	*validate_cmd(char *cmd);
+char	*get_absolute_path(char *path, char *cmd);
+char	**creat_2d_env(t_envp *lst);
+void	divide_by_pipe(t_tree *tree, t_cmdl **cmdl, t_cmdl *saver, int *found);
+void	redirections(t_cmdl *cmdl, int is_exit);
+int		execute_builtin(t_cmdl *cmdl, int is_exit);
+void	appender(t_cmdl *cmdl, int is_exit);
+void	truncater(t_cmdl *cmdl, int is_exit);
+void	piping(t_tree *tree, t_pid **pids);
+void	redirect(t_tree *tree);
+int		handle_builtins(t_tree *tree, t_pid **pids);
+#endif
