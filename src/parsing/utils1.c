@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/16 22:27:32 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/20 14:15:46 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,18 @@ int count_len_after_remove_quotes(char *delimiter)
 			i++;
 	}
 	return (len);
+}
+
+void ft_put_message(int status, char *str)
+{
+	if (status == 2)
+	{
+		if (!str)
+			ft_putstr_fd("syntax error near unexpected token \n", 1);
+		else
+			printf("syntax error near unexpected token `%s'\n", str);
+		g_ob.exit_statu = 2;
+	}
 }
 
 char	**advanced_split(char *str, char *charset)
