@@ -45,5 +45,9 @@ fclean: clean
 
 re: fclean all
 
+easy: re
+	make clean
+	clear
+
 .PHONY: all bonus clean fclean re
 
