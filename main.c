@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/19 23:19:13 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/21 21:52:45 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,7 @@ int	main(int ac, char **av, char **envp)
 				recreat_linked_list(&cmds, line, cmd_args);
 				expand_commands(&cmds);
 				creat_her_docs(&cmds);
+				expand_wildcard(&cmds);
 				// t_cmdl *node = cmds;
 				// while (node)
 				// {
@@ -79,5 +80,4 @@ int	main(int ac, char **av, char **envp)
 		free(line);
 		ft_lstclear_heap (&g_ob.heap);
 	}
-	return (0);
 }
