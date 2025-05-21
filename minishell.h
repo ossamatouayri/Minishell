@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/20 14:12:41 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/20 14:19:40 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,7 @@ char	*expand_variable(char *str);
 char	*change_value_expand(char *str);
 char	**expand_values(char **str);
 void	expand_commands(t_cmdl **cmds);
-void ft_put_message(int status, char *str);
+void	ft_put_message(int status, char *str);
 char	*change_value_expand_here_doc(char *str);
 
 
