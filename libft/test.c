@@ -2,6 +2,9 @@
 
 int	main(int argc, char **argv)
 {
-	printf ("\n\t\t%d\n\n", ft_strcmp_super(argv[1], argv[2]));
+	if (argc == 3)
+	{
+		printf ("\n\t%d\n\n", ft_strcmp_super("*.h", "hello.h"));
+	}
 	return (0);
 }

@@ -40,6 +40,7 @@ int count_new_len(char **arr, char *str)
 					entry = readdir(dir);
 				}
 			}
+			else
 			count++;
 			i++;
 		}
