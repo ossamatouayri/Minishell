@@ -12,10 +12,11 @@
 
 #include "../../minishell.h"
 
-int count_new_len(char **arr, char *str)
+int count_new_len(char **arr)
 {
 	DIR *dir;
 	int i;
+	int status;
 	int count;
 	struct dirent *entry;
 
@@ -26,72 +27,99 @@ int count_new_len(char **arr, char *str)
 	{
 		while (arr[i])
 		{
-			if (ft_strchr(arr[i], '*'))
+			status = 1;
+			if (find_astrict(arr[i], '*'))
 			{
 				entry = readdir(dir);
 				while(entry)
 				{
-					printf("str :%s name:%s\n", str, entry->d_name);
-					if (ft_strcmp_super(str, entry->d_name) == 0)
+					if (ft_strcmp_super(arr[i], entry->d_name) == 0)
 					{
-						printf("hseb\n");
 						count++;
+						status = 0;
 					}
 					entry = readdir(dir);
 				}
+				if (status == 1)
+					count++;
+				closedir(dir);
+				dir = opendir(".");
 			}
 			else
-			count++;
+				count++;
 			i++;
 		}
 	}
 	return (count);
 }
+
+int find_astrict(char *str, char astrict)
+{
+	int i;
+
+	i = 0;
+	if (!str)
+		return (0);
+	while (str[i])
+	{
+		if (str[i] == astrict)
+			return (1);
+		i++;
+	}
+	return (0);
+}
+
 void fill_array(char **new,char **arr)
 {
 	int i;
 	DIR *dir;
-	int j;
+	int status;
+	int len;
 	struct dirent *entry;
 
 	dir = opendir(".");
-	j = 0;
+	len = 0;
 	if (dir != NULL)
 	{
 		i = 0;
 		while (arr[i])
 		{
-			if (ft_strchr(arr[i], '*'))
+			status = 1;
+			if (find_astrict(arr[i], '*'))
 			{
 				entry = readdir(dir);
 				while (entry)
 				{
-					if (ft_strcmp_super(entry->d_name, arr[i]) == 0)
-						new[j + i] = entry->d_name;
+					if (ft_strcmp_super(arr[i], entry->d_name) == 0)
+					{
+						new[len++] = ft_strdup(entry->d_name);
+						status = 0;
+					}
 					entry = readdir(dir);
-					j++;
 				}
+				if (status == 1)
+					new[len++] = arr[i];
+				closedir(dir);
+				dir = opendir(".");
 			}
-			new[i + j] = arr[i];
+			else
+				new[len++] = arr[i];
 			i++;
 		}
 	}
 }
 
-char **creat_new_array(char **arr, char *str)
+char **creat_new_array(char **arr)
 {
-	// int i;
 	int len;
 	char **new;
 
-	len = count_new_len(arr, str);
-	printf("%d\n", len);
-	new = ft_malloc(len + 1);
+	len = count_new_len(arr);
+	new = ft_malloc((len + 1) * sizeof(char *));
 	if (!new)
 		return (NULL);
-	// i = 0;
-	// fill_array(new,arr, len);
-	return (arr);
+	fill_array(new,arr);
+	return (new);
 }
 void	expand_wildcard(t_cmdl **cmds)
 {
@@ -105,9 +133,10 @@ void	expand_wildcard(t_cmdl **cmds)
 		i = 0;
 		while (node->content[i])
 		{
-			if (ft_strchr(node->content[i], '*'))
+			if (find_astrict(node->content[i], '*'))
 			{
-				node->content = creat_new_array(node->content, node->content[i]);
+				node->content = creat_new_array(node->content);
+				break;
 			}
 			i++;
 		}

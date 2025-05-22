@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/22 15:40:51 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/22 17:32:21 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,6 +104,8 @@ void	expand_commands(t_cmdl **cmds);
 void ft_put_message(int status, char *str);
 char	*change_value_expand_here_doc(char *str);
 void	expand_wildcard(t_cmdl **cmds);
+int find_astrict(char *str, char astrict);
+
 
 
 
