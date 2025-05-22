@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 20:12:07 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/20 13:57:24 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/22 15:28:02 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	skip_astrict(char *s1, char *s2, int *a, int *b)
 {
 	int	lento;
 
-	while (s1[(*a)] == '*' && s2[(*b)])
+	while (s1[*a] == '*' && s2[*b])
 	{
 		while (s1[(*a) + 1] == '*')
 			(*a)++;
