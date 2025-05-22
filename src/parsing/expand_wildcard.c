@@ -31,8 +31,12 @@ int count_new_len(char **arr, char *str)
 				entry = readdir(dir);
 				while(entry)
 				{
-					if (ft_strcmp_super(entry->d_name, str) == 1)
+					printf("str :%s name:%s\n", str, entry->d_name);
+					if (ft_strcmp_super(str, entry->d_name) == 0)
+					{
+						printf("hseb\n");
 						count++;
+					}
 					entry = readdir(dir);
 				}
 			}
@@ -42,36 +46,50 @@ int count_new_len(char **arr, char *str)
 	}
 	return (count);
 }
-void fill_array(char **new,char **arr, int len)
+void fill_array(char **new,char **arr)
 {
 	int i;
 	DIR *dir;
+	int j;
 	struct dirent *entry;
 
 	dir = opendir(".");
+	j = 0;
 	if (dir != NULL)
 	{
 		i = 0;
 		while (arr[i])
 		{
-
+			if (ft_strchr(arr[i], '*'))
+			{
+				entry = readdir(dir);
+				while (entry)
+				{
+					if (ft_strcmp_super(entry->d_name, arr[i]) == 0)
+						new[j + i] = entry->d_name;
+					entry = readdir(dir);
+					j++;
+				}
+			}
+			new[i + j] = arr[i];
+			i++;
 		}
-
 	}
 }
 
 char **creat_new_array(char **arr, char *str)
 {
-	int i;
+	// int i;
 	int len;
 	char **new;
 
 	len = count_new_len(arr, str);
+	printf("%d\n", len);
 	new = ft_malloc(len + 1);
 	if (!new)
 		return (NULL);
-	i = 0;
-	fill_array(new,arr, len);
+	// i = 0;
+	// fill_array(new,arr, len);
 	return (arr);
 }
 void	expand_wildcard(t_cmdl **cmds)
