@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/21 21:52:45 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/23 13:13:11 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,9 +48,9 @@ int	main(int ac, char **av, char **envp)
 			if (cmds && check_syntax_error(&cmds, line))
 			{
 				recreat_linked_list(&cmds, line, cmd_args);
-				expand_commands(&cmds);
+				//expand_commands(&cmds);
 				creat_her_docs(&cmds);
-				expand_wildcard(&cmds);
+				//expand_wildcard(&cmds);
 				// t_cmdl *node = cmds;
 				// while (node)
 				// {
