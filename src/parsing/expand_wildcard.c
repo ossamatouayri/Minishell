@@ -12,22 +12,134 @@
 
 #include "../../minishell.h"
 
-// void	expand_wildcard(t_cmdl **cmds)
-// {
-// 	t_cmdl *node;
-// 	int i;
-// 	t_cmdl *tmp;
+int count_new_len(char **arr)
+{
+	DIR *dir;
+	int i;
+	int status;
+	int count;
+	struct dirent *entry;
 
-// 	node = *cmds;
-// 	i = 0;
-// 	while (node)
-// 	{
-// 		while (node->content[i])
-// 		{
-// 			if (ft_strchr(node->content[i], '*'))
-// 			{
-// 				node->content = creat_new_array(node->content);
-// 			}
-// 		}
-// 	}
-// }
+	i = 0;
+	count = 0;
+	dir = opendir(".");
+	if (dir != NULL)
+	{
+		while (arr[i])
+		{
+			status = 1;
+			if (find_astrict(arr[i], '*'))
+			{
+				entry = readdir(dir);
+				while(entry)
+				{
+					if (ft_strcmp_super(arr[i], entry->d_name) == 0)
+					{
+						count++;
+						status = 0;
+					}
+					entry = readdir(dir);
+				}
+				if (status == 1)
+					count++;
+				closedir(dir);
+				dir = opendir(".");
+			}
+			else
+				count++;
+			i++;
+		}
+	}
+	return (count);
+}
+
+int find_astrict(char *str, char astrict)
+{
+	int i;
+
+	i = 0;
+	if (!str)
+		return (0);
+	while (str[i])
+	{
+		if (str[i] == astrict)
+			return (1);
+		i++;
+	}
+	return (0);
+}
+
+void fill_array(char **new,char **arr)
+{
+	int i;
+	DIR *dir;
+	int status;
+	int len;
+	struct dirent *entry;
+
+	dir = opendir(".");
+	len = 0;
+	if (dir != NULL)
+	{
+		i = 0;
+		while (arr[i])
+		{
+			status = 1;
+			if (find_astrict(arr[i], '*'))
+			{
+				entry = readdir(dir);
+				while (entry)
+				{
+					if (ft_strcmp_super(arr[i], entry->d_name) == 0)
+					{
+						new[len++] = ft_strdup(entry->d_name);
+						status = 0;
+					}
+					entry = readdir(dir);
+				}
+				if (status == 1)
+					new[len++] = arr[i];
+				closedir(dir);
+				dir = opendir(".");
+			}
+			else
+				new[len++] = arr[i];
+			i++;
+		}
+	}
+}
+
+char **creat_new_array(char **arr)
+{
+	int len;
+	char **new;
+
+	len = count_new_len(arr);
+	new = ft_malloc((len + 1) * sizeof(char *));
+	if (!new)
+		return (NULL);
+	fill_array(new,arr);
+	return (new);
+}
+void	expand_wildcard(t_cmdl **cmds)
+{
+	t_cmdl *node;
+	int i;
+	// t_cmdl *tmp;
+
+	node = *cmds;
+	while (node)
+	{
+		i = 0;
+		while (node->content[i])
+		{
+			if (find_astrict(node->content[i], '*'))
+			{
+				node->content = creat_new_array(node->content);
+				break;
+			}
+			i++;
+		}
+		node = node->next;
+	}
+}

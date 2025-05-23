@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/23 12:56:50 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/23 13:09:25 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,6 +104,8 @@ int	execute(t_tree *tree, t_pid **pids)
 	else if (tree->cmdl->type == e_pipe)
 		piping(tree, pids);
 	expand_commands(&tree->cmdl);
+	expand_wildcard(&tree->cmdl);
+	remove_quotes(&tree->cmdl);
 	if (tree->cmdl->type == e_builtin)
 		handle_builtins(tree, pids);
 	else if (tree->cmdl->type == e_cmd)
