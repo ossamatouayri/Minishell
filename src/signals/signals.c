@@ -7,7 +7,11 @@
 void	handler(int sig)
 {
 	printf ("hahahahahaha\n");
-	exit (33);
+}
+
+void	mhandler(int sig)
+{
+	/*Do nothing*/
 }
 
 int	main(void)
@@ -20,13 +24,15 @@ int	main(void)
 		signal (SIGINT, handler);
 		while (1)
 		{
-			sleep(1);
-			printf ("Hello, World!\n");
+			char c;
+			printf ("enter\n-> ");
+			scanf ("%c", &c);
+			printf ("Entered\n");
 		}
 	}
 	else
 	{
-		sleep (5);
+		signal (SIGINT, mhandler);
 		wait(NULL);
 	//	kill (pid, SIGKILL);
 	}
