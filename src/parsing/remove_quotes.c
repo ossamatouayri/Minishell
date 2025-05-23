@@ -47,25 +47,18 @@ int count_new_size(char *str)
 		}
 		while (*str && *str != quote)
 		{
+			if ((*str == '\'' || *str == '\"') && (quote != '\'' && quote != '\"'))
+				break;
 			str++;
 			i++;
 		}
-		str++;
+		if (*str)
+			str++;
 	}
 	return (i);
 }
-char *remove_and_copy(char *content)
+void complet_remove__quotes(char *content, int *i, char quote, char *new)
 {
-	int i;
-	char quote;
-	char *new;
-	int size;
-
-	i = 0;
-	size = count_new_size(content);
-	new = ft_malloc(size + 1);
-	if (!new)
-		return(NULL);
 	while (*content)
 	{
 		if (*content == '\'' || *content == '\"')
@@ -75,12 +68,31 @@ char *remove_and_copy(char *content)
 		}
 		while (*content && *content != quote)
 		{
-			new[i] = *content;
-			i++;
+			if ((*content == '\'' || *content == '\"') && (quote != '\'' && quote != '\"'))
+				break;
+			new[*i] = *content;
+			*i = *i + 1;
 			content++;
 		}
-		content++;
+		if (*content)
+			content++;
 	}
+}
+
+char *remove_and_copy(char *content)
+{
+	int i;
+	char quote;
+	char *new;
+	int size;
+
+	i = 0;
+	quote = '\0';
+	size = count_new_size(content);
+	new = ft_malloc(size + 1);
+	if (!new)
+		return(NULL);
+	complet_remove__quotes(content, &i, quote, new);
 	new[i] = '\0';
 	return (new);
 }

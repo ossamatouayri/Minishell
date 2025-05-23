@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/21 21:52:45 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/23 13:22:47 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,23 +50,17 @@ int	main(int ac, char **av, char **envp)
 				recreat_linked_list(&cmds, line, cmd_args);
 				expand_commands(&cmds);
 				creat_her_docs(&cmds);
-				expand_wildcard(&cmds);
+				expand_wildcard(&cmds);// just tested here
 				// t_cmdl *node = cmds;
 				// while (node)
 				// {
-				// 	if (node->token_type == e_heredoc)
+				// 	int i = 0;
+				// 	while (node->content[i])
 				// 	{
-				// 		char buff[100];
-				// 		read(node->fd,buff, 100);
-				// 		printf("buff is :%s\n", buff);
+				// 		printf("|%s|", node->content[i]);
+				// 		i++;
 				// 	}
-				// 	// int i = 0;
-				// 	// while (node->content[i])
-				// 	// {
-				// 	// 	printf("|%s|", node->content[i]);
-				// 	// 	i++;
-				// 	// }
-				// 	// printf("\n");
+				// 	printf("\n");
 				// 	node = node->next;
 				// }
 				t_tree	*tree;
