@@ -6,13 +6,13 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:52 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/19 23:19:53 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/23 14:55:59 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-void	appender(t_cmdl *cmdl, int is_exit)
+int	appender(t_cmdl *cmdl, int is_exit)
 {
 	int	fd;
 
@@ -21,13 +21,14 @@ void	appender(t_cmdl *cmdl, int is_exit)
 	if (fd == -1)
 	{
 		ft_error("Error: Can't open file or creat it", 1, is_exit);
-		return ;
+		return (-1);
 	}
 	dup2(fd, 1);
 	close (fd);
+	return (0);
 }
 
-void	truncater(t_cmdl *cmdl, int is_exit)
+int	truncater(t_cmdl *cmdl, int is_exit)
 {
 	int	fd;
 
@@ -36,10 +37,11 @@ void	truncater(t_cmdl *cmdl, int is_exit)
 	if (fd == -1)
 	{
 		ft_error("Error: Can't open file or creat it", 1, is_exit);
-		return ;
+		return (-1);
 	}
 	dup2(fd, 1);
 	close (fd);
+	return (0);
 }
 
 void	piping(t_tree *tree, t_pid **pids)

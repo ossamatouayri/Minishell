@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/22 17:32:21 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/23 14:56:53 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,10 +118,10 @@ char	*validate_cmd(char *cmd);
 char	*get_absolute_path(char *path, char *cmd);
 char	**creat_2d_env(t_envp *lst);
 void	divide_by_pipe(t_tree *tree, t_cmdl **cmdl, t_cmdl *saver, int *found);
-void	redirections(t_cmdl *cmdl, int is_exit);
+int		redirections(t_cmdl *cmdl, int is_exit);
 int		execute_builtin(t_cmdl *cmdl, int is_exit);
-void	appender(t_cmdl *cmdl, int is_exit);
-void	truncater(t_cmdl *cmdl, int is_exit);
+int		appender(t_cmdl *cmdl, int is_exit);
+int		truncater(t_cmdl *cmdl, int is_exit);
 void	piping(t_tree *tree, t_pid **pids);
 void	redirect(t_tree *tree);
 int		handle_builtins(t_tree *tree, t_pid **pids);

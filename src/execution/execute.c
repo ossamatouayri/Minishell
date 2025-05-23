@@ -6,17 +6,19 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/23 13:48:55 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/23 15:03:57 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-void	redirections(t_cmdl *cmdl, int is_exit)
+int	redirections(t_cmdl *cmdl, int is_exit)
 {
 	int	fd;
+	int	statu;
 
-	while (cmdl && g_ob.exit_statu == 0)
+	statu = 0;
+	while (cmdl && statu == 0)
 	{
 		if (cmdl->type == e_redirect && cmdl->token_type == e_in)
 		{
@@ -24,20 +26,19 @@ void	redirections(t_cmdl *cmdl, int is_exit)
 			if (fd == -1)
 			{
 				ft_error("Error: file not found", 1, is_exit);
-				return ;
+				return (-1);
 			}
-			dup2(fd, 0);
-			close (fd);
+			(dup2(fd, 0), close (fd));
 		}
 		else if (cmdl->type == e_redirect && cmdl->token_type == e_out)
-			truncater(cmdl, is_exit);
+			statu = truncater(cmdl, is_exit);
 		else if (cmdl->type == e_redirect && cmdl->token_type == e_appand)
-			appender(cmdl, is_exit);
+			statu = appender(cmdl, is_exit);
 		else if (cmdl->type == e_redirect && cmdl->token_type == e_heredoc)
 			(dup2(cmdl->fd, 0), close (cmdl->fd));
 		cmdl = cmdl->next;
 	}
-	g_ob.exit_statu = 0;
+	return (statu);
 }
 
 int	execute_builtin(t_cmdl *cmdl, int is_exit)
@@ -47,8 +48,7 @@ int	execute_builtin(t_cmdl *cmdl, int is_exit)
 
 	out = dup(1);
 	in = dup(0);
-	redirections(cmdl, is_exit);
-	if (g_ob.exit_statu != 0)
+	if (redirections(cmdl, is_exit) != 0)
 		return (g_ob.exit_statu);
 	if (cmdl->builtin_type == e_echo)
 		b_echo(cmdl->content + 1);
