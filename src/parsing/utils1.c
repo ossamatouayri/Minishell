@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/20 13:09:08 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/23 15:19:06 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,25 +67,4 @@ void ft_put_message(int status, char *str)
 			printf("syntax error near unexpected token `%s'\n", str);
 		g_ob.exit_statu = 2;
 	}
-}
-
-char	**advanced_split(char *str, char *charset)
-{
-	int		i;
-	char	**result;
-	int		len;
-	int		j;
-
-	i = 0;
-	j = 0;
-	(void)i;
-	(void)j;
-	len = count_words(str);
-	if (len ==  -1)
-		return (ft_put_message(SYN_ERR, NULL),NULL);
-	result = (char **)ft_malloc(sizeof(char *) * (len + 1));
-	if (!result)
-		return (0);
-	complete_split(result, str, charset);
-	return (result);
 }

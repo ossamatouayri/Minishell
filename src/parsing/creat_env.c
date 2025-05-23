@@ -6,17 +6,17 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:27:21 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/12 11:57:51 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/23 15:22:47 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-char *find_value(char *env)
+char	*find_value(char *env)
 {
-	int i;
-	char *value;
-	int len;
+	int		i;
+	char	*value;
+	int		len;
 
 	i = 0;
 	env = env + len_to_equal(env);
@@ -35,12 +35,12 @@ char *find_value(char *env)
 	return (value);
 }
 
-void creat_env(char **envp, t_envp **envlst)
+void	creat_env(char **envp, t_envp **envlst)
 {
-	int i;
-	t_envp *node;
-	char *key;
-	char *value;
+	int		i;
+	t_envp	*node;
+	char	*key;
+	char	*value;
 
 	i = 0;
 	while (envp[i])
@@ -53,23 +53,23 @@ void creat_env(char **envp, t_envp **envlst)
 	}
 }
 
-int len_to_equal(char *envp)
+int	len_to_equal(char *envp)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (envp[i] && envp[i] != '=')
 		i++;
 	return (i);
 }
-char *find_key(char *envp)
+char	*find_key(char *envp)
 {
-	int i;
-	int len;
-	char *key;
+	int		i;
+	int		len;
+	char	*key;
 
 	i = 0;
-	len  = len_to_equal(envp);
+	len = len_to_equal(envp);
 	key = malloc(len + 1);
 	if (!key)
 		return (NULL);
@@ -82,9 +82,9 @@ char *find_key(char *envp)
 	return (key);
 }
 
-int len_to_dollar(char *str)
+int	len_to_dollar(char *str)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (str[i])
@@ -95,6 +95,7 @@ int len_to_dollar(char *str)
 	}
 	return (i);
 }
+
 char	*ft_strncpy(char *dest, char *src, int n)
 {
 	int	i;

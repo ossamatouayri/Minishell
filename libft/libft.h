@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/21 21:26:12 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/23 18:44:23 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -188,5 +188,6 @@ void	ft_free(void **ptr);
 t_tree	*ft_lstnew_tree(t_cmdl *node_cmdl);
 size_t	ft_strlenuntil(const char *s, char to);
 int		ft_strcmp_super(char *s1, char *s2);
+int	number_len(int n);
 
 #endif

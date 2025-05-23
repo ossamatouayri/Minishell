@@ -6,7 +6,7 @@
 #    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/05/22 19:28:40 by ostouayr         ###   ########.fr        #
+#    Updated: 2025/05/23 15:18:19 by ostouayr         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,6 +24,7 @@ EXECUTION_DIR   = ./src/execution
 SRCS        = main.c   $(PARSER_DIR)/validat_syntax_err2.c $(PARSER_DIR)/validat_syntax_err.c \
 						$(PARSER_DIR)/utils1.c $(PARSER_DIR)/split_with_quotes.c \
 						$(PARSER_DIR)/creat_linked_list.c $(PARSER_DIR)/expand_wildcard.c\
+						$(PARSER_DIR)/complete_advanced_splt.c \
 						$(PARSER_DIR)/creat_env.c $(PARSER_DIR)/advanced_split.c \
 						$(PARSER_DIR)/remove_quotes.c $(PARSER_DIR)/expand_commands.c \
 						$(PARSER_DIR)/creat_here_doc.c $(PARSER_DIR)/complete_expand_commands.c \

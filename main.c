@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/23 13:22:47 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/23 18:30:28 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ int	main(int ac, char **av, char **envp)
 			creat_linked_list(&cmds, cmd_args, line);
 			if (cmds && check_syntax_error(&cmds, line))
 			{
+				cmds = NULL;
 				recreat_linked_list(&cmds, line, cmd_args);
 				expand_commands(&cmds);
 				creat_her_docs(&cmds);
