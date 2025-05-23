@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/23 13:13:11 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/23 13:47:56 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,19 +54,13 @@ int	main(int ac, char **av, char **envp)
 				// t_cmdl *node = cmds;
 				// while (node)
 				// {
-				// 	if (node->token_type == e_heredoc)
+				// 	int i = 0;
+				// 	while (node->content[i])
 				// 	{
-				// 		char buff[100];
-				// 		read(node->fd,buff, 100);
-				// 		printf("buff is :%s\n", buff);
+				// 		printf("|%s|", node->content[i]);
+				// 		i++;
 				// 	}
-				// 	// int i = 0;
-				// 	// while (node->content[i])
-				// 	// {
-				// 	// 	printf("|%s|", node->content[i]);
-				// 	// 	i++;
-				// 	// }
-				// 	// printf("\n");
+				// 	printf("\n");
 				// 	node = node->next;
 				// }
 				t_tree	*tree;
@@ -74,7 +68,6 @@ int	main(int ac, char **av, char **envp)
 				pids = NULL;
 				execute(tree, &pids);
 				ft_lstwait_pid(pids, &g_ob.exit_statu);
-				g_ob.exit_statu = WEXITSTATUS (g_ob.exit_statu);
 			}
 		}
 		free(line);

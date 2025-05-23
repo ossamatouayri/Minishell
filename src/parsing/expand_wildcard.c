@@ -121,6 +121,31 @@ char **creat_new_array(char **arr)
 	fill_array(new,arr);
 	return (new);
 }
+
+int inside_quotes(char *str, char astrict)
+{
+	int i;
+	char quote;
+
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] == '\'' || str[i] == '\"')
+		{
+			quote = str[i];
+			i++;
+		}
+		while(str[i]  && str[i] != quote  && (quote == '\'' || quote == '\"'))
+		{
+			if (str[i] == astrict)
+				return (1);
+			i++;
+		}
+		if (str[i])
+			i++;
+	}
+	return (0);
+}
 void	expand_wildcard(t_cmdl **cmds)
 {
 	t_cmdl *node;
@@ -133,8 +158,15 @@ void	expand_wildcard(t_cmdl **cmds)
 		i = 0;
 		while (node->content[i])
 		{
-			if (find_astrict(node->content[i], '*'))
+			if (find_astrict(node->content[i], '*') && !inside_quotes(node->content[i], '*'))
 			{
+				node->content = apply_remove_quotes(node->content);
+				// i = 0;
+				// while (node->content[i])
+				// {
+				// 	printf("%s\n", node->content[i]);
+				// 	i++;
+				// }
 				node->content = creat_new_array(node->content);
 				break;
 			}
