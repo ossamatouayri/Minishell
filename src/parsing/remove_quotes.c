@@ -23,40 +23,13 @@ int	check_quotes(char **content)
 		j = 0;
 		while (content[i][j])
 		{
-			if (content[i][j] == '\''|| content[i][j] == '\"')
+			if (content[i][j] == '\'' || content[i][j] == '\"')
 				return (1);
 			j++;
 		}
 		i++;
 	}
 	return (0);
-}
-
-int	count_new_size(char *str)
-{
-	int		i;
-	char	quote;
-
-	i = 0;
-	while (*str)
-	{
-		if (*str == '\'' || *str == '\"')
-		{
-			quote = *str;
-			str++;
-		}
-		while (*str && *str != quote)
-		{
-			if ((*str == '\'' || *str == '\"')
-				&& (quote != '\'' && quote != '\"'))
-				break;
-			str++;
-			i++;
-		}
-		if (*str)
-			str++;
-	}
-	return (i);
 }
 
 void	complet_remove__quotes(char *content, int *i, char quote, char *new)
@@ -72,7 +45,7 @@ void	complet_remove__quotes(char *content, int *i, char quote, char *new)
 		{
 			if ((*content == '\'' || *content == '\"')
 				&& (quote != '\'' && quote != '\"'))
-				break;
+				break ;
 			new[*i] = *content;
 			*i = *i + 1;
 			content++;
@@ -94,7 +67,7 @@ char	*remove_and_copy(char *content)
 	size = count_new_size(content);
 	new = ft_malloc(size + 1);
 	if (!new)
-		return(NULL);
+		return (NULL);
 	complet_remove__quotes(content, &i, quote, new);
 	new[i] = '\0';
 	return (new);
@@ -107,7 +80,7 @@ char	**apply_remove_quotes(char **content)
 	int		size;
 
 	size = count_array_length(content);
-	new = ft_malloc((size + 1)* sizeof(char *));
+	new = ft_malloc((size + 1) * sizeof(char *));
 	if (!new)
 		return (NULL);
 	i = 0;

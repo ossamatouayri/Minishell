@@ -12,34 +12,6 @@
 
 #include "../../minishell.h"
 
-int	inside_single_quote(char *str, int i)
-{
-	int		j;
-	char	quote;
-
-	j = 0;
-	while (str[j] != '\0')
-	{
-		if (str[j] == '\'' || str[j] == '\"')
-			quote = str[j++];
-		while (str[j] && str[j] != quote)
-		{
-			if (quote != '\'' && quote != '\"'
-				&& (str[j] == '\'' || str[j] == '\"'))
-				break ;
-			if (str[j] == '$' && j == i && quote == '\'')
-				return (1);
-			j++;
-		}
-		if (str[j] && str[j] == quote)
-		{
-			quote = '\0';
-			j++;
-		}
-	}
-	return (0);
-}
-
 char	*expand_variable(char *str)
 {
 	int		i;
@@ -75,7 +47,8 @@ char	*complet_change_value(int len, char *str, int *i, char *new)
 	l = 0;
 	while (str[*i])
 	{
-		if (str[*i] == '$'&& !inside_single_quote(str, *i) && str[*i + 1] != '$')
+		if (str[*i] == '$'
+			&& !inside_single_quote(str, *i) && str[*i + 1] != '$')
 		{
 			join = expand_variable(str + *i);
 			l += ft_strlen(join);
@@ -130,7 +103,7 @@ char	**expand_values(char **str)
 		i++;
 	}
 	new[i] = NULL;
-	return(new);
+	return (new);
 }
 
 void	expand_commands(t_cmdl **cmds)

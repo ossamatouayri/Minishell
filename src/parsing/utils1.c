@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils1.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/24 15:39:50 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 17:43:54 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,8 @@ int	check_redirections(char *content)
 {
 	if (!content)
 		return (0);
-	if (!ft_strncmp(content, ">", 2) || !ft_strncmp(content, ">>", 3) ||
-		!ft_strncmp(content, "<", 2) || !ft_strncmp(content, "<<", 3))
+	if (!ft_strncmp(content, ">", 2) || !ft_strncmp(content, ">>", 3)
+		|| !ft_strncmp(content, "<", 2) || !ft_strncmp(content, "<<", 3))
 		return (1);
 	return (0);
 }
@@ -67,4 +67,22 @@ void	ft_put_message(int status, char *str)
 			printf("syntax error near unexpected token `%s'\n", str);
 		g_ob.exit_statu = 2;
 	}
+}
+
+char	*ft_strncpy(char *dest, char *src, int n)
+{
+	int	i;
+
+	i = 0;
+	while (i < n && src[i] != '\0')
+	{
+		dest[i] = src[i];
+		i++;
+	}
+	while (i < n)
+	{
+		dest[i] = '\0';
+		i++;
+	}
+	return (dest);
 }

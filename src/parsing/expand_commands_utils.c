@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 17:14:31 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/23 16:49:58 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 17:22:09 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ int	search_for_dollar(char **content)
 {
 	int	i;
 	int	j;
+
 	i = 0;
 	while (content[i])
 	{

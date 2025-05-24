@@ -12,48 +12,9 @@
 
 #include "../../minishell.h"
 
-void	complete_count_len(int *status, int *count, DIR **dir)
+int	find_astrict(char *str, char astrict)
 {
-	if (*status == 1)
-	{
-		*count = *count + 1;
-	}
-	closedir(*dir);
-	*dir = opendir(".");
-}
-
-int count_new_len(char **arr, DIR *dir, int *status)
-{
-	int i;
-	int count;
-	struct dirent *entry;
-
-	i = -1;
-	count = 0;
-	while (arr[++i])
-	{
-		*status = 1;
-		if (find_astrict(arr[i], '*'))
-		{
-			while((entry = readdir(dir)))
-			{
-				if (ft_strcmp_super(arr[i], entry->d_name) == 0)
-				{
-					count++;
-					*status = 0;
-				}
-			}
-			complete_count_len(status, &count, &dir);
-		}
-		else
-			count++;
-	}
-	return (count);
-}
-
-int find_astrict(char *str, char astrict)
-{
-	int i;
+	int	i;
 
 	i = 0;
 	if (!str)
@@ -67,7 +28,7 @@ int find_astrict(char *str, char astrict)
 	return (0);
 }
 
-void fill_array(char **new,char **arr, int len, int *status)
+void	fill_array(char **new, char **arr, int len, int *status)
 {
 	int				i;
 	struct dirent	*entry;
@@ -111,7 +72,7 @@ char	**creat_new_array(char **arr)
 		return (NULL);
 	len = 0;
 	status = 1;
-	fill_array(new,arr, len, &status);
+	fill_array(new, arr, len, &status);
 	return (new);
 }
 
@@ -129,7 +90,7 @@ int	inside_quotes(char *str, char astrict)
 			quote = str[i];
 			i++;
 		}
-		while (str[i]  && str[i] != quote  && (quote == '\'' || quote == '\"'))
+		while (str[i] && str[i] != quote && (quote == '\'' || quote == '\"'))
 		{
 			if (str[i] == astrict)
 				return (1);
@@ -157,7 +118,7 @@ void	expand_wildcard(t_cmdl **cmds)
 			{
 				node->content = apply_remove_quotes(node->content);
 				node->content = creat_new_array(node->content);
-				break;
+				break ;
 			}
 			i++;
 		}
