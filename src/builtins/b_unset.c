@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/19 23:20:58 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/23 13:46:40 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,4 +46,5 @@ void	b_unset(char **args)
 		delete_env_node(*args);
 		args++;
 	}
+	g_ob.exit_statu = 0;
 }

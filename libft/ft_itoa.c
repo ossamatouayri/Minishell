@@ -6,13 +6,13 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/31 09:35:44 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/23 18:44:12 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 19:44:18 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	number_len(int n)
+int	ft_number_len(int n)
 {
 	int	number_len;
 
@@ -35,7 +35,7 @@ char	*ft_itoa(int n)
 
 	if (n == -2147483648)
 		return (ft_strdup("-2147483648"));
-	n_len = number_len(n);
+	n_len = ft_number_len(n);
 	number = (char *)ft_malloc(n_len + 1);
 	if (!number)
 		return (NULL);

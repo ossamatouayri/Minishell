@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/23 18:30:28 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 19:43:41 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,10 @@ int	main(int ac, char **av, char **envp)
 	cmds = NULL;
 	g_ob.envlst = NULL;
 	creat_env(envp, &g_ob.envlst);
+	signal (SIGINT, handler);
 	while (1)
 	{
+		g_ob.mode = e_normal_mode;
 		line = readline("minishell$ ");
 		if (!line)
 		{
@@ -49,9 +51,9 @@ int	main(int ac, char **av, char **envp)
 			{
 				cmds = NULL;
 				recreat_linked_list(&cmds, line, cmd_args);
-				expand_commands(&cmds);
+				//expand_commands(&cmds);
 				creat_her_docs(&cmds);
-				expand_wildcard(&cmds);// just tested here
+				//expand_wildcard(&cmds);
 				// t_cmdl *node = cmds;
 				// while (node)
 				// {
@@ -69,7 +71,6 @@ int	main(int ac, char **av, char **envp)
 				pids = NULL;
 				execute(tree, &pids);
 				ft_lstwait_pid(pids, &g_ob.exit_statu);
-				g_ob.exit_statu = WEXITSTATUS (g_ob.exit_statu);
 			}
 		}
 		free(line);

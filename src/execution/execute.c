@@ -6,17 +6,19 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/19 23:19:59 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/23 15:03:57 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-void	redirections(t_cmdl *cmdl, int is_exit)
+int	redirections(t_cmdl *cmdl, int is_exit)
 {
 	int	fd;
+	int	statu;
 
-	while (cmdl)
+	statu = 0;
+	while (cmdl && statu == 0)
 	{
 		if (cmdl->type == e_redirect && cmdl->token_type == e_in)
 		{
@@ -24,19 +26,19 @@ void	redirections(t_cmdl *cmdl, int is_exit)
 			if (fd == -1)
 			{
 				ft_error("Error: file not found", 1, is_exit);
-				return ;
+				return (-1);
 			}
-			dup2(fd, 0);
-			close (fd);
+			(dup2(fd, 0), close (fd));
 		}
 		else if (cmdl->type == e_redirect && cmdl->token_type == e_out)
-			truncater(cmdl, is_exit);
+			statu = truncater(cmdl, is_exit);
 		else if (cmdl->type == e_redirect && cmdl->token_type == e_appand)
-			appender(cmdl, is_exit);
+			statu = appender(cmdl, is_exit);
 		else if (cmdl->type == e_redirect && cmdl->token_type == e_heredoc)
 			(dup2(cmdl->fd, 0), close (cmdl->fd));
 		cmdl = cmdl->next;
 	}
+	return (statu);
 }
 
 int	execute_builtin(t_cmdl *cmdl, int is_exit)
@@ -46,7 +48,8 @@ int	execute_builtin(t_cmdl *cmdl, int is_exit)
 
 	out = dup(1);
 	in = dup(0);
-	redirections(cmdl, is_exit);
+	if (redirections(cmdl, is_exit) != 0)
+		return (g_ob.exit_statu);
 	if (cmdl->builtin_type == e_echo)
 		b_echo(cmdl->content + 1);
 	else if (cmdl->builtin_type == e_pwd)
@@ -61,10 +64,7 @@ int	execute_builtin(t_cmdl *cmdl, int is_exit)
 		b_exit(cmdl->content + 1);
 	else if (cmdl->builtin_type == e_export)
 		b_export(cmdl->content + 1);
-	dup2(out, 1);
-	close (out);
-	dup2(in, 0);
-	close (in);
+	(dup2(out, 1), close (out), dup2(in, 0), close (in));
 	return (g_ob.exit_statu);
 }
 
@@ -95,7 +95,6 @@ int	execute(t_tree *tree, t_pid **pids)
 	if (tree->cmdl->type == e_and || tree->cmdl->type == e_or)
 	{
 		(execute(tree->left, pids), ft_lstwait_pid(*pids, &g_ob.exit_statu));
-		g_ob.exit_statu = WEXITSTATUS (g_ob.exit_statu);
 		if (tree->cmdl->type == e_and && g_ob.exit_statu == 0)
 			execute(tree->right, pids);
 		else if (tree->cmdl->type == e_or && g_ob.exit_statu != 0)
@@ -103,7 +102,10 @@ int	execute(t_tree *tree, t_pid **pids)
 	}
 	else if (tree->cmdl->type == e_pipe)
 		piping(tree, pids);
-	else if (tree->cmdl->type == e_builtin)
+	expand_commands(&tree->cmdl);
+	expand_wildcard(&tree->cmdl);
+	remove_quotes(&tree->cmdl);
+	if (tree->cmdl->type == e_builtin)
 		handle_builtins(tree, pids);
 	else if (tree->cmdl->type == e_cmd)
 		run_cmd(tree->cmdl, tree->cmdl->content, pids);

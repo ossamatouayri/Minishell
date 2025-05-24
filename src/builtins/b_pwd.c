@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/19 23:20:51 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/23 12:50:08 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,6 @@ void	b_pwd(char **args)
 
 	if (!args)
 		return ;
-	if (args[0] != NULL)
-	{
-		ft_putendl_fd("Error: pwd: too many arguments", 2);
-		g_ob.exit_statu = 1;
-		return ;
-	}
 	wd = getcwd(NULL, 0);
 	if (wd == NULL)
 	{

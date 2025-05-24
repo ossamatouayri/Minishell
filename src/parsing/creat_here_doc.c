@@ -51,9 +51,10 @@ int	open_her_doc(char *delimiter)
 	if (pipe(fds) < 0)
 		return (printf("Error in pipe\n"), -1);
 	new = creat_new_delimiter(delimiter);
+	g_ob.mode = e_heredoc_mode;
 	while (1)
 	{
-		line = readline("heredoc>");
+		line = readline("> ");
 		if (!line || !ft_strcmp(line, new))
 			break ;
 		if (!check_expand_inside(delimiter))
@@ -65,6 +66,7 @@ int	open_her_doc(char *delimiter)
 		}
 		free(line);
 	}
+	g_ob.mode = e_normal_mode;
 	close(fds[1]);
 	return (fds[0]);
 }
