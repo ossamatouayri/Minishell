@@ -6,18 +6,13 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/23 18:41:04 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/24 17:46:31 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
 t_gob	g_ob;
-
-void	handler(int sig)
-{
-	g_ob.signal = sig;
-}
 
 int	main(int ac, char **av, char **envp)
 {
@@ -36,10 +31,8 @@ int	main(int ac, char **av, char **envp)
 	signal (SIGINT, handler);
 	while (1)
 	{
-		g_ob.signal = 0;
+		g_ob.mode = e_normal_mode;
 		line = readline("minishell$ ");
-		if (g_ob.signal == SIGINT)
-			continue ;
 		if (!line)
 		{
 			rl_clear_history();

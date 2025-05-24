@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/23 18:11:53 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/24 17:32:30 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,12 +104,19 @@ typedef struct s_heap
 	struct s_heap	*next;
 }	t_heap;
 
+typedef enum e_mode
+{
+	e_normal_mode,
+	e_heredoc_mode
+}	t_mode;
+
 typedef struct s_gob
 {
 	t_envp	*envlst;
 	t_heap	*heap;
 	int		exit_statu;
 	int		signal;
+	t_mode	mode;
 }	t_gob;
 
 extern t_gob	g_ob; // to be understood

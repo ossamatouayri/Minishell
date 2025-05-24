@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/23 18:06:57 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/24 17:48:34 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,4 +126,10 @@ int		truncater(t_cmdl *cmdl, int is_exit);
 void	piping(t_tree *tree, t_pid **pids);
 void	redirect(t_tree *tree);
 int		handle_builtins(t_tree *tree, t_pid **pids);
+
+// signals
+void	normal_handler(int sig);
+void	heredoc_handler(int sig);
+void	handler(int sig);
+
 #endif

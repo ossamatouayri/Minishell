@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
+#    By: blessed <blessed@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/05/22 19:28:40 by ostouayr         ###   ########.fr        #
+#    Updated: 2025/05/24 17:49:59 by blessed          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,6 +19,7 @@ CFLAGS      = -Wall -Wextra -Werror -fsanitize=address -g3
 BUILTINS_DIR     = ./src/builtins
 PARSER_DIR   = ./src/parsing
 EXECUTION_DIR   = ./src/execution
+SIGNALS_DIR   = ./src/signals
 
 # Files and objects
 SRCS        = main.c   $(PARSER_DIR)/validat_syntax_err2.c $(PARSER_DIR)/validat_syntax_err.c \
@@ -32,7 +33,7 @@ SRCS        = main.c   $(PARSER_DIR)/validat_syntax_err2.c $(PARSER_DIR)/validat
 						$(BUILTINS_DIR)/b_env.c $(BUILTINS_DIR)/b_pwd.c $(BUILTINS_DIR)/b_unset.c \
 						$(BUILTINS_DIR)/b_export.c $(BUILTINS_DIR)/b_export_utils.c $(BUILTINS_DIR)/get_env_value.c \
 						$(EXECUTION_DIR)/tree_charger.c $(EXECUTION_DIR)/execute.c $(EXECUTION_DIR)/execution_utils.c \
-						$(EXECUTION_DIR)/dupping_utils.c
+						$(EXECUTION_DIR)/dupping_utils.c $(SIGNALS_DIR)/sigs_handler.c
 OBJS        = $(SRCS:.c=.o)
 
 # Libraries
@@ -76,6 +77,9 @@ check: re
 	clear
 	@bash run.sh
 
-easy:re
+easy: re
 	make clean
+	clear
+
+easier: all clean
 	clear
