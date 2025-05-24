@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complete_expand_commands.c                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 17:15:45 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/23 18:46:15 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 15:53:26 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	count_variable_len(char *str)
 		if (!ft_strcmp(key, node->key))
 		{
 			total = ft_strlen(node->value);
-			break;
+			break ;
 		}
 		node = node->next;
 	}

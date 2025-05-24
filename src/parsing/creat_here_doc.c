@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   creat_here_doc.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 21:46:25 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/23 16:54:13 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 15:54:48 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ int	open_her_doc(char *delimiter)
 	{
 		line = readline("heredoc>");
 		if (!line || !ft_strcmp(line, new))
-			break;
+			break ;
 		if (!check_expand_inside(delimiter))
 			ft_putendl_fd(line, fds[1]);
 		else
@@ -117,7 +117,7 @@ char	*complet_change_value_here_doc(int len, char *str, int *i, char *new)
 	l = 0;
 	while (str[*i])
 	{
-		if (str[*i] == '$'&& str[*i + 1] != '$')
+		if (str[*i] == '$' && str[*i + 1] != '$')
 		{
 			join = expand_variable(str + *i);
 			l += ft_strlen(join);

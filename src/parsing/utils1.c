@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   utils1.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/23 15:19:06 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 15:39:50 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-int is_operator_for_options(char *cmd)
+int	is_operator_for_options(char *cmd)
 {
 	if (!cmd)
 		return (0);
@@ -21,7 +21,7 @@ int is_operator_for_options(char *cmd)
 	return (0);
 }
 
-int check_redirections(char *content)
+int	check_redirections(char *content)
 {
 	if (!content)
 		return (0);
@@ -31,11 +31,11 @@ int check_redirections(char *content)
 	return (0);
 }
 
-int count_len_after_remove_quotes(char *delimiter)
+int	count_len_after_remove_quotes(char *delimiter)
 {
-	int i;
-	char quote;
-	int len;
+	int		i;
+	char	quote;
+	int		len;
 
 	i = 0;
 	len = 0;
@@ -57,7 +57,7 @@ int count_len_after_remove_quotes(char *delimiter)
 	return (len);
 }
 
-void ft_put_message(int status, char *str)
+void	ft_put_message(int status, char *str)
 {
 	if (status == 2)
 	{

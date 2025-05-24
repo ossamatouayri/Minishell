@@ -24,8 +24,9 @@ int	inside_single_quote(char *str, int i)
 			quote = str[j++];
 		while (str[j] && str[j] != quote)
 		{
-			if(quote != '\'' && quote != '\"' && (str[j] == '\'' || str[j] == '\"'))
-				break;
+			if (quote != '\'' && quote != '\"'
+				&& (str[j] == '\'' || str[j] == '\"'))
+				break ;
 			if (str[j] == '$' && j == i && quote == '\'')
 				return (1);
 			j++;

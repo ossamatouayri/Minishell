@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   advanced_split.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:31:33 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/23 15:19:25 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 15:53:00 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void	complet_fill_split1(char **str, int *j, int *i, char **result)
 			*j = *j + 1;
 		}
 		if (checksep(*(*str + 1), "<>&|") && **str == *(*str + 1))
-			*str  = *str + 2;
+			*str = *str + 2;
 		else
 			*str = *str + 1;
 		*i = *i + 1;
@@ -91,6 +91,7 @@ void	complete_split(char **result, char *str, char *charset)
 		i = 0;
 	}
 }
+
 char	**advanced_split(char *str, char *charset)
 {
 	int		i;
@@ -103,8 +104,8 @@ char	**advanced_split(char *str, char *charset)
 	(void)i;
 	(void)j;
 	len = count_words(str);
-	if (len ==  -1)
-		return (ft_put_message(SYN_ERR, NULL),NULL);
+	if (len == -1)
+		return (ft_put_message(SYN_ERR, NULL), NULL);
 	result = (char **)ft_malloc(sizeof(char *) * (len + 1));
 	if (!result)
 		return (0);

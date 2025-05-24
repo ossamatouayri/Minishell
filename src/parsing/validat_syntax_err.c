@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   validat_syntax_err.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:22:15 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/19 18:11:01 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 15:45:31 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-int is_valid_place_last(char *operator)
+int	is_valid_place_last(char *operator)
 {
 	if (ft_strncmp(operator, "&&", 2) && ft_strncmp(operator, "||", 2) \
 	&& ft_strncmp(operator, "|", 1) && ft_strncmp(operator, "&", 1)
@@ -29,9 +29,24 @@ int	is_valid_place_first(char *operator)
 		return (1);
 	return (0);
 }
+
+int complet_is_place(t_cmdl *node)
+{
+	if (!is_valid_place_last(node->content[0])
+		&& !is_valid_place_first(node->next->content[0]))
+		return (ft_put_message(SYN_ERR, node->content[0]), 0);
+	else if (!is_valid_place_first(node->content[0])
+		&& !is_valid_place_first(node->next->content[0]))
+		return (ft_put_message(SYN_ERR, node->content[0]), 0);
+	else if (check_redirections(node->content[0])
+		&& check_redirections(node->next->content[0]))
+		return (ft_put_message(SYN_ERR, node->content[0]), 0);
+	return (1);
+}
+
 int	is_place(t_cmdl **cmds)
 {
-	t_cmdl *node;
+	t_cmdl	*node;
 
 	node = *cmds;
 	if (!is_valid_place_first(node->content[0]))
@@ -40,12 +55,8 @@ int	is_place(t_cmdl **cmds)
 	{
 		if (node->next != NULL)
 		{
-			if (!is_valid_place_last(node->content[0]) && !is_valid_place_first(node->next->content[0]))
-				return (ft_put_message(SYN_ERR, node->content[0]), 0);
-			else if (!is_valid_place_first(node->content[0]) && !is_valid_place_first(node->next->content[0]))
-				return (ft_put_message(SYN_ERR, node->content[0]), 0);
-			else if (check_redirections(node->content[0]) && check_redirections(node->next->content[0]))
-				return (ft_put_message(SYN_ERR, node->content[0]), 0);
+			if (!complet_is_place(node))
+			 return (0);
 		}
 		else if (node->next == NULL)
 		{
@@ -56,10 +67,11 @@ int	is_place(t_cmdl **cmds)
 	}
 	return (1);
 }
-int check_closed_parentheses(t_cmdl **cmds)
+
+int	check_closed_parentheses(t_cmdl **cmds)
 {
-	int check;
-	t_cmdl *node;
+	int		check;
+	t_cmdl	*node;
 
 	node = *cmds;
 	check  = 0;
@@ -77,7 +89,8 @@ int check_closed_parentheses(t_cmdl **cmds)
 		return (ft_put_message(SYN_ERR, node->content[0]), 0);
 	return (1);
 }
-int check_is_operator(char *operator)
+
+int	check_is_operator(char *operator)
 {
 	if (ft_strncmp(operator, "&&", 2) && ft_strncmp(operator, "||", 2) \
 	&& ft_strncmp(operator, "|", 1) && ft_strncmp(operator, "&", 1))

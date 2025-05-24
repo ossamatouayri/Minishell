@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/22 17:32:21 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 15:36:50 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,8 +50,8 @@ int		checksep(char c, char *charset);
 void	creat_linked_list(t_cmdl **list,char **cmd_args,  char *line);
 void	recreat_linked_list(t_cmdl **cmds, char *line, char **cmd_args);
 int		check_syntax_error(t_cmdl **cmds, char *line);
-char	**ft_split_with_quotes(char const *s, char c);
-char	**filler(char const *s, char c, size_t word_len);
+char	**ft_split_with_quotes(char *s, char c);
+char	**filler(char *s, char c, size_t word_len);
 void	free_strings(char **strings, size_t i);
 char	*copy_words(char *s, char c);
 int		count_words_with_quotes(char *s, char c);
@@ -101,10 +101,11 @@ char	*expand_variable(char *str);
 char	*change_value_expand(char *str);
 char	**expand_values(char **str);
 void	expand_commands(t_cmdl **cmds);
-void ft_put_message(int status, char *str);
+void	ft_put_message(int status, char *str);
 char	*change_value_expand_here_doc(char *str);
 void	expand_wildcard(t_cmdl **cmds);
-int find_astrict(char *str, char astrict);
+int		find_astrict(char *str, char astrict);
+void	complet_fill_split(char **s, char quote, char c);
 
 
 

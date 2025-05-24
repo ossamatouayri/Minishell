@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   creat_linked_list.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:28:24 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/23 16:45:29 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 15:55:37 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void	creat_linked_list(t_cmdl **cmds, char **cmd_args, char *line)
 	}
 }
 
-void	recreat_linked_list(t_cmdl **cmds,char *line,  char **cmd_args)
+void	recreat_linked_list(t_cmdl **cmds, char *line, char **cmd_args)
 {
 	int		i;
 	char	**arr;
@@ -94,7 +94,7 @@ char	**join_array(char **cmd, char **options)
 	j = 0;
 	while (j < size2)
 		command[i++] = options[j++];
-	command[i] =  NULL;
+	command[i] = NULL;
 	return (command);
 }
 

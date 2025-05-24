@@ -12,6 +12,16 @@
 
 #include "../../minishell.h"
 
+void	complete_count_len(int *status, int *count, DIR **dir)
+{
+	if (*status == 1)
+	{
+		*count = *count + 1;
+	}
+	closedir(*dir);
+	*dir = opendir(".");
+}
+
 int count_new_len(char **arr, DIR *dir, int *status)
 {
 	int i;
@@ -25,20 +35,15 @@ int count_new_len(char **arr, DIR *dir, int *status)
 		*status = 1;
 		if (find_astrict(arr[i], '*'))
 		{
-			entry = readdir(dir);
-			while(entry)
+			while((entry = readdir(dir)))
 			{
 				if (ft_strcmp_super(arr[i], entry->d_name) == 0)
 				{
 					count++;
 					*status = 0;
 				}
-				entry = readdir(dir);
 			}
-			if (*status == 1)
-				count++;
-			closedir(dir);
-			dir = opendir(".");
+			complete_count_len(status, &count, &dir);
 		}
 		else
 			count++;
@@ -62,52 +67,41 @@ int find_astrict(char *str, char astrict)
 	return (0);
 }
 
-void fill_array(char **new,char **arr)
+void fill_array(char **new,char **arr, int len, int *status)
 {
-	int i;
-	DIR *dir;
-	int status;
-	int len;
-	struct dirent *entry;
+	int				i;
+	struct dirent	*entry;
+	DIR				*dir;
 
-	dir = opendir(".");
-	len = 0;
-	if (dir != NULL)
+	i = -1;
+	while (arr[++i] && (dir = opendir(".")))
 	{
-		i = 0;
-		while (arr[i])
+		*status = 1;
+		if (find_astrict(arr[i], '*'))
 		{
-			status = 1;
-			if (find_astrict(arr[i], '*'))
+			while ((entry = readdir(dir)))
 			{
-				entry = readdir(dir);
-				while (entry)
+				if (ft_strcmp_super(arr[i], entry->d_name) == 0)
 				{
-					if (ft_strcmp_super(arr[i], entry->d_name) == 0)
-					{
-						new[len++] = ft_strdup(entry->d_name);
-						status = 0;
-					}
-					entry = readdir(dir);
+					new[len++] = ft_strdup(entry->d_name);
+					*status = 0;
 				}
-				if (status == 1)
-					new[len++] = arr[i];
-				closedir(dir);
-				dir = opendir(".");
 			}
-			else
+			if (*status == 1)
 				new[len++] = arr[i];
-			i++;
+			closedir(dir);
 		}
+		else
+			new[len++] = arr[i];
 	}
 }
 
-char **creat_new_array(char **arr)
+char	**creat_new_array(char **arr)
 {
-	int len;
-	char **new;
-	int status;
-	DIR *dir;
+	int		len;
+	char	**new;
+	int		status;
+	DIR		*dir;
 
 	status = 1;
 	dir = opendir(".");
@@ -115,14 +109,16 @@ char **creat_new_array(char **arr)
 	new = ft_malloc((len + 1) * sizeof(char *));
 	if (!new)
 		return (NULL);
-	fill_array(new,arr);
+	len = 0;
+	status = 1;
+	fill_array(new,arr, len, &status);
 	return (new);
 }
 
-int inside_quotes(char *str, char astrict)
+int	inside_quotes(char *str, char astrict)
 {
-	int i;
-	char quote;
+	int		i;
+	char	quote;
 
 	i = 0;
 	while (str[i])
@@ -133,7 +129,7 @@ int inside_quotes(char *str, char astrict)
 			quote = str[i];
 			i++;
 		}
-		while(str[i]  && str[i] != quote  && (quote == '\'' || quote == '\"'))
+		while (str[i]  && str[i] != quote  && (quote == '\'' || quote == '\"'))
 		{
 			if (str[i] == astrict)
 				return (1);
@@ -144,11 +140,11 @@ int inside_quotes(char *str, char astrict)
 	}
 	return (0);
 }
+
 void	expand_wildcard(t_cmdl **cmds)
 {
-	t_cmdl *node;
-	int i;
-	// t_cmdl *tmp;
+	t_cmdl	*node;
+	int		i;
 
 	node = *cmds;
 	while (node)
@@ -156,7 +152,8 @@ void	expand_wildcard(t_cmdl **cmds)
 		i = 0;
 		while (node->content[i])
 		{
-			if (find_astrict(node->content[i], '*') && !inside_quotes(node->content[i], '*'))
+			if (find_astrict(node->content[i], '*')
+				&& !inside_quotes(node->content[i], '*'))
 			{
 				node->content = apply_remove_quotes(node->content);
 				node->content = creat_new_array(node->content);

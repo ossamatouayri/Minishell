@@ -3,45 +3,57 @@
 /*                                                        :::      ::::::::   */
 /*   validat_syntax_err2.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:23:04 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/19 18:13:38 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 15:51:20 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-int check_syntax_inside_parentheses(t_cmdl **cmds)
+int	complete_syntax_inside_parentheses(t_cmdl *node)
 {
-	t_cmdl *node;
+	if (!ft_strncmp(node->content[0], "(", 1)
+		&& !check_is_operator(node->next->content[0]) && \
+		ft_strncmp(node->next->content[0], "(", 1))
+		return (ft_put_message(SYN_ERR, node->content[0]), 0);
+	else if ((check_redirections(node->content[0])
+		|| !check_is_operator(node->content[0]))
+		&& !ft_strncmp(node->next->content[0], ")", 1))
+		return (ft_put_message(SYN_ERR, node->content[0]), 0);
+	else if (!ft_strncmp(node->content[0], "(", 1)
+		&& !ft_strncmp(node->next->content[0], ")", 1))
+		return (ft_put_message(SYN_ERR, node->content[0]), 0);
+	else if (!ft_strncmp(node->content[0], ")", 1)
+		&& check_is_operator(node->next->content[0]) &&\
+		 ft_strncmp(node->next->content[0], ")", 1))
+		return (ft_put_message(SYN_ERR, node->content[0]), 0);
+	else if (check_is_operator(node->content[0])
+		&& !ft_strncmp(node->next->content[0], "(", 1) && \
+		ft_strncmp(node->content[0], "(", 1))
+		return (ft_put_message(SYN_ERR, node->content[0]), 0);
+	return (1);
+}
+
+int	check_syntax_inside_parentheses(t_cmdl **cmds)
+{
+	t_cmdl	*node;
 
 	node = *cmds;
 	while (node)
 	{
 		if (node->next)
 		{
-			if (!ft_strncmp(node->content[0], "(", 1) && !check_is_operator(node->next->content[0]) && \
-				ft_strncmp(node->next->content[0], "(", 1))
-				return (ft_put_message(SYN_ERR, node->content[0]), 0);
-			else if ((check_redirections(node->content[0]) || !check_is_operator(node->content[0]))
-				&& !ft_strncmp(node->next->content[0], ")", 1))
-				return (ft_put_message(SYN_ERR, node->content[0]), 0);
-			else if (!ft_strncmp(node->content[0], "(", 1) && !ft_strncmp(node->next->content[0], ")", 1))
-				return (ft_put_message(SYN_ERR, node->content[0]), 0);
-			else if (!ft_strncmp(node->content[0], ")", 1) && check_is_operator(node->next->content[0]) &&\
-				 ft_strncmp(node->next->content[0], ")", 1))
-				return (ft_put_message(SYN_ERR, node->content[0]), 0);
-			else if (check_is_operator(node->content[0]) && !ft_strncmp(node->next->content[0], "(", 1) && \
-				ft_strncmp(node->content[0], "(", 1))
-				return (ft_put_message(SYN_ERR, node->content[0]), 0);
+			if (!complete_syntax_inside_parentheses(node))
+				return (0);
 		}
 		node = node->next;
 	}
 	return (1);
 }
 
-int check_syntax_error(t_cmdl **cmds, char *line)
+int	check_syntax_error(t_cmdl **cmds, char *line)
 {
 	if(!check_for_unclosed_quote(line))
 		return (0);
@@ -53,10 +65,11 @@ int check_syntax_error(t_cmdl **cmds, char *line)
 		return (0);
 	return (1);
 }
-int check_for_unclosed_quote(char *str)
+
+int	check_for_unclosed_quote(char *str)
 {
-	int i;
-	char quote;
+	int		i;
+	char	quote;
 
 	i = 0;
 	while (str[i] != '\0')
@@ -75,16 +88,16 @@ int check_for_unclosed_quote(char *str)
 	return (1);
 }
 
-int is_operator(char op)
+int	is_operator(char op)
 {
 	if (op  == '&' || op == '|' || op == '>' || op == '<')
 		return (1);
 	return (0);
 }
-int check_many_operators(char *str)
+int	check_many_operators(char *str)
 {
-	int i;
-	char quote;
+	int		i;
+	char	quote;
 
 	i = 0;
 	while (str[i])
