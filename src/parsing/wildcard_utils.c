@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 17:42:09 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/24 18:30:51 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 19:36:54 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,10 @@ void	complete_count_len(int *status, int *count, DIR **dir)
 	*dir = opendir(".");
 }
 
-int complet_count_len_wildcard(char **arr, int *i, DIR *dir, int *count)
+int	complet_count_len_wildcard(char **arr, int *i, DIR *dir, int *count)
 {
-
-	int status;
-	struct dirent *entry;
+	int				status;
+	struct dirent	*entry;
 
 	status = 1;
 	entry = readdir(dir);
@@ -62,4 +61,12 @@ int	count_new_len(char **arr, DIR *dir, int *status)
 			count++;
 	}
 	return (count);
+}
+
+void	unitialiaze_data(t_fill *data)
+{
+	data->dir = opendir(".");
+	data->i = -1;
+	data->status = 1;
+	data->len = 0;
 }

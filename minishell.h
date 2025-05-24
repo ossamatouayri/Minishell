@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/24 18:16:03 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 19:38:41 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,6 +108,8 @@ int		find_astrict(char *str, char astrict);
 void	complet_fill_split(char **s, char quote, char c);
 int		count_new_len(char **arr, DIR *dir, int *status);
 int		count_len_atfer_expand_here_doc(char *str);
+void	unitialiaze_data(t_fill *data);
+
 
 
 

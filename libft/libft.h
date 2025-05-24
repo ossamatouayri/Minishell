@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/24 14:59:19 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 19:23:32 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,6 +110,14 @@ typedef struct s_gob
 	t_heap	*heap;
 	int		exit_statu;
 }	t_gob;
+
+typedef struct s_fill
+{
+	DIR *dir;
+	int i;
+	int status;
+	int len;
+}	t_fill;
 
 extern t_gob	g_ob; // to be understood
 

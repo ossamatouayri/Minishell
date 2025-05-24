@@ -28,32 +28,32 @@ int	find_astrict(char *str, char astrict)
 	return (0);
 }
 
-void	fill_array(char **new, char **arr, int len, int *status)
+void	fill_array(char **new, char **arr, t_fill *data)
 {
-	int				i;
 	struct dirent	*entry;
-	DIR				*dir;
 
-	i = -1;
-	while (arr[++i] && (dir = opendir(".")))
+	while (arr[++data->i])
 	{
-		*status = 1;
-		if (find_astrict(arr[i], '*'))
+		data->status = 1;
+		if (find_astrict(arr[data->i], '*'))
 		{
-			while ((entry = readdir(dir)))
+			entry = readdir(data->dir);
+			while (entry)
 			{
-				if (ft_strcmp_super(arr[i], entry->d_name) == 0)
+				if (ft_strcmp_super(arr[data->i], entry->d_name) == 0)
 				{
-					new[len++] = ft_strdup(entry->d_name);
-					*status = 0;
+					new[data->len++] = ft_strdup(entry->d_name);
+					data->status = 0;
 				}
+				entry = readdir(data->dir);
 			}
-			if (*status == 1)
-				new[len++] = arr[i];
-			closedir(dir);
+			if (data->status == 1)
+				new[data->len++] = arr[data->i];
+			closedir(data->dir);
+			data->dir = opendir(".");
 		}
 		else
-			new[len++] = arr[i];
+			new[data->len++] = arr[data->i];
 	}
 }
 
@@ -63,16 +63,19 @@ char	**creat_new_array(char **arr)
 	char	**new;
 	int		status;
 	DIR		*dir;
+	t_fill	*data;
 
+	data = ft_malloc(sizeof(t_fill));
+	if (!data)
+		return (NULL);
 	status = 1;
 	dir = opendir(".");
 	len = count_new_len(arr, dir, &status);
 	new = ft_malloc((len + 1) * sizeof(char *));
 	if (!new)
 		return (NULL);
-	len = 0;
-	status = 1;
-	fill_array(new, arr, len, &status);
+	unitialiaze_data(data);
+	fill_array(new, arr, data);
 	return (new);
 }
 
