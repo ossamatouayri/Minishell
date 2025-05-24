@@ -76,6 +76,7 @@ char	**creat_new_array(char **arr)
 		return (NULL);
 	unitialiaze_data(data);
 	fill_array(new, arr, data);
+	closedir(data->dir);
 	return (new);
 }
 
