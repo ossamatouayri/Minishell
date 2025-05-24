@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 17:42:09 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/24 19:36:54 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 21:24:03 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,7 @@ int	count_new_len(char **arr, DIR *dir, int *status)
 		else
 			count++;
 	}
+	closedir(dir);
 	return (count);
 }
 
