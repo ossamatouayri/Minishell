@@ -6,18 +6,18 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:28:24 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/16 22:29:00 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 20:13:40 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-void creat_linked_list(t_cmdl **cmds, char **cmd_args, char *line)
+void	creat_linked_list(t_cmdl **cmds, char **cmd_args, char *line)
 {
-	int i;
-	char **arr;
-	t_cmdl *node;
-	int len;
+	int		i;
+	char	**arr;
+	t_cmdl	*node;
+	int		len;
 
 	i = 0;
 	len = count_words(line);
@@ -33,18 +33,15 @@ void creat_linked_list(t_cmdl **cmds, char **cmd_args, char *line)
 	}
 }
 
-void recreat_linked_list(t_cmdl **cmds,char *line,  char **cmd_args)
+void	recreat_linked_list(t_cmdl **cmds, char *line, char **cmd_args)
 {
-	int i;
-	char **arr;
-	t_cmdl *node;
-	t_cmdl *tmp;
-	int len;
+	int		i;
+	char	**arr;
+	t_cmdl	*node;
+	t_cmdl	*tmp;
 
-	i = 0;
-	*cmds = NULL;
-	len = count_words(line);
-	while (i < len)
+	i = -1;
+	while (++i < count_words(line))
 	{
 		arr = ft_split_with_quotes(cmd_args[i], ' ');
 		if (*arr)
@@ -61,14 +58,13 @@ void recreat_linked_list(t_cmdl **cmds,char *line,  char **cmd_args)
 			}
 			ft_lstadd_back(cmds, node);
 		}
-		i++;
 	}
 	transform_linked_list(cmds);
 }
 
-int count_array_length(char **arr)
+int	count_array_length(char **arr)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (arr[i])
@@ -76,13 +72,13 @@ int count_array_length(char **arr)
 	return (i);
 }
 
-char **join_array(char **cmd, char **options)
+char	**join_array(char **cmd, char **options)
 {
-	char **command;
-	int i;
-	int size1;
-	int j;
-	int size2;
+	char	**command;
+	int		i;
+	int		size1;
+	int		j;
+	int		size2;
 
 	size1 = count_array_length(cmd);
 	size2 = count_array_length(options);
@@ -97,19 +93,16 @@ char **join_array(char **cmd, char **options)
 	}
 	j = 0;
 	while (j < size2)
-	{
-		command[i] = options[j];
-		j++;
-		i++;
-	}
-	command[i] =  NULL;
+		command[i++] = options[j++];
+	command[i] = NULL;
 	return (command);
 }
-void transform_linked_list(t_cmdl **cmds)
+
+void	transform_linked_list(t_cmdl **cmds)
 {
-	t_cmdl *node;
-	t_cmdl *tmp;
-	t_cmdl *save;
+	t_cmdl	*node;
+	t_cmdl	*tmp;
+	t_cmdl	*save;
 
 	node = *cmds;
 	save = NULL;
@@ -121,12 +114,10 @@ void transform_linked_list(t_cmdl **cmds)
 			tmp = node->next;
 			save->content = join_array(save->content, tmp->content);
 			node->next = tmp->next;
-			// free(tmp);
 		}
-		else if (node->next && (node->type == e_cmd || node->type == e_builtin) && node->next->type == e_redirect)
-		{
+		else if (node->next && (node->type == e_cmd
+				|| node->type == e_builtin) && node->next->type == e_redirect)
 			save = node;
-		}
 		node = node->next;
 	}
 }

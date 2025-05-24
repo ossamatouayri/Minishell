@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/19 23:19:13 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/24 19:43:41 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,10 @@ int	main(int ac, char **av, char **envp)
 	cmds = NULL;
 	g_ob.envlst = NULL;
 	creat_env(envp, &g_ob.envlst);
+	signal (SIGINT, handler);
 	while (1)
 	{
+		g_ob.mode = e_normal_mode;
 		line = readline("minishell$ ");
 		if (!line)
 		{
@@ -47,25 +49,21 @@ int	main(int ac, char **av, char **envp)
 			creat_linked_list(&cmds, cmd_args, line);
 			if (cmds && check_syntax_error(&cmds, line))
 			{
+				cmds = NULL;
 				recreat_linked_list(&cmds, line, cmd_args);
-				expand_commands(&cmds);
+				//expand_commands(&cmds);
 				creat_her_docs(&cmds);
+				//expand_wildcard(&cmds);
 				// t_cmdl *node = cmds;
 				// while (node)
 				// {
-				// 	if (node->token_type == e_heredoc)
+				// 	int i = 0;
+				// 	while (node->content[i])
 				// 	{
-				// 		char buff[100];
-				// 		read(node->fd,buff, 100);
-				// 		printf("buff is :%s\n", buff);
+				// 		printf("|%s|", node->content[i]);
+				// 		i++;
 				// 	}
-				// 	// int i = 0;
-				// 	// while (node->content[i])
-				// 	// {
-				// 	// 	printf("|%s|", node->content[i]);
-				// 	// 	i++;
-				// 	// }
-				// 	// printf("\n");
+				// 	printf("\n");
 				// 	node = node->next;
 				// }
 				t_tree	*tree;
@@ -73,11 +71,9 @@ int	main(int ac, char **av, char **envp)
 				pids = NULL;
 				execute(tree, &pids);
 				ft_lstwait_pid(pids, &g_ob.exit_statu);
-				g_ob.exit_statu = WEXITSTATUS (g_ob.exit_statu);
 			}
 		}
 		free(line);
 		ft_lstclear_heap (&g_ob.heap);
 	}
-	return (0);
 }

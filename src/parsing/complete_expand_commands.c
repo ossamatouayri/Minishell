@@ -6,28 +6,33 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 17:15:45 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/21 19:58:10 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 20:22:42 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-int count_key(char *str)
+int	count_key(char *str)
 {
-	int i;
+	int	i;
 
 	i = 0;
+	if (str[i] && str[i] == '?')
+		return (1);
 	while (str[i] && str[i] != '$' && ft_isalnum(str[i]))
 		i++;
 	return (i);
 }
-int count_variable_len(char *str)
-{
-	int len;
-	char *key;
-	t_envp *node;
-	int total;
 
+int	count_variable_len(char *str)
+{
+	int		len;
+	char	*key;
+	t_envp	*node;
+	int		total;
+
+	if (str[1] == '?')
+		return (ft_number_len(g_ob.exit_statu));
 	len = count_key(str + 1);
 	key = extract_key(str + 1, len);
 	node = g_ob.envlst;
@@ -37,18 +42,18 @@ int count_variable_len(char *str)
 		if (!ft_strcmp(key, node->key))
 		{
 			total = ft_strlen(node->value);
-			break;
+			break ;
 		}
 		node = node->next;
 	}
 	return (total);
 }
 
-int count_len_atfer_expand(char *str)
+int	count_len_atfer_expand(char *str)
 {
-	int i;
-	int len;
-	int variable;
+	int	i;
+	int	len;
+	int	variable;
 
 	i = 0;
 	variable = 0;

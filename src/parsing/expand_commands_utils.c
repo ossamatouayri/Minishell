@@ -6,16 +6,16 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 17:14:31 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/20 14:14:37 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 20:14:33 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-int search_for_dollar(char **content)
+int	search_for_dollar(char **content)
 {
-	int i;
-	int j;
+	int	i;
+	int	j;
 
 	i = 0;
 	while (content[i])
@@ -31,11 +31,12 @@ int search_for_dollar(char **content)
 	}
 	return (0);
 }
-int should_expand(char **content)
+
+int	should_expand(char **content)
 {
-	int i;
-	int j;
-	char quote;
+	int		i;
+	int		j;
+	char	quote;
 
 	i = 0;
 	while (content[i])
@@ -44,10 +45,7 @@ int should_expand(char **content)
 		while (content[i][j])
 		{
 			if (content[i][j] == '\'' || content[i][j] == '\"')
-			{
-				quote = content[i][j];
-				j++;
-			}
+				quote = content[i][j++];
 			while (content[i][i] && content[i][j] != quote)
 			{
 				if (content[i][j] == '$' && quote == '\'')
@@ -60,9 +58,10 @@ int should_expand(char **content)
 	}
 	return (1);
 }
-int check_dollar_in(char *str)
+
+int	check_dollar_in(char *str)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (str[i])
@@ -74,10 +73,10 @@ int check_dollar_in(char *str)
 	return (0);
 }
 
-char *search_for_value(char *str)
+char	*search_for_value(char *str)
 {
-	t_envp *node;
-	char *new;
+	t_envp	*node;
+	char	*new;
 
 	if (!str)
 		return (NULL);
@@ -94,9 +93,10 @@ char *search_for_value(char *str)
 	}
 	return (new);
 }
-char *extract_key(char *str, int len)
+
+char	*extract_key(char *str, int len)
 {
-	char *key;
+	char	*key;
 
 	key = ft_malloc(len + 1);
 	ft_strncpy(key, str, len);

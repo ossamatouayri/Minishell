@@ -12,10 +12,10 @@
 
 #include "../../minishell.h"
 
-int check_quotes(char **content)
+int	check_quotes(char **content)
 {
-	int i;
-	int j;
+	int	i;
+	int	j;
 
 	i = 0;
 	while (content[i])
@@ -23,7 +23,7 @@ int check_quotes(char **content)
 		j = 0;
 		while (content[i][j])
 		{
-			if (content[i][j] == '\''|| content[i][j] == '\"')
+			if (content[i][j] == '\'' || content[i][j] == '\"')
 				return (1);
 			j++;
 		}
@@ -32,40 +32,8 @@ int check_quotes(char **content)
 	return (0);
 }
 
-int count_new_size(char *str)
+void	complet_remove__quotes(char *content, int *i, char quote, char *new)
 {
-	int i;
-	char quote;
-
-	i = 0;
-	while (*str)
-	{
-		if (*str == '\'' || *str == '\"')
-		{
-			quote = *str;
-			str++;
-		}
-		while (*str && *str != quote)
-		{
-			str++;
-			i++;
-		}
-		str++;
-	}
-	return (i);
-}
-char *remove_and_copy(char *content)
-{
-	int i;
-	char quote;
-	char *new;
-	int size;
-
-	i = 0;
-	size = count_new_size(content);
-	new = ft_malloc(size + 1);
-	if (!new)
-		return(NULL);
 	while (*content)
 	{
 		if (*content == '\'' || *content == '\"')
@@ -75,24 +43,44 @@ char *remove_and_copy(char *content)
 		}
 		while (*content && *content != quote)
 		{
-			new[i] = *content;
-			i++;
+			if ((*content == '\'' || *content == '\"')
+				&& (quote != '\'' && quote != '\"'))
+				break ;
+			new[*i] = *content;
+			*i = *i + 1;
 			content++;
 		}
-		content++;
+		if (*content)
+			content++;
 	}
+}
+
+char	*remove_and_copy(char *content)
+{
+	int		i;
+	char	quote;
+	char	*new;
+	int		size;
+
+	i = 0;
+	quote = '\0';
+	size = count_new_size(content);
+	new = ft_malloc(size + 1);
+	if (!new)
+		return (NULL);
+	complet_remove__quotes(content, &i, quote, new);
 	new[i] = '\0';
 	return (new);
 }
 
-char **apply_remove_quotes(char **content)
+char	**apply_remove_quotes(char **content)
 {
-	int i;
-	char **new;
-	int size;
+	int		i;
+	char	**new;
+	int		size;
 
 	size = count_array_length(content);
-	new = ft_malloc((size + 1)* sizeof(char *));
+	new = ft_malloc((size + 1) * sizeof(char *));
 	if (!new)
 		return (NULL);
 	i = 0;
@@ -105,9 +93,9 @@ char **apply_remove_quotes(char **content)
 	return (new);
 }
 
-void remove_quotes(t_cmdl **cmds)
+void	remove_quotes(t_cmdl **cmds)
 {
-	t_cmdl *node;
+	t_cmdl	*node;
 
 	node = *cmds;
 	while (node)
