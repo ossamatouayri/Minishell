@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 17:42:09 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/24 17:42:24 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 18:30:51 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,30 @@ void	complete_count_len(int *status, int *count, DIR **dir)
 	*dir = opendir(".");
 }
 
+int complet_count_len_wildcard(char **arr, int *i, DIR *dir, int *count)
+{
+
+	int status;
+	struct dirent *entry;
+
+	status = 1;
+	entry = readdir(dir);
+	while (entry)
+	{
+		if (ft_strcmp_super(arr[*i], entry->d_name) == 0)
+		{
+			*count = *count + 1;
+			status = 0;
+		}
+		entry = readdir(dir);
+	}
+	return (status);
+}
+
 int	count_new_len(char **arr, DIR *dir, int *status)
 {
 	int				i;
 	int				count;
-	struct dirent	*entry;
 
 	i = -1;
 	count = 0;
@@ -35,14 +54,8 @@ int	count_new_len(char **arr, DIR *dir, int *status)
 		*status = 1;
 		if (find_astrict(arr[i], '*'))
 		{
-			while ((entry = readdir(dir)))
-			{
-				if (ft_strcmp_super(arr[i], entry->d_name) == 0)
-				{
-					count++;
-					*status = 0;
-				}
-			}
+			if (!complet_count_len_wildcard(arr, &i, dir, &count))
+				*status = 0;
 			complete_count_len(status, &count, &dir);
 		}
 		else

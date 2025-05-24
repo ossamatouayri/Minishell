@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/24 15:36:50 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/24 18:16:03 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,6 +106,8 @@ char	*change_value_expand_here_doc(char *str);
 void	expand_wildcard(t_cmdl **cmds);
 int		find_astrict(char *str, char astrict);
 void	complet_fill_split(char **s, char quote, char c);
+int		count_new_len(char **arr, DIR *dir, int *status);
+int		count_len_atfer_expand_here_doc(char *str);
 
 
 
