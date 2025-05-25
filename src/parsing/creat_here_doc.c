@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   creat_here_doc.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 21:46:25 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/24 17:45:29 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/25 15:09:06 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,8 +67,7 @@ int	open_her_doc(char *delimiter)
 		free(line);
 	}
 	g_ob.mode = e_normal_mode;
-	close(fds[1]);
-	return (fds[0]);
+	return (close(fds[1]), fds[0]);
 }
 
 char	*complet_change_value_here_doc(int len, char *str, int *i, char *new)
