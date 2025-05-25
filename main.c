@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/24 19:43:41 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/25 15:14:15 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,21 +51,7 @@ int	main(int ac, char **av, char **envp)
 			{
 				cmds = NULL;
 				recreat_linked_list(&cmds, line, cmd_args);
-				//expand_commands(&cmds);
 				creat_her_docs(&cmds);
-				//expand_wildcard(&cmds);
-				// t_cmdl *node = cmds;
-				// while (node)
-				// {
-				// 	int i = 0;
-				// 	while (node->content[i])
-				// 	{
-				// 		printf("|%s|", node->content[i]);
-				// 		i++;
-				// 	}
-				// 	printf("\n");
-				// 	node = node->next;
-				// }
 				t_tree	*tree;
 				tree = set_cmdl_in_tree(cmds);
 				pids = NULL;
