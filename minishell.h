@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/24 19:43:32 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/25 16:00:49 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ void	expand_commands(t_cmdl **cmds);
 char	**expand_values(char **str);
 int		inside_single_quote(char *str, int i);
 void	sorter(t_cmdl **cmdl);
-void	creat_her_docs(t_cmdl **cmds);
+int		creat_her_docs(t_cmdl **cmds);
 int		open_her_doc(char *delimiter);
 char	*creat_new_delimiter(char *delimiter);
 int		count_len_after_remove_quotes(char *delimiter);

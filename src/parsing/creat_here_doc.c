@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 21:46:25 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/25 15:41:18 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/25 15:59:38 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,18 +113,23 @@ char	*change_value_expand_here_doc(char *str)
 	return (new);
 }
 
-void	creat_her_docs(t_cmdl **cmds)
+int	creat_her_docs(t_cmdl **cmds)
 {
 	t_cmdl	*node;
 	int		fd;
+	int		ret;
 
 	node = *cmds;
 	fd = dup (0);
+	ret = 0;
 	while (node && read(0, NULL, 0) != -1)
 	{
 		if (node->token_type == e_heredoc)
 			node->fd = open_her_doc(node->next->content[0]);
 		node = node->next;
 	}
+	if (read(0, NULL, 0) != -1)
+		ret = -1;
 	dup2 (fd, 0);
+	return (ret);
 }
