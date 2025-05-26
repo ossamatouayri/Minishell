@@ -16,13 +16,12 @@
 # define TRUE 1
 # define FALSE 0
 # define EQUAL 0
-#define SYN_ERR 2
+# define SYN_ERR 2
 
 # include <readline/readline.h>
 # include <readline/history.h>
 # include <signal.h>
 # include "libft/libft.h"
-
 
 typedef struct s_halfs
 {

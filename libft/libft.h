@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/25 15:21:36 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/26 13:57:07 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,13 +122,13 @@ typedef struct s_gob
 
 typedef struct s_fill
 {
-	DIR *dir;
-	int i;
-	int status;
-	int len;
+	DIR	*dir;
+	int	i;
+	int	status;
+	int	len;
 }	t_fill;
 
-extern t_gob	g_ob; // to be understood
+extern t_gob	g_ob;
 
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);
