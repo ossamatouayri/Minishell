@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   creat_here_doc.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 21:46:25 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/25 15:59:38 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/26 13:17:55 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ int	open_her_doc(char *delimiter)
 	{
 		line = readline("> ");
 		if (!line || !ft_strcmp(line, new))
-			break ;
+			break;
 		if (!check_expand_inside(delimiter))
 			ft_putendl_fd(line, fds[1]);
 		else
