@@ -6,13 +6,22 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/25 16:00:29 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/26 13:25:13 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
 t_gob	g_ob;
+
+static void	ft_exiter()
+{
+	rl_clear_history();
+	ft_putendl_fd ("exit", 1);
+	ft_lstclear_heap (&g_ob.heap);
+	ft_lstclear_env (&g_ob.envlst);
+	exit(EXIT_SUCCESS);
+}
 
 int	main(int ac, char **av, char **envp)
 {
@@ -34,13 +43,7 @@ int	main(int ac, char **av, char **envp)
 		g_ob.mode = e_normal_mode;
 		line = readline("minishell$ ");
 		if (!line)
-		{
-			rl_clear_history();
-			ft_putendl_fd ("exit", 1);
-			ft_lstclear_heap (&g_ob.heap);
-			ft_lstclear_env (&g_ob.envlst);
-			exit(EXIT_SUCCESS);
-		}
+			ft_exiter();
 		add_history(line);
 		cmd_args = advanced_split(line, "&|<>()");
 		if (cmd_args)
@@ -51,7 +54,7 @@ int	main(int ac, char **av, char **envp)
 			{
 				cmds = NULL;
 				recreat_linked_list(&cmds, line, cmd_args);
-				if (creat_her_docs(&cmds) != -1)
+				if (creat_her_docs(&cmds) == -1)
 					continue ;
 				t_tree	*tree;
 				tree = set_cmdl_in_tree(cmds);
@@ -60,7 +63,6 @@ int	main(int ac, char **av, char **envp)
 				ft_lstwait_pid(pids, &g_ob.exit_statu);
 			}
 		}
-		free(line);
-		ft_lstclear_heap (&g_ob.heap);
+		(free(line), ft_lstclear_heap (&g_ob.heap));
 	}
 }
