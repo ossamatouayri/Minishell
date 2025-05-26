@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 21:46:25 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/24 17:45:29 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/26 09:02:50 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,8 +67,7 @@ int	open_her_doc(char *delimiter)
 		free(line);
 	}
 	g_ob.mode = e_normal_mode;
-	close(fds[1]);
-	return (fds[0]);
+	return (close(fds[1]), fds[0]);
 }
 
 char	*complet_change_value_here_doc(int len, char *str, int *i, char *new)
@@ -107,7 +106,6 @@ char	*change_value_expand_here_doc(char *str)
 
 	i = 0;
 	len = count_len_atfer_expand_here_doc(str);
-	printf("%d\n", len);
 	new = ft_malloc(len + 1);
 	if (!new)
 		return (NULL);
@@ -115,15 +113,23 @@ char	*change_value_expand_here_doc(char *str)
 	return (new);
 }
 
-void	creat_her_docs(t_cmdl **cmds)
+int	creat_her_docs(t_cmdl **cmds)
 {
 	t_cmdl	*node;
+	int		fd;
+	int		ret;
 
 	node = *cmds;
-	while (node)
+	fd = dup (0);
+	ret = 0;
+	while (node && read(0, NULL, 0) != -1)
 	{
 		if (node->token_type == e_heredoc)
 			node->fd = open_her_doc(node->next->content[0]);
 		node = node->next;
 	}
+	if (read(0, NULL, 0) != -1)
+		ret = -1;
+	dup2 (fd, 0);
+	return (ret);
 }

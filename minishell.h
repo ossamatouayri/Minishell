@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/24 20:10:37 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/26 09:02:21 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ void	expand_commands(t_cmdl **cmds);
 char	**expand_values(char **str);
 int		inside_single_quote(char *str, int i);
 void	sorter(t_cmdl **cmdl);
-void	creat_her_docs(t_cmdl **cmds);
+int		creat_her_docs(t_cmdl **cmds);
 int		open_her_doc(char *delimiter);
 char	*creat_new_delimiter(char *delimiter);
 int		count_len_after_remove_quotes(char *delimiter);
