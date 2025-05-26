@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 21:46:25 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/26 13:17:55 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/05/26 13:35:23 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ int	open_her_doc(char *delimiter)
 	{
 		line = readline("> ");
 		if (!line || !ft_strcmp(line, new))
-			break;
+			break ;
 		if (!check_expand_inside(delimiter))
 			ft_putendl_fd(line, fds[1]);
 		else
@@ -128,7 +128,7 @@ int	creat_her_docs(t_cmdl **cmds)
 			node->fd = open_her_doc(node->next->content[0]);
 		node = node->next;
 	}
-	if (read(0, NULL, 0) != -1)
+	if (read(0, NULL, 0) == -1)
 		ret = -1;
 	dup2 (fd, 0);
 	return (ret);
