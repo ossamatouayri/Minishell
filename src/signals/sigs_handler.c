@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 17:47:10 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/26 13:56:12 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/28 13:42:19 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,11 @@ void	heredoc_handler(int sig)
 
 void	handler(int sig)
 {
+	(void)sig;
 	if (g_ob.mode == e_normal_mode)
 		normal_handler(sig);
 	else if (g_ob.mode == e_heredoc_mode)
 		heredoc_handler(sig);
+	else if (g_ob.mode == e_child_mode)
+		signal(SIGINT, SIG_DFL);
 }

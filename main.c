@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/26 13:58:15 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/28 13:43:59 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,7 @@ int	main(int ac, char **av, char **envp)
 	(void)av;
 	g_ob.envlst = NULL;
 	creat_env(envp, &g_ob.envlst);
+	signal (SIGQUIT, SIG_IGN);
 	signal (SIGINT, handler);
 	line = NULL;
 	tree = NULL;
