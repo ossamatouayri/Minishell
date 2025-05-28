@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/26 17:42:11 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/28 17:56:29 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ void	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 	pid = fork();
 	if (pid == 0)
 	{
-		g_ob.mode = e_child_mode;
+		// g_ob.mode = e_child_mode;
 		redirections(cmdl, 1);
 		cmd = validate_cmd(cmd_args[0]);
 		env = creat_2d_env(g_ob.envlst);

@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 14:19:36 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/28 17:43:38 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/28 22:19:02 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,8 +111,6 @@ void	complet_lstnew_lst(t_cmdl **new, char **content, char *type)
 		(*new)->type = e_redirect;
 		(*new)->token_type = e_appand;
 	}
-	else
-		(*new)->type = e_cmd;
 }
 
 t_cmdl	*ft_lstnew_newlst(char **content, char *type)
@@ -130,6 +128,7 @@ t_cmdl	*ft_lstnew_newlst(char **content, char *type)
 	new->pipe.option = -1;
 	new->fd = -1;
 	new->next = NULL;
+	new->type = e_cmd;
 	complet_lstnew_lst(&new, content, type);
 	return (new);
 }
