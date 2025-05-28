@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   sigs_handler.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 17:47:10 by blessed           #+#    #+#             */
 /*   Updated: 2025/05/28 13:42:19 by blessed          ###   ########.fr       */

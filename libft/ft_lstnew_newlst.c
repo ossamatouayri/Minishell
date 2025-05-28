@@ -99,6 +99,7 @@ void	complet_lstnew_lst(t_cmdl **new, char **content, char *type)
 	else
 		(*new)->type = e_cmd;
 }
+
 t_cmdl	*ft_lstnew_newlst(char **content, char *type)
 {
 	t_cmdl	*new;
