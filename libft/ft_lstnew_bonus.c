@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstnew_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/05 10:57:24 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/09 19:35:42 by aabouriz         ###   ########.fr       */
+/*   Created: 2025/05/28 13:51:04 by blessed           #+#    #+#             */
+/*   Updated: 2025/05/28 13:56:30 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void complet_lstnew(t_cmdl **new, char **content)
+static void	init_type(t_cmdl **new, char **content)
 {
 	if (!ft_strncmp(content[0], "&&", 3))
 		(*new)->type = e_and;
@@ -39,7 +39,12 @@ void complet_lstnew(t_cmdl **new, char **content)
 		(*new)->type = e_builtin;
 		(*new)->builtin_type = e_pwd;
 	}
-	else if (!ft_strncmp(content[0], "exit", 5))
+}
+
+void	complet_lstnew(t_cmdl **new, char **content)
+{
+	init_type(new, content);
+	if (!ft_strncmp(content[0], "exit", 5))
 	{
 		(*new)->type = e_builtin;
 		(*new)->builtin_type = e_exit;
@@ -62,6 +67,7 @@ void complet_lstnew(t_cmdl **new, char **content)
 	else
 		(*new)->type = e_cmd;
 }
+
 t_cmdl	*ft_lstnew(char **content)
 {
 	t_cmdl	*new;

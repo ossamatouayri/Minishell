@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/25 16:00:49 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/28 13:50:03 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ char	*copy_word(char *str, char *charset, int status);
 int		lentosep(char *str, char *charset);
 int		count_words(char *str);
 int		checksep(char c, char *charset);
-void	creat_linked_list(t_cmdl **list,char **cmd_args,  char *line);
+void	creat_linked_list(t_cmdl **list, char **cmd_args, char *line);
 void	recreat_linked_list(t_cmdl **cmds, char *line, char **cmd_args);
 int		check_syntax_error(t_cmdl **cmds, char *line);
 char	**ft_split_with_quotes(char *s, char c);
@@ -68,7 +68,7 @@ int		len_to_dollar(char *str);
 int		len_to_equal(char *envp);
 char	*find_key(char *envp);
 void	complete_split(char **result, char *str, char *charset);
-char	*ft_strncpy(char *dest, char *src,int n);
+char	*ft_strncpy(char *dest, char *src, int n);
 int		check_closed_parentheses(t_cmdl **cmds);
 int		check_redirections(char *content);
 void	transform_linked_list(t_cmdl **cmds);
@@ -109,10 +109,6 @@ void	complet_fill_split(char **s, char quote, char c);
 int		count_new_len(char **arr, DIR *dir, int *status);
 int		count_len_atfer_expand_here_doc(char *str);
 void	unitialiaze_data(t_fill *data);
-
-
-
-
 
 // this for execution part
 
