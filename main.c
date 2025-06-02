@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/28 13:43:59 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/02 14:54:49 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ static void	promt(char *line, t_tree *tree, char **cmd_args)
 			pids = NULL;
 			execute(tree, &pids);
 			ft_lstwait_pid(pids, &g_ob.exit_statu);
+			signal(SIGINT, handler);
 		}
 	}
 }
