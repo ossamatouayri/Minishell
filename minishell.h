@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/28 13:50:03 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/02 19:40:15 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,8 +128,8 @@ void	redirect(t_tree *tree);
 int		handle_builtins(t_tree *tree, t_pid **pids);
 
 // signals
-void	normal_handler(int sig);
-void	heredoc_handler(int sig);
+void	normal_handler();
+void	heredoc_handler();
 void	handler(int sig);
 
 #endif

@@ -6,15 +6,14 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 17:47:10 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/02 14:22:47 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/02 19:39:20 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-void	normal_handler(int sig)
+void	normal_handler()
 {
-	g_ob.signal = sig;
 	g_ob.exit_statu = 130;
 	write (1, "\n", 1);
 	rl_replace_line("", 0);
@@ -22,19 +21,17 @@ void	normal_handler(int sig)
 	rl_redisplay();
 }
 
-void	heredoc_handler(int sig)
+void	heredoc_handler()
 {
-	g_ob.signal = sig;
-	g_ob.exit_statu = 130;
 	write (1, "\n", 1);
-	close(0);
+	ft_error(NULL, 130, 1);
 }
 
 void	handler(int sig)
 {
 	(void)sig;
 	if (g_ob.mode == e_normal_mode)
-		normal_handler(sig);
+		normal_handler();
 	else if (g_ob.mode == e_heredoc_mode)
-		heredoc_handler(sig);
+		heredoc_handler();
 }

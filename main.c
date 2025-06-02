@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/02 14:54:49 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/02 18:31:42 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static void	ft_exiter(void)
 	ft_putendl_fd ("exit", 1);
 	ft_lstclear_heap (&g_ob.heap);
 	ft_lstclear_env (&g_ob.envlst);
-	exit(EXIT_SUCCESS);
+	exit(g_ob.exit_statu);
 }
 
 static void	promt(char *line, t_tree *tree, char **cmd_args)
