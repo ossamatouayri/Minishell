@@ -23,7 +23,7 @@ OBJBF = $(BONUS_FILES_C:.c=.o)
 
 CC = cc
 
-CFLAGS = -Wall -Wextra -Werror #-fsanitize=address -g3
+CFLAGS = -Wall -Wextra -Werror
 
 RM = rm -f
 
@@ -32,21 +32,21 @@ NAME = libft.a
 all: $(NAME)
 
 $(NAME): $(OBJF)
-	ar rcs $(NAME) $(OBJF)
+	@ar rcs $(NAME) $(OBJF)
 
 %.o:%.c libft.h
-	$(CC) $(CFLAGS) -c $< -o $@
+	@$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	$(RM) $(OBJBF) $(OBJF)
+	@$(RM) $(OBJBF) $(OBJF)
 
 fclean: clean
-	$(RM) $(NAME)
+	@$(RM) $(NAME)
 
 re: fclean all
 
 easy: re
-	make clean
-	clear
+	@make clean
+	@clear
 
 .PHONY: all bonus clean fclean re

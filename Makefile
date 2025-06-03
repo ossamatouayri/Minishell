@@ -6,13 +6,13 @@
 #    By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/06/02 19:37:43 by aabouriz         ###   ########.fr        #
+#    Updated: 2025/06/03 13:25:56 by aabouriz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME        = minishell
 CC          = cc
-CFLAGS      = -Wall -Wextra -Werror #-fsanitize=address -g3
+CFLAGS      = -Wall -Wextra -Werror
 
 BUILTINS_DIR     = ./src/builtins
 PARSER_DIR   = ./src/parsing
@@ -39,28 +39,37 @@ LIBFT       = libft/libft.a
 all: $(NAME)
 
 $(NAME): $(SRCS) $(LIBFT)
-	$(CC) $(CFLAGS) $(SRCS) $(LIBFT) -lreadline -o $(NAME)
+	@echo compiling minishell ::
+	@$(CC) $(CFLAGS) $(SRCS) $(LIBFT) -lreadline -o $(NAME)
 
 $(LIBFT):
-	make -C libft
+	@echo making libft ::
+	@make -C libft
 
 clean:
-	make clean -C libft
+	@echo cleaning libft objs ::
+	@make clean -C libft
 
 fclean:
-	make fclean -C libft
-	rm -f $(NAME)
+	@echo cleaning everything ::
+	@make fclean -C libft
+	@rm -f $(NAME)
 
 re: fclean all
 
 run: re
-	make clean
-	clear
-	./minishell
+	@make clean
+	@clear
+	@echo running minishell ::
+	@./minishell
 
 easy: re
-	make clean
-	clear
+	@echo easy maker ::
+	@make clean
+	@clear
 
 easier: all clean
-	clear
+	@echo easier maker ::
+	@clear
+
+.PHONY: all clean fclean re easy run easier
