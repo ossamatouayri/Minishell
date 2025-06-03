@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/06/02 14:39:07 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/03 15:22:47 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -196,7 +196,7 @@ void	ft_error(char *error, int statu, int is_exit);
 t_pid	*ft_lstnew_pid(int pid);
 t_pid	*ft_lstlast_pid(t_pid *lst);
 void	ft_lstadd_back_pid(t_pid **lst, t_pid *new);
-void	ft_lstwait_pid(t_pid *lst, int *stat);
+void	ft_lstwait_pid(t_pid *lst);
 t_heap	*ft_lstnew_heap(void *ptr);
 t_heap	*ft_lstlast_heap(t_heap *lst);
 void	ft_lstdelone_heap(t_heap *lst);

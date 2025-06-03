@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 21:46:25 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/03 13:45:52 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/03 15:30:14 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,7 +127,7 @@ int	creat_her_docs(t_cmdl **cmds)
 				node->fd = open_her_doc(node->next->content[0]);
 			node = node->next;
 		}
-		exit (0);
+		ft_error(NULL, 0, 1);
 	}
 	signal(SIGINT, SIG_IGN);
 	waitpid(pid, &stat, 0);

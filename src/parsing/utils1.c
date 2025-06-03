@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils1.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/24 20:16:09 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/03 15:36:02 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ int	count_len_after_remove_quotes(char *delimiter)
 
 	i = 0;
 	len = 0;
+	quote = '\0';
 	while (delimiter[i])
 	{
 		if (delimiter[i] == '\'' || delimiter[i] == '\"')

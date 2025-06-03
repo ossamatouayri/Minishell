@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/03 13:58:24 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/03 15:27:55 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static int	is_allspaces(char *str)
 	return (0);
 }
 
-static void	ft_exiter(void)
+void	ft_exiter(void)
 {
 	rl_clear_history();
 	ft_putendl_fd ("exit", 1);
@@ -56,7 +56,7 @@ static void	promt(char *line, t_tree *tree, char **cmd_args, t_cmdl *cmds)
 			tree = set_cmdl_in_tree(cmds);
 			pids = NULL;
 			execute(tree, &pids);
-			(ft_lstwait_pid(pids, &g_ob.exit_statu), signal(SIGINT, handler));
+			(ft_lstwait_pid(pids), signal(SIGINT, handler));
 		}
 	}
 }

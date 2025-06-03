@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/03 13:46:14 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/03 15:23:10 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ int	execute(t_tree *tree, t_pid **pids)
 		sorter(&(tree->cmdl));
 	if (tree->cmdl->type == e_and || tree->cmdl->type == e_or)
 	{
-		(execute(tree->left, pids), ft_lstwait_pid(*pids, &g_ob.exit_statu));
+		(execute(tree->left, pids), ft_lstwait_pid(*pids));
 		signal(SIGINT, handler);
 		if (tree->cmdl->type == e_and && g_ob.exit_statu == 0)
 			execute(tree->right, pids);

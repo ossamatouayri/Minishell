@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/03 14:04:04 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/03 15:28:51 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@ typedef struct s_halfs
 	t_tree	*left_half;
 	t_tree	*right_half;
 }	t_halfs;
+
+void	ft_exiter(void);
 
 void	b_pwd(char **args);
 void	b_exit(char **args);
@@ -56,7 +58,6 @@ int		count_words_with_quotes(char *s, char c);
 int		len_to_separator(char *s, char c);
 int		check_for_unclosed_quote(char *str);
 void	creat_env(char **envp, t_envp **envlst);
-
 int		check_is_operator(char *operator);
 int		is_place(t_cmdl **cmds);
 int		check_for_unclosed_quote(char *str);
