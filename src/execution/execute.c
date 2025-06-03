@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/02 14:42:39 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/03 13:46:14 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,6 @@ void	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 	pid = fork();
 	if (pid == 0)
 	{
-		// g_ob.mode = e_child_mode;
 		redirections(cmdl, 1);
 		cmd = validate_cmd(cmd_args[0]);
 		env = creat_2d_env(g_ob.envlst);

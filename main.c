@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/02 18:31:42 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/03 13:48:19 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,8 +47,7 @@ static void	promt(char *line, t_tree *tree, char **cmd_args)
 			tree = set_cmdl_in_tree(cmds);
 			pids = NULL;
 			execute(tree, &pids);
-			ft_lstwait_pid(pids, &g_ob.exit_statu);
-			signal(SIGINT, handler);
+			(ft_lstwait_pid(pids, &g_ob.exit_statu), signal(SIGINT, handler));
 		}
 	}
 }

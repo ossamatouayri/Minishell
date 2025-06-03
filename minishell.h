@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/03 13:10:23 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/03 13:48:52 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,8 +128,9 @@ void	redirect(t_tree *tree);
 int		handle_builtins(t_tree *tree, t_pid **pids);
 
 // signals
-void	normal_handler();
-void	heredoc_handler();
+
+void	normal_handler(void);
+void	heredoc_handler(void);
 void	handler(int sig);
 
 #endif

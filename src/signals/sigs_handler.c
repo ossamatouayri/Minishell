@@ -6,13 +6,13 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 17:47:10 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/02 19:39:20 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/03 13:41:02 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-void	normal_handler()
+void	normal_handler(void)
 {
 	g_ob.exit_statu = 130;
 	write (1, "\n", 1);
@@ -21,7 +21,7 @@ void	normal_handler()
 	rl_redisplay();
 }
 
-void	heredoc_handler()
+void	heredoc_handler(void)
 {
 	write (1, "\n", 1);
 	ft_error(NULL, 130, 1);

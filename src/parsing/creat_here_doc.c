@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 21:46:25 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/02 19:55:18 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/03 13:45:52 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ int	open_her_doc(char *delimiter)
 		if (!line || !ft_strcmp(line, new))
 			break ;
 		if (!check_expand_inside(delimiter))
-		ft_putendl_fd(line, fds[1]);
+			ft_putendl_fd(line, fds[1]);
 		else
 		{
 			line_ex = change_value_expand_here_doc(line);
@@ -124,7 +124,7 @@ int	creat_her_docs(t_cmdl **cmds)
 		while (node)
 		{
 			if (node->token_type == e_heredoc)
-			node->fd = open_her_doc(node->next->content[0]);
+				node->fd = open_her_doc(node->next->content[0]);
 			node = node->next;
 		}
 		exit (0);
