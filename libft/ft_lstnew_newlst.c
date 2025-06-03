@@ -6,20 +6,20 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 14:19:36 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/19 18:46:10 by blessed          ###   ########.fr       */
+/*   Updated: 2025/05/28 22:19:02 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	complet_lstnew_lst(t_cmdl **new, char **content, char *type)
+static void	healper1(t_cmdl **new, char **content, char *type)
 {
 	if (!ft_strncmp(type, "<", 2))
 	{
 		(*new)->type = e_file;
 		(*new)->token_type = e_filein;
 	}
-	else if(!ft_strncmp(type, ">", 2))
+	else if (!ft_strncmp(type, ">", 2))
 	{
 		(*new)->type = e_file;
 		(*new)->token_type = e_fileout;
@@ -39,7 +39,11 @@ void	complet_lstnew_lst(t_cmdl **new, char **content, char *type)
 		(*new)->type = e_pipe;
 	else if (!ft_strncmp(content[0], "(", 2))
 		(*new)->type = e_open;
-	else if (!ft_strncmp(content[0], ")", 2))
+}
+
+static void	healper2(t_cmdl **new, char **content)
+{
+	if (!ft_strncmp(content[0], ")", 2))
 		(*new)->type = e_close;
 	else if (!ft_strncmp(content[0], "echo", 5))
 	{
@@ -61,7 +65,11 @@ void	complet_lstnew_lst(t_cmdl **new, char **content, char *type)
 		(*new)->type = e_builtin;
 		(*new)->builtin_type = e_exit;
 	}
-	else if (!ft_strncmp(content[0], "export", 7))
+}
+
+static void	healper3(t_cmdl **new, char **content)
+{
+	if (!ft_strncmp(content[0], "export", 7))
 	{
 		(*new)->type = e_builtin;
 		(*new)->builtin_type = e_export;
@@ -86,7 +94,14 @@ void	complet_lstnew_lst(t_cmdl **new, char **content, char *type)
 		(*new)->type = e_redirect;
 		(*new)->token_type = e_out;
 	}
-	else if (!ft_strncmp(content[0], "<<", 3))
+}
+
+void	complet_lstnew_lst(t_cmdl **new, char **content, char *type)
+{
+	healper1(new, content, type);
+	healper2(new, content);
+	healper3(new, content);
+	if (!ft_strncmp(content[0], "<<", 3))
 	{
 		(*new)->type = e_redirect;
 		(*new)->token_type = e_heredoc;
@@ -96,8 +111,6 @@ void	complet_lstnew_lst(t_cmdl **new, char **content, char *type)
 		(*new)->type = e_redirect;
 		(*new)->token_type = e_appand;
 	}
-	else
-		(*new)->type = e_cmd;
 }
 
 t_cmdl	*ft_lstnew_newlst(char **content, char *type)
@@ -115,6 +128,7 @@ t_cmdl	*ft_lstnew_newlst(char **content, char *type)
 	new->pipe.option = -1;
 	new->fd = -1;
 	new->next = NULL;
+	new->type = e_cmd;
 	complet_lstnew_lst(&new, content, type);
 	return (new);
 }

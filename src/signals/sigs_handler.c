@@ -3,37 +3,35 @@
 /*                                                        :::      ::::::::   */
 /*   sigs_handler.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 17:47:10 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/26 13:56:12 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/02 19:39:20 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-void	normal_handler(int sig)
+void	normal_handler()
 {
-	g_ob.signal = sig;
 	g_ob.exit_statu = 130;
+	write (1, "\n", 1);
 	rl_replace_line("", 0);
 	rl_on_new_line();
-	write (1, "\n", 1);
 	rl_redisplay();
 }
 
-void	heredoc_handler(int sig)
+void	heredoc_handler()
 {
-	g_ob.signal = sig;
-	g_ob.exit_statu = 130;
 	write (1, "\n", 1);
-	close(0);
+	ft_error(NULL, 130, 1);
 }
 
 void	handler(int sig)
 {
+	(void)sig;
 	if (g_ob.mode == e_normal_mode)
-		normal_handler(sig);
+		normal_handler();
 	else if (g_ob.mode == e_heredoc_mode)
-		heredoc_handler(sig);
+		heredoc_handler();
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/26 13:57:07 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/02 14:39:07 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 # include <string.h>
 # include <dirent.h>
 # include <sys/wait.h>
+# include <signal.h>
 
 # define NOT_FOUND -1
 
@@ -107,7 +108,8 @@ typedef struct s_heap
 typedef enum e_mode
 {
 	e_normal_mode,
-	e_heredoc_mode
+	e_heredoc_mode,
+	e_child_mode
 }	t_mode;
 
 typedef struct s_gob

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execute.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/23 15:03:57 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/02 14:42:39 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,9 +77,12 @@ void	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 	pid = fork();
 	if (pid == 0)
 	{
+		// g_ob.mode = e_child_mode;
 		redirections(cmdl, 1);
 		cmd = validate_cmd(cmd_args[0]);
 		env = creat_2d_env(g_ob.envlst);
+		signal(SIGINT, SIG_DFL);
+		signal(SIGQUIT, SIG_DFL);
 		if (execve(cmd, cmd_args, env) == -1)
 		{
 			ft_error("Error: can't run command", 126, 1);
@@ -95,6 +98,7 @@ int	execute(t_tree *tree, t_pid **pids)
 	if (tree->cmdl->type == e_and || tree->cmdl->type == e_or)
 	{
 		(execute(tree->left, pids), ft_lstwait_pid(*pids, &g_ob.exit_statu));
+		signal(SIGINT, handler);
 		if (tree->cmdl->type == e_and && g_ob.exit_statu == 0)
 			execute(tree->right, pids);
 		else if (tree->cmdl->type == e_or && g_ob.exit_statu != 0)

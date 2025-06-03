@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   creat_here_doc.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 21:46:25 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/26 13:35:23 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/02 19:55:18 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,15 +24,13 @@ char	*creat_new_delimiter(char *delimiter)
 	j = 0;
 	len = count_len_after_remove_quotes(delimiter);
 	new = ft_malloc(len + 1);
+	quote = '\0';
 	if (!new)
 		return (NULL);
 	while (delimiter[i])
 	{
 		if (delimiter[i] == '\'' || delimiter[i] == '\"')
-		{
-			quote = delimiter[i];
-			i++;
-		}
+			quote = delimiter[i++];
 		while (delimiter[i] && delimiter[i] != quote)
 			new[j++] = delimiter[i++];
 		if (delimiter[i])
@@ -58,7 +56,7 @@ int	open_her_doc(char *delimiter)
 		if (!line || !ft_strcmp(line, new))
 			break ;
 		if (!check_expand_inside(delimiter))
-			ft_putendl_fd(line, fds[1]);
+		ft_putendl_fd(line, fds[1]);
 		else
 		{
 			line_ex = change_value_expand_here_doc(line);
@@ -116,20 +114,26 @@ char	*change_value_expand_here_doc(char *str)
 int	creat_her_docs(t_cmdl **cmds)
 {
 	t_cmdl	*node;
-	int		fd;
-	int		ret;
+	int		pid;
+	int		stat;
 
 	node = *cmds;
-	fd = dup (0);
-	ret = 0;
-	while (node && read(0, NULL, 0) != -1)
+	pid = fork();
+	if (pid == 0)
 	{
-		if (node->token_type == e_heredoc)
+		while (node)
+		{
+			if (node->token_type == e_heredoc)
 			node->fd = open_her_doc(node->next->content[0]);
-		node = node->next;
+			node = node->next;
+		}
+		exit (0);
 	}
-	if (read(0, NULL, 0) == -1)
-		ret = -1;
-	dup2 (fd, 0);
-	return (ret);
+	signal(SIGINT, SIG_IGN);
+	waitpid(pid, &stat, 0);
+	g_ob.exit_statu = WEXITSTATUS(stat);
+	signal(SIGINT, handler);
+	if (g_ob.exit_statu == 130)
+		return (-1);
+	return (0);
 }

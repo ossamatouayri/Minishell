@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/26 13:58:15 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/02 18:31:42 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static void	ft_exiter(void)
 	ft_putendl_fd ("exit", 1);
 	ft_lstclear_heap (&g_ob.heap);
 	ft_lstclear_env (&g_ob.envlst);
-	exit(EXIT_SUCCESS);
+	exit(g_ob.exit_statu);
 }
 
 static void	promt(char *line, t_tree *tree, char **cmd_args)
@@ -48,6 +48,7 @@ static void	promt(char *line, t_tree *tree, char **cmd_args)
 			pids = NULL;
 			execute(tree, &pids);
 			ft_lstwait_pid(pids, &g_ob.exit_statu);
+			signal(SIGINT, handler);
 		}
 	}
 }
@@ -62,6 +63,7 @@ int	main(int ac, char **av, char **envp)
 	(void)av;
 	g_ob.envlst = NULL;
 	creat_env(envp, &g_ob.envlst);
+	signal (SIGQUIT, SIG_IGN);
 	signal (SIGINT, handler);
 	line = NULL;
 	tree = NULL;
