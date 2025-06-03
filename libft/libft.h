@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/06/03 15:22:47 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/03 15:39:25 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,9 +117,7 @@ typedef struct s_gob
 	t_envp	*envlst;
 	t_heap	*heap;
 	int		exit_statu;
-	int		signal;
 	t_mode	mode;
-	int		fd;
 }	t_gob;
 
 typedef struct s_fill
