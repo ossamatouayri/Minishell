@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/03 15:27:55 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/03 19:02:34 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,6 @@ static void	promt(char *line, t_tree *tree, char **cmd_args, t_cmdl *cmds)
 {
 	t_pid		*pids;
 
-	g_ob.mode = e_normal_mode;
 	line = readline("minishell$ ");
 	if (!line)
 		ft_exiter();
@@ -70,6 +69,7 @@ int	main(int ac, char **av, char **envp)
 
 	(void)ac;
 	(void)av;
+	g_ob.mode = e_normal_mode;
 	g_ob.envlst = NULL;
 	creat_env(envp, &g_ob.envlst);
 	signal (SIGQUIT, SIG_IGN);

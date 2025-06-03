@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 21:46:25 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/03 15:30:14 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/03 19:03:16 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,26 +45,35 @@ int	open_her_doc(char *delimiter)
 	char	*line;
 	char	*line_ex;
 	int		fds[2];
+	int		pid;
+	int		stat;
 
 	if (pipe(fds) < 0)
 		return (printf("Error in pipe\n"), -1);
 	new = creat_new_delimiter(delimiter);
-	g_ob.mode = e_heredoc_mode;
-	while (1)
+	pid = fork();
+	if (pid == 0)
 	{
-		line = readline("> ");
-		if (!line || !ft_strcmp(line, new))
-			break ;
-		if (!check_expand_inside(delimiter))
-			ft_putendl_fd(line, fds[1]);
-		else
+		g_ob.mode = e_heredoc_mode;
+		while (1)
 		{
-			line_ex = change_value_expand_here_doc(line);
-			ft_putendl_fd(line_ex, fds[1]);
+			line = readline("> ");
+			if (!line || !ft_strcmp(line, new))
+				ft_error(NULL, 0, 1);
+			if (!check_expand_inside(delimiter))
+			ft_putendl_fd(line, fds[1]);
+			else
+			{
+				line_ex = change_value_expand_here_doc(line);
+				ft_putendl_fd(line_ex, fds[1]);
+			}
+			free(line);
 		}
-		free(line);
 	}
-	g_ob.mode = e_normal_mode;
+	signal(SIGINT, SIG_IGN);
+	waitpid(pid, &stat, 0);
+	g_ob.exit_statu = WEXITSTATUS(stat);
+	signal(SIGINT, handler);
 	return (close(fds[1]), fds[0]);
 }
 
@@ -114,26 +123,17 @@ char	*change_value_expand_here_doc(char *str)
 int	creat_her_docs(t_cmdl **cmds)
 {
 	t_cmdl	*node;
-	int		pid;
-	int		stat;
 
 	node = *cmds;
-	pid = fork();
-	if (pid == 0)
+	while (node)
 	{
-		while (node)
+		if (node->token_type == e_heredoc)
 		{
-			if (node->token_type == e_heredoc)
-				node->fd = open_her_doc(node->next->content[0]);
-			node = node->next;
+			node->fd = open_her_doc(node->next->content[0]);
+			if (g_ob.exit_statu == 130)
+				return (-1);
 		}
-		ft_error(NULL, 0, 1);
+		node = node->next;
 	}
-	signal(SIGINT, SIG_IGN);
-	waitpid(pid, &stat, 0);
-	g_ob.exit_statu = WEXITSTATUS(stat);
-	signal(SIGINT, handler);
-	if (g_ob.exit_statu == 130)
-		return (-1);
 	return (0);
 }
