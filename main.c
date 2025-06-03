@@ -6,13 +6,22 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/03 13:48:19 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/03 13:58:24 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
 t_gob	g_ob;
+
+static int	is_allspaces(char *str)
+{
+	while (*str == 32 || (*str >= 9 && *str <= 13))
+		str++;
+	if (!*str)
+		return (1);
+	return (0);
+}
 
 static void	ft_exiter(void)
 {
@@ -23,16 +32,16 @@ static void	ft_exiter(void)
 	exit(g_ob.exit_statu);
 }
 
-static void	promt(char *line, t_tree *tree, char **cmd_args)
+static void	promt(char *line, t_tree *tree, char **cmd_args, t_cmdl *cmds)
 {
-	t_cmdl		*cmds;
 	t_pid		*pids;
 
 	g_ob.mode = e_normal_mode;
 	line = readline("minishell$ ");
 	if (!line)
 		ft_exiter();
-	add_history(line);
+	if (!is_allspaces(line))
+		add_history(line);
 	cmd_args = advanced_split(line, "&|<>()");
 	if (cmd_args)
 	{
@@ -54,6 +63,7 @@ static void	promt(char *line, t_tree *tree, char **cmd_args)
 
 int	main(int ac, char **av, char **envp)
 {
+	t_cmdl		*cmds;
 	char		*line;
 	t_tree		*tree;
 	char		**cmd_args;
@@ -67,9 +77,10 @@ int	main(int ac, char **av, char **envp)
 	line = NULL;
 	tree = NULL;
 	cmd_args = NULL;
+	cmds = NULL;
 	while (1)
 	{
-		promt(line, tree, cmd_args);
+		promt(line, tree, cmd_args, cmds);
 		(free(line), ft_lstclear_heap (&g_ob.heap));
 	}
 }
