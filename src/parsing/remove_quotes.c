@@ -66,7 +66,6 @@ char	*remove_and_copy(char *content)
 	i = 0;
 	quote = '\0';
 	size = count_new_size(content);
-	printf("%d\n", size);
 	new = ft_malloc(size + 1);
 	if (!new)
 		return (NULL);
