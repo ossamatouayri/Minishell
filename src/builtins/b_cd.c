@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_cd.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/19 23:20:19 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/04 14:15:59 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ static void	swap_env_wd(char *save)
 	free (cwd);
 }
 
-static void	go_to_home(char *cwd, char **args)
+static void	go_to_home(char *cwd)
 {
 	char	*path;
 
@@ -71,7 +71,6 @@ static void	go_to_home(char *cwd, char **args)
 		return ;
 	}
 	swap_env_wd(cwd);
-	b_pwd(args);
 }
 
 static void	go_back(char *cwd, char **args)
@@ -107,7 +106,7 @@ void	b_cd(char **args)
 		return ;
 	}
 	else if (args[0] == NULL)
-		go_to_home(cwd, args);
+		go_to_home(cwd);
 	else if (ft_strncmp(args[0], "-", 2) == 0)
 		go_back(cwd, args);
 	else

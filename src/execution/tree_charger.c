@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tree_charger.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/19 23:20:12 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/04 13:43:31 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	is_between_paren(t_cmdl *cmdl)
 			pcounter--;
 		if (pcounter != 0)
 			found = TRUE;
-		if (found == TRUE && pcounter == FALSE && cmdl->next != NULL)
+		if (found == TRUE && pcounter == 0 && cmdl->next != NULL)
 			return (FALSE);
 		cmdl = cmdl->next;
 	}
@@ -83,7 +83,6 @@ t_halfs	divide_cmdl(t_cmdl *cmdl, t_tree *tree, int *found)
 	saver = cmdl;
 	halfs.right_half = NULL;
 	halfs.left_half = NULL;
-	saver = cmdl;
 	if (is_between_paren(cmdl))
 	{
 		cmdl = cmdl->next;

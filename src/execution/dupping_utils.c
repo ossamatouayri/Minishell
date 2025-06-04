@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:52 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/04 11:34:49 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/04 15:53:59 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,10 +58,10 @@ void	piping(t_tree *tree, t_pid **pids)
 	}
 	out = dup(1);
 	in = dup(0);
-	tree->left->cmdl->pipe.option = 1;
+	tree->left->cmdl->pipe_option = 1;
 	(dup2(vfd[1], 1), close(vfd[1]), execute(tree->left, pids));
 	(dup2(out, 1), close (out), dup2(vfd[0], 0), close(vfd[0]));
-	tree->right->cmdl->pipe.option = 0;
+	tree->right->cmdl->pipe_option = 0;
 	(execute(tree->right, pids), dup2(in, 0), close (in));
 }
 
@@ -81,14 +81,12 @@ int	handle_builtins(t_tree *tree, t_pid **pids)
 {
 	int	pid;
 
-	if (tree->cmdl->pipe.option != -1)
+	if (tree->cmdl->pipe_option != -1)
 	{
 		pid = fork();
 		if (pid == 0)
-		{
-			ft_lstadd_back_pid(pids, ft_lstnew_pid(pid));
 			exit (execute_builtin(tree->cmdl, 1));
-		}
+		ft_lstadd_back_pid(pids, ft_lstnew_pid(pid));
 	}
 	else
 		return (execute_builtin(tree->cmdl, 0));
