@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/03 19:27:00 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/04 09:09:03 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,17 +97,18 @@ int	execute(t_tree *tree, t_pid **pids)
 	if (tree->cmdl->type == e_and || tree->cmdl->type == e_or)
 	{
 		(execute(tree->left, pids), ft_lstwait_pid(*pids));
+		*pids = NULL;
 		signal(SIGINT, handler);
 		if (tree->cmdl->type == e_and && g_ob.exit_statu == 0)
 			execute(tree->right, pids);
-		else if (tree->cmdl->type == e_or && g_ob.exit_statu != 0)
+		else if (tree->cmdl->type == e_or && g_ob.exit_statu != 0 && \
+			g_ob.exit_statu != 130 && g_ob.exit_statu != 131)
 			execute(tree->right, pids);
 		return (g_ob.exit_statu);
 	}
 	else if (tree->cmdl->type == e_pipe)
 		return (piping(tree, pids), g_ob.exit_statu);
-	expand_commands(&tree->cmdl);
-	expand_wildcard(&tree->cmdl);
+	(expand_commands(&tree->cmdl), expand_wildcard(&tree->cmdl));
 	remove_quotes(&tree->cmdl);
 	if (tree->cmdl->type == e_builtin)
 		handle_builtins(tree, pids);

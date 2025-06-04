@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 21:46:25 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/03 19:03:16 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/04 08:49:26 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,14 +39,10 @@ char	*creat_new_delimiter(char *delimiter)
 	return (new);
 }
 
-int	open_her_doc(char *delimiter)
+int	open_her_doc(char *delimiter, int pid, int stat)
 {
 	char	*new;
-	char	*line;
-	char	*line_ex;
 	int		fds[2];
-	int		pid;
-	int		stat;
 
 	if (pipe(fds) < 0)
 		return (printf("Error in pipe\n"), -1);
@@ -55,20 +51,7 @@ int	open_her_doc(char *delimiter)
 	if (pid == 0)
 	{
 		g_ob.mode = e_heredoc_mode;
-		while (1)
-		{
-			line = readline("> ");
-			if (!line || !ft_strcmp(line, new))
-				ft_error(NULL, 0, 1);
-			if (!check_expand_inside(delimiter))
-			ft_putendl_fd(line, fds[1]);
-			else
-			{
-				line_ex = change_value_expand_here_doc(line);
-				ft_putendl_fd(line_ex, fds[1]);
-			}
-			free(line);
-		}
+		heredoce_promt(delimiter, new, fds[1]);
 	}
 	signal(SIGINT, SIG_IGN);
 	waitpid(pid, &stat, 0);
@@ -123,13 +106,17 @@ char	*change_value_expand_here_doc(char *str)
 int	creat_her_docs(t_cmdl **cmds)
 {
 	t_cmdl	*node;
+	int		pid;
+	int		stat;
 
 	node = *cmds;
+	pid = 0;
+	stat = 0;
 	while (node)
 	{
 		if (node->token_type == e_heredoc)
 		{
-			node->fd = open_her_doc(node->next->content[0]);
+			node->fd = open_her_doc(node->next->content[0], pid, stat);
 			if (g_ob.exit_statu == 130)
 				return (-1);
 		}

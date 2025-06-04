@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/03 15:28:51 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/04 08:52:22 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,7 @@ char	**expand_values(char **str);
 int		inside_single_quote(char *str, int i);
 void	sorter(t_cmdl **cmdl);
 int		creat_her_docs(t_cmdl **cmds);
-int		open_her_doc(char *delimiter);
+int		open_her_doc(char *delimiter, int pid, int stat);
 char	*creat_new_delimiter(char *delimiter);
 int		count_len_after_remove_quotes(char *delimiter);
 int		check_expand_inside(char *delimiter);
@@ -107,6 +107,7 @@ void	complet_fill_split(char **s, char quote, char c);
 int		count_new_len(char **arr, DIR *dir, int *status);
 int		count_len_atfer_expand_here_doc(char *str);
 void	unitialiaze_data(t_fill *data);
+void	heredoce_promt(char *delimiter, char *new, int fd);
 
 // this for execution part
 

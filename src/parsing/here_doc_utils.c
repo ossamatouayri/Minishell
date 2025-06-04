@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   here_doc_utils.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 17:44:59 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/24 17:45:33 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/04 08:49:20 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,4 +50,25 @@ int	count_len_atfer_expand_here_doc(char *str)
 		}
 	}
 	return (len);
+}
+
+void	heredoce_promt(char *delimiter, char *new, int fd)
+{
+	char	*line;
+	char	*line_ex;
+
+	while (1)
+	{
+		line = readline("> ");
+		if (!line || !ft_strcmp(line, new))
+			ft_error(NULL, 0, 1);
+		if (!check_expand_inside(delimiter))
+			ft_putendl_fd(line, fd);
+		else
+		{
+			line_ex = change_value_expand_here_doc(line);
+			ft_putendl_fd(line_ex, fd);
+		}
+		free(line);
+	}
 }
