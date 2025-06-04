@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execution_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/19 23:20:07 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/04 19:01:16 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,8 @@ char	*validate_cmd(char *cmd)
 
 	ret = -1;
 	paths_line = get_env_value("PATH");
+	if (paths_line == NULL)
+		return (ft_error("Error: program not found", 127, 1), NULL);
 	paths = ft_split(paths_line, ':');
 	index = 0;
 	absolute_path = cmd;
