@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/04 11:04:14 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/04 16:52:18 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ void	b_exit(char **args)
 	if (!args[0])
 	{
 		free_all();
-		ft_putendl_fd ("exit", 1);
+		ft_putendl_fd ("exit", 2);
 		exit (g_ob.exit_statu);
 	}
 	number = ft_atoul(args[0]);
