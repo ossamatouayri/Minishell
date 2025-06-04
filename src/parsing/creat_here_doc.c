@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 21:46:25 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/04 09:26:31 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/04 12:02:59 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ int	open_her_doc(char *delimiter, int pid, int stat)
 	int		fds[2];
 
 	if (pipe(fds) < 0)
-		return (printf("Error in pipe\n"), -1);
+		return (printf("Error: pipping failed\n"), -1);
 	new = creat_new_delimiter(delimiter);
 	pid = fork();
 	if (pid == 0)
@@ -118,7 +118,7 @@ int	creat_her_docs(t_cmdl **cmds)
 		if (node->token_type == e_heredoc)
 		{
 			node->fd = open_her_doc(node->next->content[0], pid, stat);
-			if (g_ob.exit_statu == 130)
+			if (g_ob.exit_statu == 130 || node->fd == -1)
 				return (-1);
 		}
 		node = node->next;

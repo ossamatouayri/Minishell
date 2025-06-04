@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:52 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/04 09:52:48 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/04 11:34:49 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,12 @@ void	piping(t_tree *tree, t_pid **pids)
 	int		out;
 	int		in;
 
-	pipe(vfd);
+	if (pipe(vfd) == -1)
+	{
+		ft_putendl_fd("Error: piping faild", 2);
+		g_ob.exit_statu = 1;
+		return ;
+	}
 	out = dup(1);
 	in = dup(0);
 	tree->left->cmdl->pipe.option = 1;

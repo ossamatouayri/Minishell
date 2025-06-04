@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_export.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/19 23:20:47 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/04 11:14:01 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ t_envp	*smallest_env(t_envp *env, t_envp **memory)
 	return (NULL);
 }
 
-void	print_export(void)
+void	print_export(int *stat)
 {
 	t_envp	*node;
 	t_envp	*memory;
@@ -65,15 +65,15 @@ void	print_export(void)
 	node = smallest_env(g_ob.envlst, &memory);
 	while (node)
 	{
-		printf ("declare -x %s", node->key);
+		*stat = printf ("declare -x %s", node->key);
 		if (node->value)
 		{
 			if (!*node->value)
-				printf ("=\"\"");
+				*stat = printf ("=\"\"");
 			else
-				printf ("=\"%s\"", node->value);
+				*stat = printf ("=\"%s\"", node->value);
 		}
-		printf ("\n");
+		*stat = printf ("\n");
 		node = smallest_env(g_ob.envlst, &memory);
 	}
 	ft_lstclear_env(&memory);
@@ -82,12 +82,14 @@ void	print_export(void)
 void	b_export(char **args)
 {
 	int	iter;
+	int	stat;
 
 	iter = 0;
 	g_ob.exit_statu = 0;
+	stat = 0;
 	if (args[0] == NULL)
 	{
-		print_export();
+		print_export(&stat);
 	}
 	else
 	{
@@ -96,5 +98,10 @@ void	b_export(char **args)
 			update_env(args[iter]);
 			iter++;
 		}
+	}
+	if (stat == -1)
+	{
+		ft_putendl_fd("export: write error: couldn't write", 2);
+		g_ob.exit_statu = 1;
 	}
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_exit.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/23 12:32:31 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/04 11:04:14 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ void	b_exit(char **args)
 	{
 		ft_putendl_fd("Error: exit: numeric argument required", 2);
 		free_all();
-		ft_putendl_fd ("exit", 1);
+		ft_putendl_fd ("exit", 2);
 		exit (2);
 	}
 	if (args[1] != NULL)
@@ -86,6 +86,6 @@ void	b_exit(char **args)
 		return ;
 	}
 	free_all();
-	ft_putendl_fd ("exit", 1);
+	ft_putendl_fd ("exit", 2);
 	exit ((unsigned char)number);
 }
