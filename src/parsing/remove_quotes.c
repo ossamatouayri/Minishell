@@ -36,6 +36,7 @@ void	complet_remove__quotes(char *content, int *i, char quote, char *new)
 {
 	while (*content)
 	{
+		quote = '\0';
 		if (*content == '\'' || *content == '\"')
 		{
 			quote = *content;
@@ -44,13 +45,13 @@ void	complet_remove__quotes(char *content, int *i, char quote, char *new)
 		while (*content && *content != quote)
 		{
 			if ((*content == '\'' || *content == '\"')
-				&& (quote != '\'' && quote != '\"'))
+				&& (quote == '\0'))
 				break ;
 			new[*i] = *content;
 			*i = *i + 1;
 			content++;
 		}
-		if (*content)
+		if (*content && quote != '\0')
 			content++;
 	}
 }
@@ -65,6 +66,7 @@ char	*remove_and_copy(char *content)
 	i = 0;
 	quote = '\0';
 	size = count_new_size(content);
+	printf("%d\n", size);
 	new = ft_malloc(size + 1);
 	if (!new)
 		return (NULL);

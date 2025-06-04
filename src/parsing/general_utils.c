@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 17:53:00 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/24 17:55:41 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/04 10:19:04 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@ int	count_new_size(char *str)
 	i = 0;
 	while (*str)
 	{
+		quote = '\0';
 		if (*str == '\'' || *str == '\"')
 		{
 			quote = *str;
@@ -50,12 +51,12 @@ int	count_new_size(char *str)
 		while (*str && *str != quote)
 		{
 			if ((*str == '\'' || *str == '\"')
-				&& (quote != '\'' && quote != '\"'))
+				&& (quote == '\0'))
 				break ;
 			str++;
 			i++;
 		}
-		if (*str)
+		if (*str && quote != '\0')
 			str++;
 	}
 	return (i);
