@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/03 19:02:34 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/04 09:27:44 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 t_gob	g_ob;
 
-static int	is_allspaces(char *str)
+int	is_allspaces(char *str)
 {
 	while (*str == 32 || (*str >= 9 && *str <= 13))
 		str++;

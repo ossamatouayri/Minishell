@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/04 08:52:22 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/04 09:53:09 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,6 +107,7 @@ void	complet_fill_split(char **s, char quote, char c);
 int		count_new_len(char **arr, DIR *dir, int *status);
 int		count_len_atfer_expand_here_doc(char *str);
 void	unitialiaze_data(t_fill *data);
+int		is_allspaces(char *str);
 void	heredoce_promt(char *delimiter, char *new, int fd);
 
 // this for execution part
@@ -123,7 +124,7 @@ int		execute_builtin(t_cmdl *cmdl, int is_exit);
 int		appender(t_cmdl *cmdl, int is_exit);
 int		truncater(t_cmdl *cmdl, int is_exit);
 void	piping(t_tree *tree, t_pid **pids);
-void	redirect(t_tree *tree);
+int		redirect(t_tree *tree);
 int		handle_builtins(t_tree *tree, t_pid **pids);
 
 // signals

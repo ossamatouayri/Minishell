@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/04 09:09:03 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/04 09:54:10 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	redirections(t_cmdl *cmdl, int is_exit)
 			fd = open (cmdl->next->content[0], O_RDONLY);
 			if (fd == -1)
 			{
-				ft_error("Error: file not found", 1, is_exit);
+				ft_error("Error: can't open file", 1, is_exit);
 				return (-1);
 			}
 			(dup2(fd, 0), close (fd));
@@ -68,7 +68,7 @@ int	execute_builtin(t_cmdl *cmdl, int is_exit)
 	return (g_ob.exit_statu);
 }
 
-void	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
+int	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 {
 	int		pid;
 	char	*cmd;
@@ -88,6 +88,7 @@ void	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 		}
 	}
 	ft_lstadd_back_pid(pids, ft_lstnew_pid(pid));
+	return (g_ob.exit_statu);
 }
 
 int	execute(t_tree *tree, t_pid **pids)
@@ -111,10 +112,10 @@ int	execute(t_tree *tree, t_pid **pids)
 	(expand_commands(&tree->cmdl), expand_wildcard(&tree->cmdl));
 	remove_quotes(&tree->cmdl);
 	if (tree->cmdl->type == e_builtin)
-		handle_builtins(tree, pids);
+		return (handle_builtins(tree, pids));
 	else if (tree->cmdl->type == e_cmd)
-		run_cmd(tree->cmdl, tree->cmdl->content, pids);
+		return (run_cmd(tree->cmdl, tree->cmdl->content, pids));
 	else if (tree->cmdl->type == e_redirect)
-		redirect(tree);
-	return (g_ob.exit_statu);
+		return (redirect(tree));
+	return (g_ob.exit_statu = 1, 1);
 }

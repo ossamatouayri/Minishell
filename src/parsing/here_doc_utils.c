@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 17:44:59 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/04 08:49:20 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/04 09:27:23 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,8 @@ void	heredoce_promt(char *delimiter, char *new, int fd)
 		line = readline("> ");
 		if (!line || !ft_strcmp(line, new))
 			ft_error(NULL, 0, 1);
+		if (!is_allspaces(line))
+			add_history(line);
 		if (!check_expand_inside(delimiter))
 			ft_putendl_fd(line, fd);
 		else

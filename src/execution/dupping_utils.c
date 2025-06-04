@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   dupping_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:52 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/23 14:55:59 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/04 09:52:48 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ void	piping(t_tree *tree, t_pid **pids)
 	(execute(tree->right, pids), dup2(in, 0), close (in));
 }
 
-void	redirect(t_tree *tree)
+int	redirect(t_tree *tree)
 {
 	int	out;
 	int	in;
@@ -69,6 +69,7 @@ void	redirect(t_tree *tree)
 	in = dup(0);
 	redirections(tree->cmdl, 0);
 	(dup2(out, 1), close (out), dup2(in, 0), close (in));
+	return (g_ob.exit_statu);
 }
 
 int	handle_builtins(t_tree *tree, t_pid **pids)

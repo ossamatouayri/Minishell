@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 21:46:25 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/04 08:49:26 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/04 09:26:31 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ int	open_her_doc(char *delimiter, int pid, int stat)
 	if (pid == 0)
 	{
 		g_ob.mode = e_heredoc_mode;
+		rl_clear_history();
 		heredoce_promt(delimiter, new, fds[1]);
 	}
 	signal(SIGINT, SIG_IGN);
