@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/04 09:27:44 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/05 12:40:02 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,14 @@ static void	promt(char *line, t_tree *tree, char **cmd_args, t_cmdl *cmds)
 	line = readline("minishell$ ");
 	if (!line)
 		ft_exiter();
+	// printf ("-> %s\n", line);
 	if (!is_allspaces(line))
 		add_history(line);
 	cmd_args = advanced_split(line, "&|<>()");
+	// {
+	char **test = cmd_args;
+	while (test && *test)printf ("-> %s\n", *(test++));
+	// }
 	if (cmd_args)
 	{
 		cmds = NULL;

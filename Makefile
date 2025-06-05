@@ -3,16 +3,16 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
+#    By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/06/04 10:27:08 by ostouayr         ###   ########.fr        #
+#    Updated: 2025/06/05 10:45:33 by aabouriz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME        = minishell
 CC          = cc
-CFLAGS      = -Wall -Wextra -Werror
+CFLAGS      = -Wall -Wextra -Werror -fsanitize=address -g3
 
 BUILTINS_DIR     = ./src/builtins
 PARSER_DIR   = ./src/parsing

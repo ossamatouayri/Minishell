@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   general_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 17:53:00 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/04 10:19:04 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/05 10:43:13 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,6 +85,7 @@ int	inside_single_quote(char *str, int i)
 	j = 0;
 	while (str[j] != '\0')
 	{
+		quote = '\0';
 		if (str[j] == '\'' || str[j] == '\"')
 			quote = str[j++];
 		while (str[j] && str[j] != quote)
