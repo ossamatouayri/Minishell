@@ -23,7 +23,7 @@ OBJBF = $(BONUS_FILES_C:.c=.o)
 
 CC = cc
 
-CFLAGS = -Wall -Wextra -Werror -fsanitize=address -g3
+CFLAGS = -Wall -Wextra -Werror #-fsanitize=address -g3
 
 RM = rm -f
 

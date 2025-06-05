@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/23 15:17:19 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/05 12:09:12 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/05 17:52:19 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,8 @@ int	complet_count_words(char *str, int *i, int *len, int *op)
 		if (*op == 0)
 			*len = *len + 1;
 		*op = *op + 1;
+		if (*op > 2)
+			return (-1);
 		*i = *i + 1;
 	}
 	return (0);
@@ -87,8 +89,6 @@ int	count_words(char *str)
 	while (str[i] != '\0')
 	{
 		if (complet_count_words(str, &i, &len, &op) == -1)
-			return (-1);
-		if (op > 2)
 			return (-1);
 		if (str[i] != '\0')
 			len++;
