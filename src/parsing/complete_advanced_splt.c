@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/23 15:17:19 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/05 17:52:19 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/05 18:36:28 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,17 +83,16 @@ int	count_words(char *str)
 	int	len;
 	int	op;
 
-	op = 0;
 	i = 0;
 	len = 0;
 	while (str[i] != '\0')
 	{
+		op = 0;
 		if (complet_count_words(str, &i, &len, &op) == -1)
 			return (-1);
 		if (str[i] != '\0')
 			len++;
 		complet_count_words2(str, &i);
-		op = 0;
 	}
 	return (len);
 }
