@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_export.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/04 11:14:01 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/06 09:31:04 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ void	b_export(char **args)
 	int	stat;
 
 	iter = 0;
-	g_ob.exit_statu = 0;
+	exit_statu = 0;
 	stat = 0;
 	if (args[0] == NULL)
 	{
@@ -102,6 +102,6 @@ void	b_export(char **args)
 	if (stat == -1)
 	{
 		ft_putendl_fd("export: write error: couldn't write", 2);
-		g_ob.exit_statu = 1;
+		exit_statu = 1;
 	}
 }

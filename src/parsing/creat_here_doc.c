@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   creat_here_doc.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 21:46:25 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/04 12:02:59 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/06 12:27:58 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ char	*creat_new_delimiter(char *delimiter)
 	i = 0;
 	j = 0;
 	len = count_len_after_remove_quotes(delimiter);
-	new = ft_malloc(len + 1);
+	new = ft_malloc(len + 1, 0);
 	quote = '\0';
 	if (!new)
 		return (NULL);
@@ -50,13 +50,13 @@ int	open_her_doc(char *delimiter, int pid, int stat)
 	pid = fork();
 	if (pid == 0)
 	{
-		g_ob.mode = e_heredoc_mode;
+		signal(SIGINT, heredoc_handler);
 		rl_clear_history();
 		heredoce_promt(delimiter, new, fds[1]);
 	}
 	signal(SIGINT, SIG_IGN);
 	waitpid(pid, &stat, 0);
-	g_ob.exit_statu = WEXITSTATUS(stat);
+	exit_statu = WEXITSTATUS(stat);
 	signal(SIGINT, handler);
 	return (close(fds[1]), fds[0]);
 }
@@ -97,7 +97,7 @@ char	*change_value_expand_here_doc(char *str)
 
 	i = 0;
 	len = count_len_atfer_expand_here_doc(str);
-	new = ft_malloc(len + 1);
+	new = ft_malloc(len + 1, 0);
 	if (!new)
 		return (NULL);
 	new = complet_change_value_here_doc(len, str, &i, new);
@@ -118,7 +118,7 @@ int	creat_her_docs(t_cmdl **cmds)
 		if (node->token_type == e_heredoc)
 		{
 			node->fd = open_her_doc(node->next->content[0], pid, stat);
-			if (g_ob.exit_statu == 130 || node->fd == -1)
+			if (exit_statu == 130 || node->fd == -1)
 				return (-1);
 		}
 		node = node->next;

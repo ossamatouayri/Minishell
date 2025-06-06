@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   advanced_split.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:31:33 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/05 12:09:49 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/06 12:29:27 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,7 @@ char	**advanced_split(char *str, char *charset)
 	len = count_words(str);
 	if (len == -1)
 		return (ft_put_message(SYN_ERR, NULL), NULL);
-	result = (char **)ft_malloc(sizeof(char *) * (len + 1));
+	result = (char **)ft_malloc(sizeof(char *) * (len + 1), 0);
 	if (!result)
 		return (0);
 	complete_split(result, str, charset);

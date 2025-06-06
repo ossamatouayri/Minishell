@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strjoin.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/31 09:36:41 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/13 23:21:22 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/06 12:34:48 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 		s2 = "";
 	s1_len = ft_strlen(s1);
 	s2_len = ft_strlen(s2);
-	join = (char *)ft_malloc(s1_len + s2_len + 1);
+	join = (char *)ft_malloc(s1_len + s2_len + 1, 0);
 	if (!join)
 		return (NULL);
 	ft_strlcpy(join, s1, s1_len + 1);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   split_with_quotes.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 14:42:56 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/24 20:17:24 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/06 12:33:51 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ char	*copy_words(char *s, char c)
 
 	i = 0;
 	count_len = len_to_separator(s, c);
-	copy = (char *) ft_malloc((count_len + 1) * sizeof(char));
+	copy = (char *) ft_malloc((count_len + 1) * sizeof(char), 0);
 	if (!copy)
 		return (NULL);
 	while (i < count_len)
@@ -67,7 +67,7 @@ char	**filler(char *s, char c, size_t word_len)
 	char	quote;
 
 	quote = '\0';
-	strings = (char **) ft_malloc((word_len + 1) * sizeof(char *));
+	strings = (char **) ft_malloc((word_len + 1) * sizeof(char *), 0);
 	if (!strings)
 		return (NULL);
 	i = 0;

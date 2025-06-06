@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/05 18:10:04 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/06 11:46:13 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-t_gob	g_ob;
+int		exit_statu;
 
 int	is_allspaces(char *str)
 {
@@ -23,38 +23,38 @@ int	is_allspaces(char *str)
 	return (0);
 }
 
-void	ft_exiter(void)
+void	ft_exiter(t_mini *mini)
 {
 	rl_clear_history();
 	ft_putendl_fd ("exit", 1);
-	ft_lstclear_heap (&g_ob.heap);
-	ft_lstclear_env (&g_ob.envlst);
-	exit(g_ob.exit_statu);
+	ft_lstclear_heap (&mini->heap);
+	ft_lstclear_env (&mini->envlst);
+	exit(exit_statu);
 }
 
-static void	promt(char *line, t_tree *tree, char **cmd_args, t_cmdl *cmds)
+static void	promt(t_promt_vars *prmtv, t_mini *mini)
 {
 	t_pid		*pids;
 
-	line = readline("minishell$ ");
-	if (!line)
-		ft_exiter();
-	if (!is_allspaces(line))
-		add_history(line);
-	cmd_args = advanced_split(line, "&|<>()");
-	if (cmd_args)
+	prmtv->line = readline("minishell$ ");
+	if (!prmtv->line)
+		ft_exiter(mini);
+	if (!is_allspaces(prmtv->line))
+		add_history(prmtv->line);
+	prmtv->cmd_args = advanced_split(prmtv->line, "&|<>()");
+	if (prmtv->cmd_args)
 	{
-		cmds = NULL;
-		creat_linked_list(&cmds, cmd_args, line);
-		if (cmds && check_syntax_error(&cmds, line))
+		prmtv->cmds = NULL;
+		creat_linked_list(&prmtv->cmds, prmtv->cmd_args, prmtv->line);
+		if (prmtv->cmds && check_syntax_error(&prmtv->cmds, prmtv->line))
 		{
-			cmds = NULL;
-			recreat_linked_list(&cmds, line, cmd_args);
-			if (creat_her_docs(&cmds) == -1)
+			prmtv->cmds = NULL;
+			recreat_linked_list(&prmtv->cmds, prmtv->line, prmtv->cmd_args);
+			if (creat_her_docs(&prmtv->cmds) == -1)
 				return ;
-			tree = set_cmdl_in_tree(cmds);
+			prmtv->tree = set_cmdl_in_tree(prmtv->cmds);
 			pids = NULL;
-			execute(tree, &pids);
+			execute(prmtv->tree, &pids, mini);
 			(ft_lstwait_pid(pids), signal(SIGINT, handler));
 		}
 	}
@@ -62,25 +62,22 @@ static void	promt(char *line, t_tree *tree, char **cmd_args, t_cmdl *cmds)
 
 int	main(int ac, char **av, char **envp)
 {
-	t_cmdl		*cmds;
-	char		*line;
-	t_tree		*tree;
-	char		**cmd_args;
+	t_promt_vars	promt_vars;
+	t_mini			mini;
 
 	(void)ac;
 	(void)av;
-	g_ob.mode = e_normal_mode;
-	g_ob.envlst = NULL;
-	creat_env(envp, &g_ob.envlst);
+	mini.envlst = NULL;
+	creat_env(envp, &mini.envlst);
 	signal (SIGQUIT, SIG_IGN);
-	signal (SIGINT, handler);
-	line = NULL;
-	tree = NULL;
-	cmd_args = NULL;
-	cmds = NULL;
+	signal (SIGINT, normal_handler);
+	promt_vars.line = NULL;
+	promt_vars.tree = NULL;
+	promt_vars.cmd_args = NULL;
+	promt_vars.cmds = NULL;
 	while (1)
 	{
-		promt(line, tree, cmd_args, cmds);
-		(free(line), ft_lstclear_heap (&g_ob.heap));
+		promt(&promt_vars, &mini);
+		(free(promt_vars.line), ft_lstclear_heap (&mini.heap));
 	}
 }

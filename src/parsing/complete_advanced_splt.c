@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complete_advanced_splt.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/23 15:17:19 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/05 18:36:28 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/06 12:29:32 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,7 +113,7 @@ char	*copy_word(char *str, char *charset, int status)
 		len = 1;
 	else if (!checksep(str[i + 1], "<>&|"))
 		len = 1;
-	word = (char *)ft_malloc(sizeof(char) * (len + 1));
+	word = (char *)ft_malloc(sizeof(char) * (len + 1), 0);
 	if (!word)
 		return (NULL);
 	while (i < len)

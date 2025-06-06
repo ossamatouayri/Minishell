@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_commands_utils.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 17:14:31 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/24 20:14:33 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/06 12:27:58 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,7 +98,7 @@ char	*extract_key(char *str, int len)
 {
 	char	*key;
 
-	key = ft_malloc(len + 1);
+	key = ft_malloc(len + 1, 0);
 	ft_strncpy(key, str, len);
 	key[len] = '\0';
 	return (key);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execution_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/04 19:01:16 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/06 12:33:00 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,8 +58,8 @@ char	**creat_2d_env(t_envp *lst)
 	int		size;
 	char	*var;
 
-	size = ft_lstsize_env(g_ob.envlst);
-	env = (char **)ft_malloc((size + 1) * 8);
+	size = ft_lstsize_env(lst);
+	env = (char **)ft_malloc((size + 1) * 8, 0);
 	idx = 0;
 	while (lst)
 	{

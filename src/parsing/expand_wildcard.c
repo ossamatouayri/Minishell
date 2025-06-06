@@ -65,13 +65,13 @@ char	**creat_new_array(char **arr)
 	DIR		*dir;
 	t_fill	*data;
 
-	data = ft_malloc(sizeof(t_fill));
+	data = ft_malloc(sizeof(t_fill), 0);
 	if (!data)
 		return (NULL);
 	status = 1;
 	dir = opendir(".");
 	len = count_new_len(arr, dir, &status);
-	new = ft_malloc((len + 1) * sizeof(char *));
+	new = ft_malloc((len + 1) * sizeof(char *), 0);
 	if (!new)
 		return (NULL);
 	unitialiaze_data(data);

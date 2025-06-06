@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstnew_newlst.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 14:19:36 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/04 14:13:52 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/06 12:25:23 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,7 +119,7 @@ t_cmdl	*ft_lstnew_newlst(char **content, char *type)
 
 	if (!*content || !content)
 		return (NULL);
-	new = (t_cmdl *) ft_malloc(sizeof(t_cmdl));
+	new = (t_cmdl *) ft_malloc(sizeof(t_cmdl), 0);
 	if (!new)
 		return (NULL);
 	new->content = content;

@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/23 12:50:08 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/06 09:31:04 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,12 +22,12 @@ void	b_pwd(char **args)
 	if (wd == NULL)
 	{
 		ft_putendl_fd("Error: pwd: wd not found", 2);
-		g_ob.exit_statu = 1;
+		exit_statu = 1;
 	}
 	else
 	{
 		ft_putendl_fd(wd, STDOUT_FILENO);
-		g_ob.exit_statu = 0;
+		exit_statu = 0;
 	}
 	free(wd);
 }

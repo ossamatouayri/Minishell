@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/28 13:51:04 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/28 13:56:30 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/06 12:25:23 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ t_cmdl	*ft_lstnew(char **content)
 {
 	t_cmdl	*new;
 
-	new = (t_cmdl *) ft_malloc(sizeof(t_cmdl));
+	new = (t_cmdl *) ft_malloc(sizeof(t_cmdl), 0);
 	if (!new)
 		return (NULL);
 	new->content = content;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   creat_linked_list.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:28:24 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/05/24 20:13:40 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/06 12:34:32 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ char	**join_array(char **cmd, char **options)
 
 	size1 = count_array_length(cmd);
 	size2 = count_array_length(options);
-	command = ft_malloc((size1 + size2 + 1) * sizeof(char *));
+	command = ft_malloc((size1 + size2 + 1) * sizeof(char *), 0);
 	if (!command)
 		return (NULL);
 	i = 0;

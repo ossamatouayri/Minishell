@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstwait_pid.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/08 15:52:38 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/06/04 09:09:14 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/06 09:31:04 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,18 +22,18 @@ void	ft_lstwait_pid(t_pid *lst)
 		waitpid (lst->pid, &stat, 0);
 		if (WTERMSIG(stat) == SIGINT)
 		{
-			g_ob.exit_statu = 130;
+			exit_statu = 130;
 			write(1, "\n", 1);
 			return ;
 		}
 		else if (WTERMSIG(stat) == SIGQUIT)
 		{
-			g_ob.exit_statu = 131;
+			exit_statu = 131;
 			write(2, "Quit (core dumped)\n", 19);
 			return ;
 		}
 		else
-			g_ob.exit_statu = WEXITSTATUS (stat);
+			exit_statu = WEXITSTATUS (stat);
 		lst = lst->next;
 	}
 }

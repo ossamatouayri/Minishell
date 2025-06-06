@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/06/04 14:12:59 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/06 12:23:33 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,20 +97,11 @@ typedef struct s_heap
 	struct s_heap	*next;
 }	t_heap;
 
-typedef enum e_mode
-{
-	e_normal_mode,
-	e_heredoc_mode,
-	e_child_mode
-}	t_mode;
-
-typedef struct s_gob
+typedef struct s_mini
 {
 	t_envp	*envlst;
 	t_heap	*heap;
-	int		exit_statu;
-	t_mode	mode;
-}	t_gob;
+}	t_mini;
 
 typedef struct s_fill
 {
@@ -120,7 +111,15 @@ typedef struct s_fill
 	int	len;
 }	t_fill;
 
-extern t_gob	g_ob;
+typedef struct s_promt_vars
+{
+	t_cmdl	*cmds;
+	char	*line;
+	t_tree	*tree;
+	char	**cmd_args;
+}	t_promt_vars;
+
+extern int	exit_statu;
 
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);
@@ -192,7 +191,7 @@ t_heap	*ft_lstlast_heap(t_heap *lst);
 void	ft_lstdelone_heap(t_heap *lst);
 void	ft_lstclear_heap(t_heap **lst);
 void	ft_lstadd_back_heap(t_heap **lst, t_heap *new);
-void	*ft_malloc(size_t size);
+void	*ft_malloc(size_t size, int is_clear);
 void	ft_free(void **ptr);
 t_tree	*ft_lstnew_tree(t_cmdl *node_cmdl);
 size_t	ft_strlenuntil(const char *s, char to);

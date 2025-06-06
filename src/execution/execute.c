@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execute.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/04 09:54:10 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/06 11:52:23 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ int	execute_builtin(t_cmdl *cmdl, int is_exit)
 	out = dup(1);
 	in = dup(0);
 	if (redirections(cmdl, is_exit) != 0)
-		return (g_ob.exit_statu);
+		return (exit_statu);
 	if (cmdl->builtin_type == e_echo)
 		b_echo(cmdl->content + 1);
 	else if (cmdl->builtin_type == e_pwd)
@@ -65,10 +65,10 @@ int	execute_builtin(t_cmdl *cmdl, int is_exit)
 	else if (cmdl->builtin_type == e_export)
 		b_export(cmdl->content + 1);
 	(dup2(out, 1), close (out), dup2(in, 0), close (in));
-	return (g_ob.exit_statu);
+	return (exit_statu);
 }
 
-int	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
+int	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids, t_mini *mini)
 {
 	int		pid;
 	char	*cmd;
@@ -79,7 +79,7 @@ int	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 	{
 		redirections(cmdl, 1);
 		cmd = validate_cmd(cmd_args[0]);
-		env = creat_2d_env(g_ob.envlst);
+		env = creat_2d_env(mini->envlst);
 		signal(SIGINT, SIG_DFL);
 		signal(SIGQUIT, SIG_DFL);
 		if (execve(cmd, cmd_args, env) == -1)
@@ -88,34 +88,34 @@ int	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 		}
 	}
 	ft_lstadd_back_pid(pids, ft_lstnew_pid(pid));
-	return (g_ob.exit_statu);
+	return (exit_statu);
 }
 
-int	execute(t_tree *tree, t_pid **pids)
+int	execute(t_tree *tree, t_pid **pids, t_mini *mini)
 {
 	if (tree->cmdl->type == e_redirect)
 		sorter(&(tree->cmdl));
 	if (tree->cmdl->type == e_and || tree->cmdl->type == e_or)
 	{
-		(execute(tree->left, pids), ft_lstwait_pid(*pids));
+		(execute(tree->left, pids, mini), ft_lstwait_pid(*pids));
 		*pids = NULL;
 		signal(SIGINT, handler);
-		if (tree->cmdl->type == e_and && g_ob.exit_statu == 0)
-			execute(tree->right, pids);
-		else if (tree->cmdl->type == e_or && g_ob.exit_statu != 0 && \
-			g_ob.exit_statu != 130 && g_ob.exit_statu != 131)
-			execute(tree->right, pids);
-		return (g_ob.exit_statu);
+		if (tree->cmdl->type == e_and && exit_statu == 0)
+			execute(tree->right, pids, mini);
+		else if (tree->cmdl->type == e_or && exit_statu != 0 && \
+			exit_statu != 130 && exit_statu != 131)
+			execute(tree->right, pids, mini);
+		return (exit_statu);
 	}
 	else if (tree->cmdl->type == e_pipe)
-		return (piping(tree, pids), g_ob.exit_statu);
+		return (piping(tree, pids), exit_statu);
 	(expand_commands(&tree->cmdl), expand_wildcard(&tree->cmdl));
 	remove_quotes(&tree->cmdl);
 	if (tree->cmdl->type == e_builtin)
 		return (handle_builtins(tree, pids));
 	else if (tree->cmdl->type == e_cmd)
-		return (run_cmd(tree->cmdl, tree->cmdl->content, pids));
+		return (run_cmd(tree->cmdl, tree->cmdl->content, pids, mini));
 	else if (tree->cmdl->type == e_redirect)
 		return (redirect(tree));
-	return (g_ob.exit_statu = 1, 1);
+	return (exit_statu = 1, 1);
 }

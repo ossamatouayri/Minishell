@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/31 09:36:20 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/10 11:11:28 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/06 12:35:02 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ static char	*dup_word(char const *s, char c)
 	counter = 0;
 	while (s[counter] && s[counter] != c)
 		counter++;
-	word = (char *)ft_malloc(counter + 1);
+	word = (char *)ft_malloc(counter + 1, 0);
 	if (!word)
 		return (NULL);
 	counter = 0;
@@ -93,7 +93,7 @@ char	**ft_split(char const *s, char c)
 	if (!s)
 		return (NULL);
 	words = ft_count_words(s, c);
-	splt = (char **)ft_malloc(sizeof(char *) * (words + 1));
+	splt = (char **)ft_malloc(sizeof(char *) * (words + 1), 0);
 	if (!splt)
 		return (NULL);
 	splt = filler(splt, s, c, words);

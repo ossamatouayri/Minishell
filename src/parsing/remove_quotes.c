@@ -66,7 +66,7 @@ char	*remove_and_copy(char *content)
 	i = 0;
 	quote = '\0';
 	size = count_new_size(content);
-	new = ft_malloc(size + 1);
+	new = ft_malloc(size + 1, 0);
 	if (!new)
 		return (NULL);
 	complet_remove__quotes(content, &i, quote, new);
@@ -81,7 +81,7 @@ char	**apply_remove_quotes(char **content)
 	int		size;
 
 	size = count_array_length(content);
-	new = ft_malloc((size + 1) * sizeof(char *));
+	new = ft_malloc((size + 1) * sizeof(char *), 0);
 	if (!new)
 		return (NULL);
 	i = 0;

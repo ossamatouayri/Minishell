@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_echo.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/04 10:53:30 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/06 09:31:04 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,10 +57,10 @@ void	b_echo(char **args)
 	}
 	if (put_new_line == TRUE)
 		stat = printf ("\n");
-	g_ob.exit_statu = 0;
+	exit_statu = 0;
 	if (stat == -1)
 	{
 		ft_putendl_fd("echo: write error: couldn't write", 2);
-		g_ob.exit_statu = 1;
+		exit_statu = 1;
 	}
 }

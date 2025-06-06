@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/04 09:53:09 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/06 11:46:45 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,7 +113,7 @@ void	heredoce_promt(char *delimiter, char *new, int fd);
 // this for execution part
 
 t_tree	*set_cmdl_in_tree(t_cmdl *cmdl);
-int		execute(t_tree *tree, t_pid **pids);
+int		execute(t_tree *tree, t_pid **pids, t_mini *mini);
 void	update_env(char *arg);
 char	*validate_cmd(char *cmd);
 char	*get_absolute_path(char *path, char *cmd);
