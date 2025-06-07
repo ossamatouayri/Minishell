@@ -39,7 +39,7 @@ char	*expand_variable(char *str, t_envp *envlst)
 	return (NULL);
 }
 
-char	*complet_change_value(int len, char *str, char *new, t_envp *envlst)
+static char	*complet_change_value(int len, char *str, char *new, t_envp *envlst)
 {
 	char	*join;
 	int		l;
@@ -66,7 +66,7 @@ char	*complet_change_value(int len, char *str, char *new, t_envp *envlst)
 	return (new);
 }
 
-char	*change_value_expand(char *str, t_envp *envlst)
+static char	*change_value_expand(char *str, t_envp *envlst)
 {
 	char	*new;
 	int		len;
@@ -79,7 +79,7 @@ char	*change_value_expand(char *str, t_envp *envlst)
 	return (new);
 }
 
-char	**expand_values(char **str, t_envp *envlst)
+static char	**expand_values(char **str, t_envp *envlst)
 {
 	char	**new;
 	int		size;

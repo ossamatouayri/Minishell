@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/07 14:52:57 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 16:59:37 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,8 +79,6 @@ int		count_new_size(char *str);
 int		check_quotes(char **content);
 int		search_for_dollar(char **content);
 int		should_expand(char **content);
-void	expand_commands(t_cmdl **cmds);
-char	**expand_values(char **str);
 int		inside_single_quote(char *str, int i);
 void	sorter(t_cmdl **cmdl);
 int		creat_her_docs(t_cmdl **cmds);
@@ -95,10 +93,10 @@ int		count_key(char *str);
 int		count_variable_len(char *str);
 int		count_len_atfer_expand(char *str);
 int		inside_single_quote(char *str, int i);
-char	*expand_variable(char *str);
-char	*change_value_expand(char *str);
-char	**expand_values(char **str);
-void	expand_commands(t_cmdl **cmds);
+// char	*change_value_expand(char *str);
+// char	**expand_values(char **str);
+char	*expand_variable(char *str, t_envp *envlst);
+void	expand_commands(t_cmdl **cmds, t_envp *envlst);
 void	ft_put_message(int status, char *str);
 char	*change_value_expand_here_doc(char *str);
 void	expand_wildcard(t_cmdl **cmds);

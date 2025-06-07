@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_unset.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/07 15:34:23 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 16:51:14 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,9 @@ void	delete_env_node(char *key)
 	t_envp	*node;
 	t_envp	**head;
 
-	temp =*(ft_lstadd_back_env(NULL, 0));
+	temp =*(ft_env(NULL, 0));
 	node = get_env_node(key);
-	head = ft_lstadd_back_env(NULL, 0);
+	head = ft_env(NULL, 0);
 	if (node == NULL)
 		return ;
 	while (temp != node && temp->next != node)

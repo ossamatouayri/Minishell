@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execute.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/07 15:35:46 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 17:00:23 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ int	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 	{
 		redirections(cmdl, 1);
 		cmd = validate_cmd(cmd_args[0]);
-		env = creat_2d_env(*ft_lstadd_back_env(NULL, 0));
+		env = creat_2d_env(*ft_env(NULL, 0));
 		signal(SIGINT, SIG_DFL);
 		signal(SIGQUIT, SIG_DFL);
 		if (execve(cmd, cmd_args, env) == -1)
@@ -99,7 +99,7 @@ int	execute(t_tree *tree, t_pid **pids)
 	{
 		(execute(tree->left, pids), ft_lstwait_pid(*pids));
 		*pids = NULL;
-		signal(SIGINT, handler);
+		signal(SIGINT, normal_handler);
 		if (tree->cmdl->type == e_and && exit_statu == 0)
 			execute(tree->right, pids);
 		else if (tree->cmdl->type == e_or && exit_statu != 0 && \
@@ -109,8 +109,8 @@ int	execute(t_tree *tree, t_pid **pids)
 	}
 	else if (tree->cmdl->type == e_pipe)
 		return (piping(tree, pids), exit_statu);
-	(expand_commands(&tree->cmdl), expand_wildcard(&tree->cmdl));
-	remove_quotes(&tree->cmdl);
+	expand_commands(&tree->cmdl, *ft_env(NULL, 0));
+	(expand_wildcard(&tree->cmdl), remove_quotes(&tree->cmdl));
 	if (tree->cmdl->type == e_builtin)
 		return (handle_builtins(tree, pids));
 	else if (tree->cmdl->type == e_cmd)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_env.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/07 15:07:31 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 16:51:14 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static void	print_env(int *stat)
 {
 	t_envp	*temp;
 
-	temp = *(ft_lstadd_back_env(NULL, 0));
+	temp = *(ft_env(NULL, 0));
 	while (temp)
 	{
 		if (temp->value != NULL)
@@ -36,7 +36,7 @@ void	b_env(char **args)
 		ft_putendl_fd("Error: env: too many arguments", 2);
 		return ;
 	}
-	else if (ft_lstadd_back_env(NULL, 0) == NULL)
+	else if (ft_env(NULL, 0) == NULL)
 	{
 		exit_statu = 1;
 		ft_putendl_fd("Error: env: env not found", 2);

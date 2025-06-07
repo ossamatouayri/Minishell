@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/06/07 14:31:34 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 16:50:05 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -164,7 +164,8 @@ int		ft_strcmp(const char *s1, const char *s2);
 t_cmdl	*ft_lstnew_newlst(char **content, char *type);
 t_envp	*ft_lstlast_env(t_envp *lst);
 void	ft_lstclear_env(t_envp **lst);
-t_envp	**ft_lstadd_back_env(t_envp *new, int is_clear);
+void	ft_lstadd_back_env(t_envp **lst, t_envp *new);
+t_envp	**ft_env(t_envp *new, int is_clear);
 t_envp	*ft_lstnew_env(char *key, char *value);
 void	complet_lstnew_lst(t_cmdl **new, char **content, char *type);
 void	ft_lstdelone_env(t_envp *lst);

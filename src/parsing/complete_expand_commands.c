@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complete_expand_commands.c                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 17:15:45 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/06 09:31:04 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 16:51:14 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int	count_variable_len(char *str)
 		return (ft_number_len(exit_statu));
 	len = count_key(str + 1);
 	key = extract_key(str + 1, len);
-	node = g_ob.envlst;
+	node = *ft_env(NULL, 0);
 	total = 1;
 	while (node)
 	{

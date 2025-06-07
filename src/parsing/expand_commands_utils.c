@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_commands_utils.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 17:14:31 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/06 12:27:58 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 16:51:14 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ char	*search_for_value(char *str)
 
 	if (!str)
 		return (NULL);
-	node = g_ob.envlst;
+	node = *ft_env(NULL, 0);
 	new = NULL;
 	while (node)
 	{

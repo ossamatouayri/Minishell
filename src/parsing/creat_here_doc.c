@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   creat_here_doc.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 21:46:25 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/06 12:27:58 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 17:00:56 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ int	open_her_doc(char *delimiter, int pid, int stat)
 	signal(SIGINT, SIG_IGN);
 	waitpid(pid, &stat, 0);
 	exit_statu = WEXITSTATUS(stat);
-	signal(SIGINT, handler);
+	signal(SIGINT, normal_handler);
 	return (close(fds[1]), fds[0]);
 }
 
@@ -71,7 +71,7 @@ char	*complet_change_value_here_doc(int len, char *str, int *i, char *new)
 	{
 		if (str[*i] == '$' && str[*i + 1] != '$')
 		{
-			join = expand_variable(str + *i);
+			join = expand_variable(str + *i, *ft_env(NULL, 0));
 			l += ft_strlen(join);
 			if (!count_key(str + *i + 1))
 				new[l++] = str[*i];

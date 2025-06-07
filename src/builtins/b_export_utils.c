@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_export_utils.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/07 15:09:15 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 16:51:36 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	add_to_value(char *arg, int ltp, int lte)
 	node = get_env_node(key);
 	if (!node)
 	{
-		ft_lstadd_back_env(ft_lstnew_env(key, ft_strdupm(arg + lte + 1)), 0);
+		ft_env(ft_lstnew_env(key, ft_strdupm(arg + lte + 1)), 0);
 	}
 	else
 	{
@@ -55,7 +55,7 @@ void	change_value(char *arg, int lte)
 	node = get_env_node(key);
 	if (!node)
 	{
-		ft_lstadd_back_env(ft_lstnew_env(key, ft_strdupm(arg + lte + 1)), 0);
+		ft_env(ft_lstnew_env(key, ft_strdupm(arg + lte + 1)), 0);
 	}
 	else
 	{
@@ -80,7 +80,7 @@ void	creat_var(char *arg)
 	key = ft_strdupm(arg);
 	node = get_env_node(key);
 	if (!node)
-		ft_lstadd_back_env(ft_lstnew_env(key, NULL), 0);
+		ft_env(ft_lstnew_env(key, NULL), 0);
 }
 
 void	update_env(char *arg)

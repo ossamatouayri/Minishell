@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_cd.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/06 09:31:04 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 16:51:36 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static void	change_pwd(char *cwd)
 	node = get_env_node("PWD");
 	pwd = ft_strdupm(cwd);
 	if (node == NULL)
-		ft_lstadd_back_env(&g_ob.envlst, ft_lstnew_env(ft_strdupm("PWD"), pwd));
+		ft_env(ft_lstnew_env(ft_strdupm("PWD"), pwd), 0);
 	else
 	{
 		if (node->value)
@@ -40,8 +40,7 @@ static void	swap_env_wd(char *save)
 	owd = ft_strdupm(save);
 	if (node == NULL)
 	{
-		ft_lstadd_back_env(&g_ob.envlst, \
-			ft_lstnew_env(ft_strdupm("OLDPWD"), owd));
+		ft_env(ft_lstnew_env(ft_strdupm("OLDPWD"), owd), 0);
 	}
 	else
 	{

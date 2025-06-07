@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/07 14:52:27 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 17:01:18 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	ft_exiter(void)
 	rl_clear_history();
 	ft_putendl_fd ("exit", 1);
 	ft_malloc(0, 1);
-	ft_lstadd_back_env (NULL, 1);
+	ft_env(NULL, 1);
 	exit(exit_statu);
 }
 
@@ -55,7 +55,7 @@ static void	promt(t_promt_vars *prmtv)
 			prmtv->tree = set_cmdl_in_tree(prmtv->cmds);
 			pids = NULL;
 			execute(prmtv->tree, &pids);
-			(ft_lstwait_pid(pids), signal(SIGINT, handler));
+			(ft_lstwait_pid(pids), signal(SIGINT, normal_handler));
 		}
 	}
 }
@@ -63,7 +63,6 @@ static void	promt(t_promt_vars *prmtv)
 int	main(int ac, char **av, char **env)
 {
 	t_promt_vars	promt_vars;
-	t_envp			**envlst;
 
 	(void)ac;
 	(void)av;
