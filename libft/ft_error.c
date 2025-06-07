@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/31 09:35:27 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/06/06 09:31:04 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 12:43:30 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@ void	ft_error(char *error, int statu, int is_exit)
 	exit_statu = statu;
 	if (is_exit)
 	{
-		ft_lstclear_heap (&g_ob.heap);
-		ft_lstclear_env (&g_ob.envlst);
+		ft_malloc(0, 1);
+		ft_lstadd_back_env(NULL, 1);
 		exit (statu);
 	}
 }
