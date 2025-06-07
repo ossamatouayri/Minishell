@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   dupping_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:52 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/06 09:31:04 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 17:58:46 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	appender(t_cmdl *cmdl, int is_exit)
 		O_WRONLY | O_APPEND | O_CREAT, 0644);
 	if (fd == -1)
 	{
-		ft_error("Error: Can't open file or creat it", 1, is_exit);
+		ft_perror(cmdl->next->content[0], 1, is_exit);
 		return (-1);
 	}
 	dup2(fd, 1);
@@ -36,7 +36,7 @@ int	truncater(t_cmdl *cmdl, int is_exit)
 		O_TRUNC | O_WRONLY | O_CREAT, 0644);
 	if (fd == -1)
 	{
-		ft_error("Error: Can't open file or creat it", 1, is_exit);
+		ft_perror(cmdl->next->content[0], 1, is_exit);
 		return (-1);
 	}
 	dup2(fd, 1);

@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/06/07 16:50:05 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/07 18:55:16 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 # include <dirent.h>
 # include <sys/wait.h>
 # include <signal.h>
+# include <errno.h>
 
 # define NOT_FOUND -1
 
@@ -183,6 +184,7 @@ size_t	ft_strlento(const char *s, char to);
 int		ft_str_isalnum(char *s, int len);
 char	*ft_strndup(const char *s1, size_t len);
 void	ft_error(char *error, int statu, int is_exit);
+void	ft_perror(char *error, int statu, int is_exit);
 t_pid	*ft_lstnew_pid(int pid);
 t_pid	*ft_lstlast_pid(t_pid *lst);
 void	ft_lstadd_back_pid(t_pid **lst, t_pid *new);

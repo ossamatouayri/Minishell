@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/07 17:00:23 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/07 17:53:16 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,7 @@ int	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 		signal(SIGQUIT, SIG_DFL);
 		if (execve(cmd, cmd_args, env) == -1)
 		{
-			ft_error("Error: can't run command", 126, 1);
+			ft_perror(cmd, 126, 1);
 		}
 	}
 	ft_lstadd_back_pid(pids, ft_lstnew_pid(pid));
