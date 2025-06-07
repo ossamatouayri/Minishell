@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:52 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/07 17:58:46 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/07 21:01:33 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ int	truncater(t_cmdl *cmdl, int is_exit)
 		O_TRUNC | O_WRONLY | O_CREAT, 0644);
 	if (fd == -1)
 	{
+		printf ("wawawa\n");
 		ft_perror(cmdl->next->content[0], 1, is_exit);
 		return (-1);
 	}

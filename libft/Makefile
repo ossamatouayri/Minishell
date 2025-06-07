@@ -13,7 +13,7 @@ SRC_FILES_C = ft_isalpha.c ft_isdigit.c ft_isalnum.c ft_isascii.c ft_isprint.c \
 		ft_lstadd_back_env.c ft_lstlast_env.c ft_lstnew_env.c ft_lstdelone_env.c \
 		ft_lstclear_env.c ft_lstnew_newlst.c ft_lstnew_pid.c ft_lstlast_pid.c \
 		ft_lstadd_back_pid.c ft_lstwait_pid.c ft_lstsize_env.c \
-		ft_lstnew_heap.c ft_lstlast_heap.c \
+		ft_cerror.c ft_lstnew_heap.c ft_lstlast_heap.c \
 		ft_lstadd_back_heap.c ft_lstclear_heap.c ft_lstdelone_heap.c \
 		ft_malloc.c ft_free.c ft_lstnew_tree.c ft_strlenuntil.c ft_strcmp_super.c \
 		ft_env.c
