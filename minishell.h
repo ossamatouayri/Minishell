@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/06 11:46:45 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 14:52:57 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ char	*copy_words(char *s, char c);
 int		count_words_with_quotes(char *s, char c);
 int		len_to_separator(char *s, char c);
 int		check_for_unclosed_quote(char *str);
-void	creat_env(char **envp, t_envp **envlst);
+void	creat_env(char **envp);
 int		check_is_operator(char *operator);
 int		is_place(t_cmdl **cmds);
 int		check_for_unclosed_quote(char *str);
@@ -113,7 +113,7 @@ void	heredoce_promt(char *delimiter, char *new, int fd);
 // this for execution part
 
 t_tree	*set_cmdl_in_tree(t_cmdl *cmdl);
-int		execute(t_tree *tree, t_pid **pids, t_mini *mini);
+int		execute(t_tree *tree, t_pid **pids);
 void	update_env(char *arg);
 char	*validate_cmd(char *cmd);
 char	*get_absolute_path(char *path, char *cmd);
@@ -129,8 +129,8 @@ int		handle_builtins(t_tree *tree, t_pid **pids);
 
 // signals
 
-void	normal_handler(void);
-void	heredoc_handler(void);
+void	normal_handler(int sig);
+void	heredoc_handler(int sig);
 void	handler(int sig);
 
 #endif

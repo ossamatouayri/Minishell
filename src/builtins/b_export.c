@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/06 09:31:04 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 15:11:36 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ void	print_export(int *stat)
 
 	memory = NULL;
 	node = NULL;
-	node = smallest_env(g_ob.envlst, &memory);
+	node = smallest_env(*(ft_lstadd_back_env(NULL, 0)), &memory);
 	while (node)
 	{
 		*stat = printf ("declare -x %s", node->key);
@@ -74,7 +74,7 @@ void	print_export(int *stat)
 				*stat = printf ("=\"%s\"", node->value);
 		}
 		*stat = printf ("\n");
-		node = smallest_env(g_ob.envlst, &memory);
+		node = smallest_env(*(ft_lstadd_back_env(NULL, 0)), &memory);
 	}
 	ft_lstclear_env(&memory);
 }

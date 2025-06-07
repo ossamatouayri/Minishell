@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/06 11:52:23 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 15:35:46 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ int	execute_builtin(t_cmdl *cmdl, int is_exit)
 	return (exit_statu);
 }
 
-int	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids, t_mini *mini)
+int	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 {
 	int		pid;
 	char	*cmd;
@@ -79,7 +79,7 @@ int	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids, t_mini *mini)
 	{
 		redirections(cmdl, 1);
 		cmd = validate_cmd(cmd_args[0]);
-		env = creat_2d_env(mini->envlst);
+		env = creat_2d_env(*ft_lstadd_back_env(NULL, 0));
 		signal(SIGINT, SIG_DFL);
 		signal(SIGQUIT, SIG_DFL);
 		if (execve(cmd, cmd_args, env) == -1)
@@ -91,20 +91,20 @@ int	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids, t_mini *mini)
 	return (exit_statu);
 }
 
-int	execute(t_tree *tree, t_pid **pids, t_mini *mini)
+int	execute(t_tree *tree, t_pid **pids)
 {
 	if (tree->cmdl->type == e_redirect)
 		sorter(&(tree->cmdl));
 	if (tree->cmdl->type == e_and || tree->cmdl->type == e_or)
 	{
-		(execute(tree->left, pids, mini), ft_lstwait_pid(*pids));
+		(execute(tree->left, pids), ft_lstwait_pid(*pids));
 		*pids = NULL;
 		signal(SIGINT, handler);
 		if (tree->cmdl->type == e_and && exit_statu == 0)
-			execute(tree->right, pids, mini);
+			execute(tree->right, pids);
 		else if (tree->cmdl->type == e_or && exit_statu != 0 && \
 			exit_statu != 130 && exit_statu != 131)
-			execute(tree->right, pids, mini);
+			execute(tree->right, pids);
 		return (exit_statu);
 	}
 	else if (tree->cmdl->type == e_pipe)
@@ -114,7 +114,7 @@ int	execute(t_tree *tree, t_pid **pids, t_mini *mini)
 	if (tree->cmdl->type == e_builtin)
 		return (handle_builtins(tree, pids));
 	else if (tree->cmdl->type == e_cmd)
-		return (run_cmd(tree->cmdl, tree->cmdl->content, pids, mini));
+		return (run_cmd(tree->cmdl, tree->cmdl->content, pids));
 	else if (tree->cmdl->type == e_redirect)
 		return (redirect(tree));
 	return (exit_statu = 1, 1);

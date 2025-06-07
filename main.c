@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/06 11:46:13 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 14:52:27 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,22 +23,22 @@ int	is_allspaces(char *str)
 	return (0);
 }
 
-void	ft_exiter(t_mini *mini)
+void	ft_exiter(void)
 {
 	rl_clear_history();
 	ft_putendl_fd ("exit", 1);
-	ft_lstclear_heap (&mini->heap);
-	ft_lstclear_env (&mini->envlst);
+	ft_malloc(0, 1);
+	ft_lstadd_back_env (NULL, 1);
 	exit(exit_statu);
 }
 
-static void	promt(t_promt_vars *prmtv, t_mini *mini)
+static void	promt(t_promt_vars *prmtv)
 {
 	t_pid		*pids;
 
 	prmtv->line = readline("minishell$ ");
 	if (!prmtv->line)
-		ft_exiter(mini);
+		ft_exiter();
 	if (!is_allspaces(prmtv->line))
 		add_history(prmtv->line);
 	prmtv->cmd_args = advanced_split(prmtv->line, "&|<>()");
@@ -54,21 +54,20 @@ static void	promt(t_promt_vars *prmtv, t_mini *mini)
 				return ;
 			prmtv->tree = set_cmdl_in_tree(prmtv->cmds);
 			pids = NULL;
-			execute(prmtv->tree, &pids, mini);
+			execute(prmtv->tree, &pids);
 			(ft_lstwait_pid(pids), signal(SIGINT, handler));
 		}
 	}
 }
 
-int	main(int ac, char **av, char **envp)
+int	main(int ac, char **av, char **env)
 {
 	t_promt_vars	promt_vars;
-	t_mini			mini;
+	t_envp			**envlst;
 
 	(void)ac;
 	(void)av;
-	mini.envlst = NULL;
-	creat_env(envp, &mini.envlst);
+	creat_env(env);
 	signal (SIGQUIT, SIG_IGN);
 	signal (SIGINT, normal_handler);
 	promt_vars.line = NULL;
@@ -77,7 +76,7 @@ int	main(int ac, char **av, char **envp)
 	promt_vars.cmds = NULL;
 	while (1)
 	{
-		promt(&promt_vars, &mini);
-		(free(promt_vars.line), ft_lstclear_heap (&mini.heap));
+		promt(&promt_vars);
+		(free(promt_vars.line), ft_malloc(0, 1));
 	}
 }

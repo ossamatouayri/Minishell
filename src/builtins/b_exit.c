@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:22:03 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/07 12:43:00 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 14:55:07 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ static unsigned long	ft_atoul(const char *str)
 void	free_all(void)
 {
 	ft_lstadd_back_env(NULL, 1);
-	ft_lstclear_heap(&g_ob.heap);
+	ft_malloc(0, 1);
 }
 
 void	b_exit(char **args)

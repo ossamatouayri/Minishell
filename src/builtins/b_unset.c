@@ -6,7 +6,7 @@
 /*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/06 09:31:04 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/07 15:34:23 by blessed          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,11 @@ void	delete_env_node(char *key)
 {
 	t_envp	*temp;
 	t_envp	*node;
+	t_envp	**head;
 
-	temp = g_ob.envlst;
+	temp =*(ft_lstadd_back_env(NULL, 0));
 	node = get_env_node(key);
+	head = ft_lstadd_back_env(NULL, 0);
 	if (node == NULL)
 		return ;
 	while (temp != node && temp->next != node)
@@ -29,7 +31,7 @@ void	delete_env_node(char *key)
 		return ;
 	if (temp == node)
 	{
-		g_ob.envlst = temp->next;
+		*head = temp->next;
 		ft_lstdelone_env(node);
 	}
 	else if (temp->next == node)
