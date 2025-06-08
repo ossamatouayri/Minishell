@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/07 21:03:43 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/08 09:51:18 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,18 @@
 
 int	redirections(t_cmdl *cmdl, int is_exit)
 {
-	int	fd;
-	int	statu;
+	int			fd;
+	int			statu;
+	struct stat	file_stat;
+
 
 	statu = 0;
 	while (cmdl && statu == 0)
 	{
 		if (cmdl->type == e_redirect && cmdl->token_type == e_in)
 		{
-			fd = open (cmdl->next->content[0], O_RDWR);
+			if (stat(cmdl->next->content[0]))
+			fd = open (cmdl->next->content[0], O_RDONLY);
 			if (fd == -1)
 			{
 				ft_perror(cmdl->next->content[0], 1, is_exit);
