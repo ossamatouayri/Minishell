@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:13:00 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/06/07 20:59:20 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/08 11:54:54 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -202,5 +202,6 @@ t_tree	*ft_lstnew_tree(t_cmdl *node_cmdl);
 size_t	ft_strlenuntil(const char *s, char to);
 int		ft_strcmp_super(char *s1, char *s2);
 int		ft_number_len(int n);
+int		ft_matrixlen(void *arr);
 
 #endif

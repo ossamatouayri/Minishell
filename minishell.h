@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/07 16:59:37 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/08 11:57:36 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,8 +93,6 @@ int		count_key(char *str);
 int		count_variable_len(char *str);
 int		count_len_atfer_expand(char *str);
 int		inside_single_quote(char *str, int i);
-// char	*change_value_expand(char *str);
-// char	**expand_values(char **str);
 char	*expand_variable(char *str, t_envp *envlst);
 void	expand_commands(t_cmdl **cmds, t_envp *envlst);
 void	ft_put_message(int status, char *str);
@@ -129,6 +127,5 @@ int		handle_builtins(t_tree *tree, t_pid **pids);
 
 void	normal_handler(int sig);
 void	heredoc_handler(int sig);
-void	handler(int sig);
 
 #endif
