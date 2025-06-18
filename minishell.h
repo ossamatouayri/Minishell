@@ -17,6 +17,7 @@
 # define FALSE 0
 # define EQUAL 0
 # define SYN_ERR 2
+# define FAILURE -1
 
 # include <readline/readline.h>
 # include <readline/history.h>
@@ -122,6 +123,7 @@ int		truncater(t_cmdl *cmdl, int is_exit);
 void	piping(t_tree *tree, t_pid **pids);
 int		redirect(t_tree *tree);
 int		handle_builtins(t_tree *tree, t_pid **pids);
+int		tmp_file(void);
 
 // signals
 

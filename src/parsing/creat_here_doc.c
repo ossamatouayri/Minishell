@@ -42,23 +42,24 @@ char	*creat_new_delimiter(char *delimiter)
 int	open_her_doc(char *delimiter, int pid, int stat)
 {
 	char	*new;
-	int		fds[2];
+	int		fd;
 
-	if (pipe(fds) < 0)
-		return (printf("Error: pipping failed\n"), -1);
+	fd = tmp_file();
+	if (fd == -1)
+		ft_perror("open", 1, 1);
 	new = creat_new_delimiter(delimiter);
 	pid = fork();
 	if (pid == 0)
 	{
 		signal(SIGINT, heredoc_handler);
 		rl_clear_history();
-		heredoce_promt(delimiter, new, fds[1]);
+		heredoce_promt(delimiter, new, fd);
 	}
 	signal(SIGINT, SIG_IGN);
 	waitpid(pid, &stat, 0);
 	exit_statu = WEXITSTATUS(stat);
 	signal(SIGINT, normal_handler);
-	return (close(fds[1]), fds[0]);
+	return (fd);
 }
 
 char	*complet_change_value_here_doc(int len, char *str, int *i, char *new)

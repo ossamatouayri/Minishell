@@ -74,3 +74,27 @@ void	heredoce_promt(char *delimiter, char *new, int fd)
 		free(line);
 	}
 }
+
+static char	*generate_file_name(void)
+{
+	char		*file_name;
+	static int	id = 0;
+
+	while (1)
+	{
+		file_name = ft_strjoin("/tmp/_bufferfile_", ft_itoa(id));
+		if (access(file_name, F_OK) == FAILURE)
+			return (file_name);
+		id++;
+	}
+}
+
+int	tmp_file(void)
+{
+	char	*file_name;
+	int		fd;
+
+	file_name = generate_file_name();
+	fd = open(file_name, O_RDWR | O_CREAT | O_EXCL, 0600);
+	return (fd);
+}
