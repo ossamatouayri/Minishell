@@ -45,7 +45,9 @@ char	*validate_cmd(char *cmd)
 		index++;
 	}
 	if (ret == -1)
-		ft_cerror(cmd, ": command not found",127, 1);
+		ft_cerror(cmd, ": command not found", 127, 1);
+	else if (*cmd == '\0')
+		ft_cerror("\'\'", ": command not found", 127, 1);
 	return (absolute_path);
 }
 
