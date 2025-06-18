@@ -118,8 +118,8 @@ void	expand_commands(t_cmdl **cmds, t_envp *envlst)
 		else if (search_for_dollar(node->content))
 		{
 			node->content = expand_values(node->content, envlst);
-			// if (!check_quotes(node->content))
-			// 	node->content = ft_split(node->content[0], ' ');
+			if (!check_quotes(node->content))
+				node->content = ft_split(node->content[0], ' ');
 		}
 		node = node->next;
 	}
