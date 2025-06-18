@@ -84,21 +84,25 @@ static char	**expand_values(char **str, t_envp *envlst)
 	char	**new;
 	int		size;
 	int		i;
+	int l;
 
 	size = count_array_length(str);
 	new = ft_malloc((size + 1) * sizeof(char *), 0);
 	if (!new)
 		return (NULL);
 	i = 0;
+	l = 0;
 	while (str[i])
 	{
 		if (check_dollar_in(str[i]))
-			new[i] = change_value_expand(str[i], envlst);
+			new[l] = change_value_expand(str[i], envlst);
 		else
-			new[i] = str[i];
+			new[l] = str[i];
+		if (ft_strlen(new[l]))
+			l++;
 		i++;
 	}
-	new[i] = NULL;
+	new[l] = NULL;
 	return (new);
 }
 
@@ -112,7 +116,11 @@ void	expand_commands(t_cmdl **cmds, t_envp *envlst)
 		if (!ft_strcmp(node->content[0], "<<"))
 			node = node->next;
 		else if (search_for_dollar(node->content))
+		{
 			node->content = expand_values(node->content, envlst);
+			// if (!check_quotes(node->content))
+			// 	node->content = ft_split(node->content[0], ' ');
+		}
 		node = node->next;
 	}
 }
