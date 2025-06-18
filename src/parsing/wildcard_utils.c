@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   wildcard_utils.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 17:42:09 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/03 15:02:35 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/18 20:57:24 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,4 +70,22 @@ void	unitialiaze_data(t_fill *data)
 	data->i = -1;
 	data->status = 1;
 	data->len = 0;
+}
+
+char	**check_for_spliting(char **content)
+{
+	int		i;
+	char	**tmp;
+	char	**new;
+
+	i = 0;
+	tmp = NULL;
+	new = NULL;
+	while (content[i])
+	{
+		tmp = ft_split(content[i], ' ');
+		new = join_array(new, tmp);
+		i++;
+	}
+	return (new);
 }

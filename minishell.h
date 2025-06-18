@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/08 11:57:36 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/18 20:57:40 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,6 +105,7 @@ int		count_len_atfer_expand_here_doc(char *str);
 void	unitialiaze_data(t_fill *data);
 int		is_allspaces(char *str);
 void	heredoce_promt(char *delimiter, char *new, int fd);
+char	**check_for_spliting(char **content);
 
 // this for execution part
 

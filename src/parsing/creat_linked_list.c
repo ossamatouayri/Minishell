@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:28:24 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/18 12:25:38 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/18 18:52:01 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,6 +80,8 @@ char	**join_array(char **cmd, char **options)
 	int		j;
 	int		size2;
 
+	if (!cmd)
+		return (options);
 	size1 = count_array_length(cmd);
 	size2 = count_array_length(options);
 	command = ft_malloc((size1 + size2 + 1) * sizeof(char *), 0);

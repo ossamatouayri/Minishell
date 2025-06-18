@@ -21,6 +21,8 @@ char	*expand_variable(char *str, t_envp *envlst)
 
 	node = envlst;
 	i = count_key(str + 1);
+	if (ft_isdigit(str[1]))
+		return (NULL);
 	if (str[i] && str[i] == '?')
 	{
 		expanded = ft_itoa(exit_statu);
@@ -84,7 +86,7 @@ static char	**expand_values(char **str, t_envp *envlst)
 	char	**new;
 	int		size;
 	int		i;
-	int l;
+	int		l;
 
 	size = count_array_length(str);
 	new = ft_malloc((size + 1) * sizeof(char *), 0);
@@ -119,7 +121,7 @@ void	expand_commands(t_cmdl **cmds, t_envp *envlst)
 		{
 			node->content = expand_values(node->content, envlst);
 			if (!check_quotes(node->content))
-				node->content = ft_split(node->content[0], ' ');
+				node->content = check_for_spliting(node->content);
 		}
 		node = node->next;
 	}
