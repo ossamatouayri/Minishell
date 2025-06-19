@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/19 15:33:36 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/19 18:05:16 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,10 +52,10 @@ int	execute_builtin(t_cmdl *cmdl, int is_exit)
 	in = dup(0);
 	if (redirections(cmdl, is_exit) != 0)
 		return (exit_statu);
+	f_expand_commands(&cmdl, *ft_env(NULL, 0));
+	(expand_wildcard(&cmdl), remove_quotes(&cmdl));
 	if (cmdl->builtin_type == e_export)
 		b_export(cmdl->content + 1);
-	expand_commands(&cmdl, *ft_env(NULL, 0));
-	(expand_wildcard(&cmdl), remove_quotes(&cmdl));
 	if (cmdl->builtin_type == e_echo)
 		b_echo(cmdl->content + 1);
 	else if (cmdl->builtin_type == e_pwd)
@@ -117,7 +117,7 @@ int	execute(t_tree *tree, t_pid **pids)
 		return (piping(tree, pids), exit_statu);
 	if (tree->cmdl->type == e_builtin)
 		return (handle_builtins(tree, pids));
-	expand_commands(&tree->cmdl, *ft_env(NULL, 0));
+	f_expand_commands(&tree->cmdl, *ft_env(NULL, 0));
 	(expand_wildcard(&tree->cmdl), remove_quotes(&tree->cmdl));
 	if (tree->cmdl->type == e_cmd)
 		return (run_cmd(tree->cmdl, tree->cmdl->content, pids));

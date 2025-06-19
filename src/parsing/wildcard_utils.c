@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 17:42:09 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/18 20:57:24 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/19 18:02:27 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,6 +84,24 @@ char	**check_for_spliting(char **content)
 	while (content[i])
 	{
 		tmp = ft_split(content[i], ' ');
+		new = join_array(new, tmp);
+		i++;
+	}
+	return (new);
+}
+
+char	**echeck_for_spliting(char **content)
+{
+	int		i;
+	char	**tmp;
+	char	**new;
+
+	i = 0;
+	tmp = NULL;
+	new = NULL;
+	while (content[i])
+	{
+		tmp = ft_export_split(content[i], ' ');
 		new = join_array(new, tmp);
 		i++;
 	}

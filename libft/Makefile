@@ -16,7 +16,7 @@ SRC_FILES_C = ft_isalpha.c ft_isdigit.c ft_isalnum.c ft_isascii.c ft_isprint.c \
 		ft_cerror.c ft_lstnew_heap.c ft_lstlast_heap.c \
 		ft_lstadd_back_heap.c ft_lstclear_heap.c ft_lstdelone_heap.c \
 		ft_malloc.c ft_free.c ft_lstnew_tree.c ft_strlenuntil.c ft_strcmp_super.c \
-		ft_env.c ft_matrixlen.c
+		ft_env.c ft_matrixlen.c ft_export_split.c
 
 OBJF = $(SRC_FILES_C:.c=.o)
 

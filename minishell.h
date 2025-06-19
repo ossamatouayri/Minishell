@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/19 16:12:08 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/19 18:03:47 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,6 +109,8 @@ void	heredoce_promt(char *delimiter, char *new, int fd);
 char	**check_for_spliting(char **content);
 void	f_expand_commands(t_cmdl **cmds, t_envp *envlst);
 char	**expand_values(char **str, t_envp *envlst);
+char	*change_value_expand(char *str, t_envp *envlst);
+char	**echeck_for_spliting(char **content);
 
 // this for execution part
 
