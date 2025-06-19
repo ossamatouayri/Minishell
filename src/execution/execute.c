@@ -35,7 +35,7 @@ int	redirections(t_cmdl *cmdl, int is_exit)
 		else if (cmdl->type == e_redirect && cmdl->token_type == e_appand)
 			statu = appender(cmdl, is_exit);
 		else if (cmdl->type == e_redirect && cmdl->token_type == e_heredoc)
-			(dup2(cmdl->fd, 0), close (cmdl->fd), write (0, "hii\n", 4));
+			(dup2(cmdl->fd, 0), close (cmdl->fd));
 		cmdl = cmdl->next;
 	}
 	return (statu);
