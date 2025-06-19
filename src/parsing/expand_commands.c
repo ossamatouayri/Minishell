@@ -41,7 +41,7 @@ char	*expand_variable(char *str, t_envp *envlst)
 	return (NULL);
 }
 
-static char	*complet_change_value(int len, char *str, char *new, t_envp *envlst)
+char	*complet_change_value(int len, char *str, char *new, t_envp *envlst)
 {
 	char	*join;
 	int		l;
@@ -68,7 +68,7 @@ static char	*complet_change_value(int len, char *str, char *new, t_envp *envlst)
 	return (new);
 }
 
-static char	*change_value_expand(char *str, t_envp *envlst)
+char	*change_value_expand(char *str, t_envp *envlst)
 {
 	char	*new;
 	int		len;
@@ -81,7 +81,7 @@ static char	*change_value_expand(char *str, t_envp *envlst)
 	return (new);
 }
 
-static char	**expand_values(char **str, t_envp *envlst)
+char	**expand_values(char **str, t_envp *envlst)
 {
 	char	**new;
 	int		size;
@@ -118,11 +118,7 @@ void	expand_commands(t_cmdl **cmds, t_envp *envlst)
 		if (!ft_strcmp(node->content[0], "<<"))
 			node = node->next;
 		else if (search_for_dollar(node->content))
-		{
 			node->content = expand_values(node->content, envlst);
-			if (!check_quotes(node->content))
-				node->content = check_for_spliting(node->content);
-		}
 		node = node->next;
 	}
 }

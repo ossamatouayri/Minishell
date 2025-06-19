@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/18 21:52:16 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/19 15:33:36 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@ int	redirections(t_cmdl *cmdl, int is_exit)
 	statu = 0;
 	while (cmdl && statu == 0)
 	{
+		if (cmdl->next != NULL && cmdl->next->type == e_file && cmdl->next->content[1] != NULL)
+			return (ft_cerror ("bash: ", "ambiguous redirect", 1, is_exit), -1);
 		if (cmdl->type == e_redirect && cmdl->token_type == e_in)
 		{
 			stat(cmdl->next->content[0], &mode);
@@ -77,6 +79,8 @@ int	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 	pid = fork();
 	if (pid == 0)
 	{
+		if (cmd_args[0] == NULL)
+			ft_error(NULL, 0, 1);
 		redirections(cmdl, 1);
 		cmd = validate_cmd(cmd_args[0]);
 		env = creat_2d_env(*ft_env(NULL, 0));
