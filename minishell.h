@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/18 20:57:40 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/19 16:12:08 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,6 +107,8 @@ void	unitialiaze_data(t_fill *data);
 int		is_allspaces(char *str);
 void	heredoce_promt(char *delimiter, char *new, int fd);
 char	**check_for_spliting(char **content);
+void	f_expand_commands(t_cmdl **cmds, t_envp *envlst);
+char	**expand_values(char **str, t_envp *envlst);
 
 // this for execution part
 
