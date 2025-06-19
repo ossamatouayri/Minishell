@@ -43,10 +43,12 @@ int	open_her_doc(char *delimiter, int pid, int stat)
 {
 	char	*new;
 	int		fd;
+	char	*file_name;
 
-	fd = tmp_file();
+	file_name = generate_file_name();
+	fd = open(file_name, O_RDWR | O_CREAT | O_EXCL, 0600);
 	if (fd == -1)
-		ft_perror("open", 1, 1);
+		return (-1);
 	new = creat_new_delimiter(delimiter);
 	pid = fork();
 	if (pid == 0)
@@ -59,6 +61,9 @@ int	open_her_doc(char *delimiter, int pid, int stat)
 	waitpid(pid, &stat, 0);
 	exit_statu = WEXITSTATUS(stat);
 	signal(SIGINT, normal_handler);
+	close(fd);
+	fd = open(file_name, O_RDWR);
+	unlink (file_name);
 	return (fd);
 }
 
@@ -119,7 +124,12 @@ int	creat_her_docs(t_cmdl **cmds)
 		if (node->token_type == e_heredoc)
 		{
 			node->fd = open_her_doc(node->next->content[0], pid, stat);
-			if (exit_statu == 130 || node->fd == -1)
+			if (node->fd == -1)
+			{
+				ft_cerror ("heredoce: ", "invalid tmp file", 1, 0);
+				return (-1);
+			}
+			if (exit_statu == 130)
 				return (-1);
 		}
 		node = node->next;
