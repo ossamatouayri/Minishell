@@ -115,6 +115,8 @@ void	expand_wildcard(t_cmdl **cmds)
 	while (node)
 	{
 		i = 0;
+		if (!node->content)
+			return ;
 		while (node->content[i])
 		{
 			if (find_astrict(node->content[i], '*')

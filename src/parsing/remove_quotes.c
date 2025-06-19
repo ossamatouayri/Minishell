@@ -18,6 +18,8 @@ int	check_quotes(char **content)
 	int	j;
 
 	i = 0;
+	if (!content)
+		return (0);
 	while (content[i])
 	{
 		j = 0;
