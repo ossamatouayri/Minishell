@@ -42,23 +42,29 @@ char	*creat_new_delimiter(char *delimiter)
 int	open_her_doc(char *delimiter, int pid, int stat)
 {
 	char	*new;
-	int		fds[2];
+	int		fd;
+	char	*file_name;
 
-	if (pipe(fds) < 0)
-		return (printf("Error: pipping failed\n"), -1);
+	file_name = generate_file_name();
+	fd = open(file_name, O_RDWR | O_CREAT | O_EXCL, 0600);
+	if (fd == -1)
+		return (-1);
 	new = creat_new_delimiter(delimiter);
 	pid = fork();
 	if (pid == 0)
 	{
 		signal(SIGINT, heredoc_handler);
 		rl_clear_history();
-		heredoce_promt(delimiter, new, fds[1]);
+		heredoce_promt(delimiter, new, fd);
 	}
 	signal(SIGINT, SIG_IGN);
 	waitpid(pid, &stat, 0);
 	exit_statu = WEXITSTATUS(stat);
 	signal(SIGINT, normal_handler);
-	return (close(fds[1]), fds[0]);
+	close(fd);
+	fd = open(file_name, O_RDWR);
+	unlink (file_name);
+	return (fd);
 }
 
 char	*complet_change_value_here_doc(int len, char *str, int *i, char *new)
@@ -118,7 +124,12 @@ int	creat_her_docs(t_cmdl **cmds)
 		if (node->token_type == e_heredoc)
 		{
 			node->fd = open_her_doc(node->next->content[0], pid, stat);
-			if (exit_statu == 130 || node->fd == -1)
+			if (node->fd == -1)
+			{
+				ft_cerror ("heredoce: ", "invalid tmp file", 1, 0);
+				return (-1);
+			}
+			if (exit_statu == 130)
 				return (-1);
 		}
 		node = node->next;
