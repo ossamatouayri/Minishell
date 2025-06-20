@@ -47,6 +47,7 @@ void	change_value(char *arg, int lte)
 
 	if (!ft_str_isalnum(arg, lte))
 	{
+		// printf ("-> %s\'\n", arg);
 		ft_putendl_fd("Error: export: non valid identifier", 2);
 		exit_statu = 1;
 		return ;

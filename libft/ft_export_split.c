@@ -47,16 +47,29 @@ static char	*dup_word(char const *s, char c)
 	size_t	counter;
 
 	counter = 0;
-	while (s[counter] && s[counter] != c)
+	while (s[counter] && s[counter] != c && s[counter] != '=')
 		counter++;
+	if (s[counter] == '=')
+	{
+		while (s[counter])
+			counter++;
+	}
 	word = (char *)ft_malloc(counter + 1, 0);
 	if (!word)
 		return (NULL);
 	counter = 0;
-	while (s[counter] && s[counter] != c)
+	while (s[counter] && s[counter] != c && s[counter] != '=')
 	{
 		word[counter] = s[counter];
 		counter++;
+	}
+	if (s[counter] == '=')
+	{
+		while (s[counter])
+		{
+			word[counter] = s[counter];
+			counter++;
+		}
 	}
 	word[counter] = '\0';
 	return (word);
@@ -71,7 +84,7 @@ static char	**filler(char **splt, char const *s, char c, size_t words)
 	{
 		while (*s && *s == c)
 			s++;
-		if (*s && *s != c)
+		if (*s && *s != c && *s != '=')
 		{
 			splt[words_index] = dup_word(s, c);
 			if (!splt[words_index])
