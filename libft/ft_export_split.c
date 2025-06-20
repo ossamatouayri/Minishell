@@ -19,7 +19,7 @@ static size_t	ft_count_words(char const *s, char c)
 
 	counter = 0;
 	index = 0;
-	while (s[index])
+	while (s[index] && s[index] != '=')
 	{
 		while (s[index] && s[index] == c)
 			index++;

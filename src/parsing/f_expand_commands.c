@@ -12,6 +12,64 @@
 
 #include "../../minishell.h"
 
+// int	is_inside_quotes(char *str)
+// {
+// 	int		i;
+// 	char	quote;
+
+// 	i = 0;
+// 	while (str[i])
+// 	{
+// 		quote = '\0';
+// 		if (str[i] == '\'' || str[i] == '\"')
+// 		{
+// 			quote = str[i];
+// 			i++;
+// 		}
+// 		if (i > 0 && quote == '\0')
+// 			return (0);
+// 		if (str[i] && str[i] != quote && (quote == '\'' || quote == '\"'))
+// 			return (1);
+// 		if (str[i])
+// 			i++;
+// 	}
+// 	return (0);
+// }
+
+// int	split_or_not(char **content)
+// {
+// 	int	i;
+// 	int	j;
+
+// 	i = 0;
+// 	if (!content)
+// 		return (0);
+// 	while (content[i])
+// 	{
+// 		is_inside_quotes(content[i]);
+// 		i++;
+// 	}
+// 	return (0);
+// }
+
+char	**echeck_for_spliting(char **content)
+{
+	int		i;
+	char	**tmp;
+	char	**new;
+
+	i = 0;
+	tmp = NULL;
+	new = NULL;
+	while (content[i])
+	{
+		tmp = ft_export_split(content[i], ' ');
+		new = join_array(new, tmp);
+		i++;
+	}
+	return (new);
+}
+
 void	f_expand_commands(t_cmdl **cmds, t_envp *envlst)
 {
 	t_cmdl	*node;
@@ -24,13 +82,10 @@ void	f_expand_commands(t_cmdl **cmds, t_envp *envlst)
 		else if (search_for_dollar(node->content))
 		{
 			node->content = expand_values(node->content, envlst);
-			if (!check_quotes(node->content))
-			{
-				if (node->type == e_builtin || node->builtin_type == e_export)
-					node->content = echeck_for_spliting(node->content);
-				else
-					node->content = check_for_spliting(node->content);
-			}
+			if (node->type == e_builtin || node->builtin_type == e_export)
+				node->content = echeck_for_spliting(node->content);
+			else
+				node->content = check_for_spliting(node->content);
 		}
 		node = node->next;
 	}

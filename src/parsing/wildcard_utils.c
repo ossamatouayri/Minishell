@@ -83,25 +83,7 @@ char	**check_for_spliting(char **content)
 	new = NULL;
 	while (content[i])
 	{
-		tmp = ft_split(content[i], ' ');
-		new = join_array(new, tmp);
-		i++;
-	}
-	return (new);
-}
-
-char	**echeck_for_spliting(char **content)
-{
-	int		i;
-	char	**tmp;
-	char	**new;
-
-	i = 0;
-	tmp = NULL;
-	new = NULL;
-	while (content[i])
-	{
-		tmp = ft_export_split(content[i], ' ');
+		tmp = ft_split_with_quotes(content[i], ' ');
 		new = join_array(new, tmp);
 		i++;
 	}

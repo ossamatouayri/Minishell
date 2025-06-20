@@ -111,6 +111,7 @@ void	f_expand_commands(t_cmdl **cmds, t_envp *envlst);
 char	**expand_values(char **str, t_envp *envlst);
 char	*change_value_expand(char *str, t_envp *envlst);
 char	**echeck_for_spliting(char **content);
+int		inside_quotes(char *str, char astrict);
 
 // this for execution part
 
