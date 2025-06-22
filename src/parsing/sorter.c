@@ -47,3 +47,23 @@ void	sorter(t_cmdl **cmdl)
 		}
 	}
 }
+
+void	reserve_env(char *cwd)
+{
+	t_envp	*node;
+	char	*key;
+	char	*value;
+
+	key = ft_strdupm("PWD");
+	value = cwd;
+	node = ft_lstnew_env(key, value);
+	ft_env(node, 0);
+	key = ft_strdupm("OLDPWD");
+	value = NULL;
+	node = ft_lstnew_env(key, value);
+	ft_env(node, 0);
+	key = ft_strdupm("SHLVL");
+	value = ft_strdupm("1");
+	node = ft_lstnew_env(key, value);
+	ft_env(node, 0);
+}
