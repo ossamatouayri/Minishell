@@ -39,10 +39,25 @@ void	creat_env(char **envp)
 {
 	int		i;
 	t_envp	*node;
-	char	*key;
-	char	*value;
 
+	char (*key), (*value), (*cwd);
+	cwd = getcwd(NULL, 0);
 	i = 0;
+	if (envp[0] == NULL)
+	{
+		key = ft_strdupm("PWD");
+		value = cwd;
+		node = ft_lstnew_env(key, value);
+		ft_env(node, 0);
+		key = ft_strdupm("OLDPWD");
+		value = NULL;
+		node = ft_lstnew_env(key, value);
+		ft_env(node, 0);
+		key = ft_strdupm("SHLVL");
+		value = "1";
+		node = ft_lstnew_env(key, value);
+		ft_env(node, 0);
+	}
 	while (envp[i])
 	{
 		key = find_key(envp[i]);

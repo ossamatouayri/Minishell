@@ -121,7 +121,7 @@ typedef struct s_promt_vars
 	char	**cmd_args;
 }	t_promt_vars;
 
-extern int	exit_statu;
+extern int	g_exit_statu;
 
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);

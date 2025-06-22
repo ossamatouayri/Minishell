@@ -57,10 +57,10 @@ void	b_echo(char **args)
 	}
 	if (put_new_line == TRUE)
 		stat = printf ("\n");
-	exit_statu = 0;
+	g_exit_statu = 0;
 	if (stat == -1)
 	{
 		ft_putendl_fd("echo: write error: couldn't write", 2);
-		exit_statu = 1;
+		g_exit_statu = 1;
 	}
 }

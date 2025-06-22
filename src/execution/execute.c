@@ -51,7 +51,7 @@ int	execute_builtin(t_cmdl *cmdl, int is_exit)
 	out = dup(1);
 	in = dup(0);
 	if (redirections(cmdl, is_exit) != 0)
-		return (exit_statu);
+		return (g_exit_statu);
 	if (cmdl->builtin_type == e_export)
 		b_export(cmdl->content + 1);
 	else if (cmdl->builtin_type == e_echo)
@@ -67,7 +67,7 @@ int	execute_builtin(t_cmdl *cmdl, int is_exit)
 	else if (cmdl->builtin_type == e_exit)
 		b_exit(cmdl->content + 1);
 	(dup2(out, 1), close (out), dup2(in, 0), close (in));
-	return (exit_statu);
+	return (g_exit_statu);
 }
 
 int	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
@@ -92,7 +92,7 @@ int	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 		}
 	}
 	ft_lstadd_back_pid(pids, ft_lstnew_pid(pid));
-	return (exit_statu);
+	return (g_exit_statu);
 }
 
 int	execute(t_tree *tree, t_pid **pids)
@@ -104,15 +104,15 @@ int	execute(t_tree *tree, t_pid **pids)
 		(execute(tree->left, pids), ft_lstwait_pid(*pids));
 		*pids = NULL;
 		signal(SIGINT, normal_handler);
-		if (tree->cmdl->type == e_and && exit_statu == 0)
+		if (tree->cmdl->type == e_and && g_exit_statu == 0)
 			execute(tree->right, pids);
-		else if (tree->cmdl->type == e_or && exit_statu != 0 && \
-			exit_statu != 130 && exit_statu != 131)
+		else if (tree->cmdl->type == e_or && g_exit_statu != 0 && \
+			g_exit_statu != 130 && g_exit_statu != 131)
 			execute(tree->right, pids);
-		return (exit_statu);
+		return (g_exit_statu);
 	}
 	else if (tree->cmdl->type == e_pipe)
-		return (piping(tree, pids), exit_statu);
+		return (piping(tree, pids), g_exit_statu);
 	f_expand_commands(&tree->cmdl, *ft_env(NULL, 0));
 	(expand_wildcard(&tree->cmdl), remove_quotes(&tree->cmdl));
 	if (tree->cmdl->type == e_builtin)
@@ -121,5 +121,5 @@ int	execute(t_tree *tree, t_pid **pids)
 		return (run_cmd(tree->cmdl, tree->cmdl->content, pids));
 	else if (tree->cmdl->type == e_redirect)
 		return (redirect(tree));
-	return (exit_statu = 1, 1);
+	return (g_exit_statu = 1, 1);
 }

@@ -50,7 +50,7 @@ int	is_place(t_cmdl **cmds)
 
 	node = *cmds;
 	if (!is_valid_place_first(node->content[0]))
-		return (printf("syntax error: `%s'\n", node->content[0]), 0);
+		return (ft_put_message(SYN_ERR, node->content[0]), 0);
 	while (node)
 	{
 		if (node->next != NULL)
@@ -61,7 +61,7 @@ int	is_place(t_cmdl **cmds)
 		else if (node->next == NULL)
 		{
 			if (!is_valid_place_last(node->content[0]))
-				return (printf("syntax error: `%s'\n", node->content[0]), 0);
+				return (ft_put_message(SYN_ERR, node->content[0]), 0);
 		}
 		node = node->next;
 	}
@@ -82,10 +82,10 @@ int	check_closed_parentheses(t_cmdl **cmds)
 		else if (!ft_strncmp(node->content[0], ")", 2) && check)
 			check--;
 		else if (!ft_strncmp(node->content[0], ")", 2) && !check)
-			return (ft_putstr_fd("syntax error unexpected token `)'\n", 2), 0);
+			return (ft_put_message(SYN_ERR, node->content[0]), 0);
 		node = node->next;
 	}
 	if (check)
-		return (ft_putstr_fd("syntax error unexpected token `('\n", 2), 0);
+		return (ft_put_message(SYN_ERR, node->content[0]), 0);
 	return (1);
 }

@@ -21,7 +21,7 @@ void	add_to_value(char *arg, int ltp, int lte)
 	if (!ft_str_isalnum(arg, ltp) || arg[ltp + 1] != '=')
 	{
 		ft_putendl_fd("Error: export: non valid identifier", 2);
-		exit_statu = 1;
+		g_exit_statu = 1;
 		return ;
 	}
 	key = ft_strndupm(arg, ltp);
@@ -49,7 +49,7 @@ void	change_value(char *arg, int lte)
 	{
 		// printf ("-> %s\'\n", arg);
 		ft_putendl_fd("Error: export: non valid identifier", 2);
-		exit_statu = 1;
+		g_exit_statu = 1;
 		return ;
 	}
 	key = ft_strndupm(arg, lte);
@@ -75,7 +75,7 @@ void	creat_var(char *arg)
 	if (!ft_str_isalnum(arg, ft_strlen(arg)))
 	{
 		ft_putendl_fd("Error: export: non valid identifier", 2);
-		exit_statu = 1;
+		g_exit_statu = 1;
 		return ;
 	}
 	key = ft_strdupm(arg);
@@ -92,7 +92,7 @@ void	update_env(char *arg)
 	if (!ft_isalnum(arg[0]) || ft_isdigit(arg[0]))
 	{
 		ft_putendl_fd("Error: export: non valid identifier", 2);
-		exit_statu = 1;
+		g_exit_statu = 1;
 		return ;
 	}
 	ltp = ft_strlento(arg, '+');

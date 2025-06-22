@@ -22,12 +22,12 @@ void	b_pwd(char **args)
 	if (wd == NULL)
 	{
 		ft_putendl_fd("Error: pwd: wd not found", 2);
-		exit_statu = 1;
+		g_exit_statu = 1;
 	}
 	else
 	{
 		ft_putendl_fd(wd, STDOUT_FILENO);
-		exit_statu = 0;
+		g_exit_statu = 0;
 	}
 	free(wd);
 }

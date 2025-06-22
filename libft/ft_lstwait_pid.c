@@ -22,18 +22,18 @@ void	ft_lstwait_pid(t_pid *lst)
 		waitpid (lst->pid, &stat, 0);
 		if (WTERMSIG(stat) == SIGINT)
 		{
-			exit_statu = 130;
+			g_exit_statu = 130;
 			write(1, "\n", 1);
 			return ;
 		}
 		else if (WTERMSIG(stat) == SIGQUIT)
 		{
-			exit_statu = 131;
+			g_exit_statu = 131;
 			write(2, "Quit (core dumped)\n", 19);
 			return ;
 		}
 		else
-			exit_statu = WEXITSTATUS (stat);
+			g_exit_statu = WEXITSTATUS (stat);
 		lst = lst->next;
 	}
 }

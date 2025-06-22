@@ -66,7 +66,7 @@ void	ft_put_message(int status, char *str)
 			ft_putstr_fd("syntax error near unexpected token \n", 1);
 		else
 			printf("syntax error near unexpected token `%s'\n", str);
-		exit_statu = 2;
+		g_exit_statu = 2;
 	}
 }
 

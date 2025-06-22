@@ -48,5 +48,5 @@ void	b_unset(char **args)
 		delete_env_node(*args);
 		args++;
 	}
-	exit_statu = 0;
+	g_exit_statu = 0;
 }

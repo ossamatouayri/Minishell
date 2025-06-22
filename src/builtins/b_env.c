@@ -32,24 +32,24 @@ void	b_env(char **args)
 	stat = 0;
 	if (args[0] != NULL)
 	{
-		exit_statu = 1;
+		g_exit_statu = 1;
 		ft_putendl_fd("Error: env: too many arguments", 2);
 		return ;
 	}
 	else if (ft_env(NULL, 0) == NULL)
 	{
-		exit_statu = 1;
+		g_exit_statu = 1;
 		ft_putendl_fd("Error: env: env not found", 2);
 		return ;
 	}
 	else
 	{
 		print_env(&stat);
-		exit_statu = 0;
+		g_exit_statu = 0;
 	}
 	if (stat == -1)
 	{
 		ft_putendl_fd("env: write error: couldn't write", 2);
-		exit_statu = 1;
+		g_exit_statu = 1;
 	}
 }

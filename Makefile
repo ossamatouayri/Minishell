@@ -12,7 +12,7 @@
 
 NAME        = minishell
 CC          = cc
-CFLAGS      = -Wall -Wextra -Werror #-fsanitize=address -g3
+CFLAGS      = -Wall -Wextra -Werror -fsanitize=address -g3
 
 BUILTINS_DIR     = ./src/builtins
 PARSER_DIR   = ./src/parsing

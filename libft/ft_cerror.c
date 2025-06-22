@@ -16,7 +16,7 @@ void	ft_cerror(char *word, char *error, int statu, int is_exit)
 {
 	ft_putstr_fd (word, 2);
 	ft_putendl_fd (error, 2);
-	exit_statu = statu;
+	g_exit_statu = statu;
 	if (is_exit)
 	{
 		ft_malloc(0, 1);

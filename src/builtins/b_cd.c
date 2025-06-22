@@ -60,13 +60,11 @@ static void	go_to_home(char *cwd)
 	if (path == NULL)
 	{
 		ft_error("Error: cd: HOME is unsat", 1, 0);
-		free (cwd);
 		return ;
 	}
 	if (chdir(path) < 0)
 	{
 		ft_error("Error: cd: HOME path not found", 1, 0);
-		free (cwd);
 		return ;
 	}
 	swap_env_wd(cwd);
@@ -80,13 +78,11 @@ static void	go_back(char *cwd, char **args)
 	if (path == NULL)
 	{
 		ft_error("Error: cd: OLDPWD is unsat", 1, 0);
-		free (cwd);
 		return ;
 	}
 	if (chdir(path) < 0)
 	{
 		ft_error("Error: cd: old path not found", 1, 0);
-		free (cwd);
 		return ;
 	}
 	swap_env_wd(cwd);
@@ -98,6 +94,7 @@ void	b_cd(char **args)
 	char	*cwd;
 
 	cwd = getcwd(NULL, 0);
+	g_exit_statu = 0;
 	if (args[0] != NULL && args[1] != NULL)
 	{
 		ft_error("Error: cd: too many arguments", 1, 0);
@@ -117,6 +114,5 @@ void	b_cd(char **args)
 		}
 		swap_env_wd(cwd);
 	}
-	exit_statu = 0;
 	free (cwd);
 }

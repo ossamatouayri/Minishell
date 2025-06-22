@@ -53,7 +53,7 @@ void	piping(t_tree *tree, t_pid **pids)
 	if (pipe(vfd) == -1)
 	{
 		ft_putendl_fd("Error: piping faild", 2);
-		exit_statu = 1;
+		g_exit_statu = 1;
 		return ;
 	}
 	out = dup(1);
@@ -74,7 +74,7 @@ int	redirect(t_tree *tree)
 	in = dup(0);
 	redirections(tree->cmdl, 0);
 	(dup2(out, 1), close (out), dup2(in, 0), close (in));
-	return (exit_statu);
+	return (g_exit_statu);
 }
 
 int	handle_builtins(t_tree *tree, t_pid **pids)
@@ -90,5 +90,5 @@ int	handle_builtins(t_tree *tree, t_pid **pids)
 	}
 	else
 		return (execute_builtin(tree->cmdl, 0));
-	return (exit_statu);
+	return (g_exit_statu);
 }

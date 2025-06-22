@@ -12,7 +12,7 @@
 
 #include "minishell.h"
 
-int		exit_statu;
+int	g_exit_statu;
 
 int	is_allspaces(char *str)
 {
@@ -29,7 +29,7 @@ void	ft_exiter(void)
 	ft_putendl_fd ("exit", 1);
 	ft_malloc(0, 1);
 	ft_env(NULL, 1);
-	exit(exit_statu);
+	exit(g_exit_statu);
 }
 
 static void	promt(t_promt_vars *prmtv)
@@ -66,6 +66,7 @@ int	main(int ac, char **av, char **env)
 
 	(void)ac;
 	(void)av;
+	printf ("-> %p\n", env);
 	creat_env(env);
 	signal (SIGQUIT, SIG_IGN);
 	signal (SIGINT, normal_handler);

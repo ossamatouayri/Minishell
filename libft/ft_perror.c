@@ -15,7 +15,7 @@
 void	ft_perror(char *error, int statu, int is_exit)
 {
 	perror(error);
-	exit_statu = statu;
+	g_exit_statu = statu;
 	if (is_exit)
 	{
 		ft_malloc(0, 1);

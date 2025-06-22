@@ -59,7 +59,7 @@ int	open_her_doc(char *delimiter, int pid, int stat)
 	}
 	signal(SIGINT, SIG_IGN);
 	waitpid(pid, &stat, 0);
-	exit_statu = WEXITSTATUS(stat);
+	g_exit_statu = WEXITSTATUS(stat);
 	signal(SIGINT, normal_handler);
 	close(fd);
 	fd = open(file_name, O_RDWR);
@@ -129,7 +129,7 @@ int	creat_her_docs(t_cmdl **cmds)
 				ft_cerror ("heredoce: ", "invalid tmp file", 1, 0);
 				return (-1);
 			}
-			if (exit_statu == 130)
+			if (g_exit_statu == 130)
 				return (-1);
 		}
 		node = node->next;

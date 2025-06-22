@@ -69,7 +69,7 @@ void	b_exit(char **args)
 	{
 		free_all();
 		ft_putendl_fd ("exit", 2);
-		exit (exit_statu);
+		exit (g_exit_statu);
 	}
 	number = ft_atoul(args[0]);
 	if (is_numeric(args[0]) == FALSE || number > 9223372036854775807UL)
@@ -82,7 +82,7 @@ void	b_exit(char **args)
 	if (args[1] != NULL)
 	{
 		ft_putendl_fd("Error: exit: too many arguments", 2);
-		exit_statu = 1;
+		g_exit_statu = 1;
 		return ;
 	}
 	free_all();

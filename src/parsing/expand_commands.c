@@ -25,7 +25,7 @@ char	*expand_variable(char *str, t_envp *envlst)
 		return (NULL);
 	if (str[i] && str[i] == '?')
 	{
-		expanded = ft_itoa(exit_statu);
+		expanded = ft_itoa(g_exit_statu);
 		return (expanded);
 	}
 	key = extract_key(str + 1, i);

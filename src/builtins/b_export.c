@@ -85,7 +85,7 @@ void	b_export(char **args)
 	int	stat;
 
 	iter = 0;
-	exit_statu = 0;
+	g_exit_statu = 0;
 	stat = 0;
 	if (args[0] == NULL)
 	{
@@ -102,6 +102,6 @@ void	b_export(char **args)
 	if (stat == -1)
 	{
 		ft_putendl_fd("export: write error: couldn't write", 2);
-		exit_statu = 1;
+		g_exit_statu = 1;
 	}
 }
