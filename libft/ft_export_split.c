@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/31 09:36:20 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/06/23 12:58:25 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/23 13:29:39 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,12 +48,12 @@ static char	*dup_word(char const *s, char c)
 	if (!word)
 		return (NULL);
 	counter = 0;
-	while (s[counter] && s[counter] != c && s[counter] != '=')
-		word[counter] = s[counter++];
+	while (s[counter] && s[counter] != c && s[counter++] != '=')
+		word[counter] = s[counter];
 	if (s[counter] == '=')
 	{
-		while (s[counter])
-			word[counter] = s[counter++];
+		while (s[counter++])
+			word[counter] = s[counter];
 	}
 	word[counter] = '\0';
 	return (word);

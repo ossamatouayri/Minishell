@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/23 12:53:50 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/23 13:27:07 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,7 @@ char	*validate_cmd(char *cmd)
 
 	ret = -1;
 	paths_line = get_env_value("PATH");
-	if (paths_line == NULL)
-		ft_cerror(cmd, ": command not found", 127, 1);
+	paths_line_handler(&paths_line, cmd);
 	paths = ft_split(paths_line, ':');
 	index = 0;
 	absolute_path = cmd;

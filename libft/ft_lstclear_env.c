@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstclear_env.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 18:37:59 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/05/19 18:48:47 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/23 13:33:13 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@ void	ft_lstclear_env(t_envp **lst)
 	{
 		tmp = current;
 		current = current->next;
-		printf ("-> %s\n", tmp->key);
 		ft_lstdelone_env(tmp);
 	}
 	*lst = NULL;

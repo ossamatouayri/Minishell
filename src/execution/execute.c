@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/23 12:53:04 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/23 13:38:35 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,8 @@
 
 int	redirections(t_cmdl *cmdl, int is_exit)
 {
-	struct stat	mode;
+	int	statu;
 
-	int (fd), (statu);
 	statu = 0;
 	while (cmdl && statu == 0)
 	{

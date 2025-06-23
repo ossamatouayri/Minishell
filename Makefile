@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+         #
+#    By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/08 01:25:17 by ostouayr          #+#    #+#              #
-#    Updated: 2025/06/19 16:11:04 by ostouayr         ###   ########.fr        #
+#    Updated: 2025/06/23 13:18:21 by aabouriz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,7 +33,7 @@ SRCS        = main.c   $(PARSER_DIR)/validat_syntax_err2.c $(PARSER_DIR)/validat
 						$(BUILTINS_DIR)/b_env.c $(BUILTINS_DIR)/b_pwd.c $(BUILTINS_DIR)/b_unset.c \
 						$(BUILTINS_DIR)/b_export.c $(BUILTINS_DIR)/b_export_utils.c $(BUILTINS_DIR)/get_env_value.c \
 						$(EXECUTION_DIR)/tree_charger.c $(EXECUTION_DIR)/execute.c $(EXECUTION_DIR)/execution_utils.c \
-						$(EXECUTION_DIR)/dupping_utils.c $(SIGNALS_DIR)/sigs_handler.c
+						$(EXECUTION_DIR)/dupping_utils.c $(SIGNALS_DIR)/sigs_handler.c $(EXECUTION_DIR)/reserved_path.c
 
 LIBFT       = libft/libft.a
 

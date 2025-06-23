@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sorter.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 18:41:27 by blessed           #+#    #+#             */
-/*   Updated: 2025/05/16 22:30:18 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/23 13:20:09 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@ void	reserve_env(char *cwd)
 	char	*key;
 	char	*value;
 
+	use_reserved_path(1);
 	key = ft_strdupm("PWD");
 	value = cwd;
 	node = ft_lstnew_env(key, value);
