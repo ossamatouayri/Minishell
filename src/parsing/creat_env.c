@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:27:21 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/07 16:56:05 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/23 13:40:24 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,8 +39,10 @@ void	creat_env(char **envp)
 {
 	int		i;
 	t_envp	*node;
+	char	*key;
+	char	*value;
+	char	*cwd;
 
-	char (*key), (*value), (*cwd);
 	cwd = getcwd(NULL, 0);
 	i = 0;
 	if (envp[0] == NULL)
