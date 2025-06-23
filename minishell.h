@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/19 18:03:47 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/23 12:52:35 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,8 +129,8 @@ int		truncater(t_cmdl *cmdl, int is_exit);
 void	piping(t_tree *tree, t_pid **pids);
 int		redirect(t_tree *tree);
 int		handle_builtins(t_tree *tree, t_pid **pids);
-// int		tmp_file(void);
 char	*generate_file_name(void);
+int		reader(t_cmdl *cmdl, int is_exit);
 
 // signals
 

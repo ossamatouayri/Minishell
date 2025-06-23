@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execution_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/18 20:52:42 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/23 12:53:50 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,4 +94,20 @@ void	divide_by_pipe(t_tree *tree, t_cmdl **cmdl, t_cmdl *saver, int *found)
 			(*cmdl) = (*cmdl)->next;
 		}
 	}
+}
+
+int	handle_builtins(t_tree *tree, t_pid **pids)
+{
+	int	pid;
+
+	if (tree->cmdl->pipe_option != -1)
+	{
+		pid = fork();
+		if (pid == 0)
+			exit (execute_builtin(tree->cmdl, 1));
+		ft_lstadd_back_pid(pids, ft_lstnew_pid(pid));
+	}
+	else
+		return (execute_builtin(tree->cmdl, 0));
+	return (g_exit_statu);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execute.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/19 18:05:16 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/23 12:53:04 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,18 +20,11 @@ int	redirections(t_cmdl *cmdl, int is_exit)
 	statu = 0;
 	while (cmdl && statu == 0)
 	{
-		if (cmdl->next != NULL && cmdl->next->type == e_file && cmdl->next->content[1] != NULL)
+		if (cmdl->next != NULL && cmdl->next->type == e_file \
+		&& cmdl->next->content[1] != NULL)
 			return (ft_cerror ("bash: ", "ambiguous redirect", 1, is_exit), -1);
 		if (cmdl->type == e_redirect && cmdl->token_type == e_in)
-		{
-			stat(cmdl->next->content[0], &mode);
-			fd = open (cmdl->next->content[0], O_RDONLY);
-			if (S_ISDIR(mode.st_mode))
-				errno = EISDIR;
-			if (fd == -1 || errno == EISDIR)
-				return (ft_perror(cmdl->next->content[0], 1, is_exit), -1);
-			(dup2(fd, 0), close (fd));
-		}
+			statu = reader(cmdl, is_exit);
 		else if (cmdl->type == e_redirect && cmdl->token_type == e_out)
 			statu = truncater(cmdl, is_exit);
 		else if (cmdl->type == e_redirect && cmdl->token_type == e_appand)

@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:52 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/08 09:05:14 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/23 12:53:32 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,22 @@ int	truncater(t_cmdl *cmdl, int is_exit)
 	return (0);
 }
 
+int	reader(t_cmdl *cmdl, int is_exit)
+{
+	int	fd;
+	struct stat	mode;
+
+	stat(cmdl->next->content[0], &mode);
+	fd = open (cmdl->next->content[0], O_RDONLY);
+	if (S_ISDIR(mode.st_mode))
+		errno = EISDIR;
+	if (fd == -1 || errno == EISDIR)
+		return (ft_perror(cmdl->next->content[0], 1, is_exit), -1);
+	dup2(fd, 0);
+	close (fd);
+	return (0);
+}
+
 void	piping(t_tree *tree, t_pid **pids)
 {
 	int		vfd[2];
@@ -74,21 +90,5 @@ int	redirect(t_tree *tree)
 	in = dup(0);
 	redirections(tree->cmdl, 0);
 	(dup2(out, 1), close (out), dup2(in, 0), close (in));
-	return (g_exit_statu);
-}
-
-int	handle_builtins(t_tree *tree, t_pid **pids)
-{
-	int	pid;
-
-	if (tree->cmdl->pipe_option != -1)
-	{
-		pid = fork();
-		if (pid == 0)
-			exit (execute_builtin(tree->cmdl, 1));
-		ft_lstadd_back_pid(pids, ft_lstnew_pid(pid));
-	}
-	else
-		return (execute_builtin(tree->cmdl, 0));
 	return (g_exit_statu);
 }
