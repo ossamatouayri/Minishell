@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_export_split.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/31 09:36:20 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/06/19 18:01:19 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/23 12:58:25 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,16 +31,6 @@ static size_t	ft_count_words(char const *s, char c)
 	return (counter);
 }
 
-// static void	free_split(char **splt, size_t words_index)
-// {
-// 	while (words_index > 0)
-// 	{
-// 		words_index--;
-// 		free(splt[words_index]);
-// 	}
-// 	free(splt);
-// }
-
 static char	*dup_word(char const *s, char c)
 {
 	char	*word;
@@ -59,17 +49,11 @@ static char	*dup_word(char const *s, char c)
 		return (NULL);
 	counter = 0;
 	while (s[counter] && s[counter] != c && s[counter] != '=')
-	{
-		word[counter] = s[counter];
-		counter++;
-	}
+		word[counter] = s[counter++];
 	if (s[counter] == '=')
 	{
 		while (s[counter])
-		{
-			word[counter] = s[counter];
-			counter++;
-		}
+			word[counter] = s[counter++];
 	}
 	word[counter] = '\0';
 	return (word);
@@ -112,19 +96,3 @@ char	**ft_export_split(char *s, char c)
 	splt = filler(splt, s, c, words);
 	return (splt);
 }
-/*
-int	main(void)
-{
-	char	**splt;
-
-	splt = ft_split (";;iiernr;drgre;ererg,;ergerge;erwrf;wefwf;;;;", ';');
-	printf ("\n%s\n\n", splt[0]);
-	printf ("\n%s\n\n", splt[1]);
-	printf ("\n%s\n\n", splt[2]);
-	printf ("\n%s\n\n", splt[3]);
-	printf ("\n%s\n\n", splt[4]);
-	printf ("\n%s\n\n", splt[5]);
-	printf ("\n%s\n\n", splt[6]);
-	return (0);
-}
-*/

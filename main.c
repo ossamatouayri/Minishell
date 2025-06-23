@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/18 11:17:31 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/23 13:10:02 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,6 @@ int	main(int ac, char **av, char **env)
 
 	(void)ac;
 	(void)av;
-	printf ("-> %p\n", env);
 	creat_env(env);
 	signal (SIGQUIT, SIG_IGN);
 	signal (SIGINT, normal_handler);

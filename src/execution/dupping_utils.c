@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:52 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/23 12:53:32 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/23 12:59:28 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ int	truncater(t_cmdl *cmdl, int is_exit)
 
 int	reader(t_cmdl *cmdl, int is_exit)
 {
-	int	fd;
+	int			fd;
 	struct stat	mode;
 
 	stat(cmdl->next->content[0], &mode);

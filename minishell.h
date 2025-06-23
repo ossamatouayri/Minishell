@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/23 12:52:35 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/23 13:09:43 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,6 +131,7 @@ int		redirect(t_tree *tree);
 int		handle_builtins(t_tree *tree, t_pid **pids);
 char	*generate_file_name(void);
 int		reader(t_cmdl *cmdl, int is_exit);
+char	*use_reserved_path(int is_env_empty);
 
 // signals
 

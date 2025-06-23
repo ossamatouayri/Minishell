@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_export_utils.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/19 17:38:14 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/23 12:59:09 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,6 @@ void	change_value(char *arg, int lte)
 
 	if (!ft_str_isalnum(arg, lte))
 	{
-		// printf ("-> %s\'\n", arg);
 		ft_putendl_fd("Error: export: non valid identifier", 2);
 		g_exit_statu = 1;
 		return ;
