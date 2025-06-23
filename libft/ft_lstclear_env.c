@@ -24,6 +24,7 @@ void	ft_lstclear_env(t_envp **lst)
 	{
 		tmp = current;
 		current = current->next;
+		printf ("-> %s\n", tmp->key);
 		ft_lstdelone_env(tmp);
 	}
 	*lst = NULL;

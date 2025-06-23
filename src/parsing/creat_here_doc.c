@@ -46,7 +46,7 @@ int	open_her_doc(char *delimiter, int pid, int stat)
 	char	*file_name;
 
 	file_name = generate_file_name();
-	fd = open(file_name, O_RDWR | O_CREAT | O_EXCL, 0600);
+	fd = open(file_name, O_CREAT | O_EXCL, 0600);
 	if (fd == -1)
 		return (-1);
 	new = creat_new_delimiter(delimiter);
