@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils1.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 18:05:46 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/06 09:31:04 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/23 17:48:46 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,9 +63,9 @@ void	ft_put_message(int status, char *str)
 	if (status == 2)
 	{
 		if (!str)
-			ft_putstr_fd("syntax error near unexpected token \n", 1);
+			ft_putstr_fd ("syntax error near unexpected token \n", 2);
 		else
-			printf("syntax error near unexpected token `%s'\n", str);
+			ft_cerror ("syntax error near unexpected token: ", str, 2, 0);
 		g_exit_statu = 2;
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/23 17:17:07 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/23 18:33:21 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ int		lentosep(char *str, char *charset);
 int		count_words(char *str);
 int		checksep(char c, char *charset);
 void	creat_linked_list(t_cmdl **list, char **cmd_args, char *line);
-void	recreat_linked_list(t_cmdl **cmds, char *line, char **cmd_args);
+void	recreat_linked_list(t_cmdl **cmds, char *line, char **cmd_args, int i);
 int		check_syntax_error(t_cmdl **cmds, char *line);
 char	**ft_split_with_quotes(char *s, char c);
 char	**filler(char *s, char c, size_t word_len);

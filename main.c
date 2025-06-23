@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 23:19:12 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/23 13:19:22 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/23 18:33:05 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ static void	promt(t_promt_vars *prmtv)
 		if (prmtv->cmds && check_syntax_error(&prmtv->cmds, prmtv->line))
 		{
 			prmtv->cmds = NULL;
-			recreat_linked_list(&prmtv->cmds, prmtv->line, prmtv->cmd_args);
+			recreat_linked_list(&prmtv->cmds, prmtv->line, prmtv->cmd_args, -1);
 			if (creat_her_docs(&prmtv->cmds) == -1)
 				return ;
 			prmtv->tree = set_cmdl_in_tree(prmtv->cmds);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   validat_syntax_err.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:22:15 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/03 13:45:00 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/23 17:44:38 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,6 +86,6 @@ int	check_closed_parentheses(t_cmdl **cmds)
 		node = node->next;
 	}
 	if (check)
-		return (ft_put_message(SYN_ERR, node->content[0]), 0);
+		return (ft_put_message(SYN_ERR, ")("), 0);
 	return (1);
 }

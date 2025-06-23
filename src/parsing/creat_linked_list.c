@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:28:24 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/23 17:16:22 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/23 18:32:49 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,14 +33,12 @@ void	creat_linked_list(t_cmdl **cmds, char **cmd_args, char *line)
 	}
 }
 
-void	recreat_linked_list(t_cmdl **cmds, char *line, char **cmd_args)
+void	recreat_linked_list(t_cmdl **cmds, char *line, char **cmd_args, int i)
 {
-	int		i;
 	char	**arr;
 	t_cmdl	*node;
 	t_cmdl	*tmp;
 
-	i = -1;
 	while (++i < count_words(line))
 	{
 		arr = ft_split_with_quotes(cmd_args[i], ' ');
@@ -53,6 +51,7 @@ void	recreat_linked_list(t_cmdl **cmds, char *line, char **cmd_args)
 			if (check_redirections(*arr))
 			{
 				arr = ft_split_with_quotes(cmd_args[i + 1], ' ');
+				transform_array(arr);
 				tmp = ft_lstnew_newlst(arr, cmd_args[i]);
 				ft_lstadd_back(&node, tmp);
 			}
@@ -116,7 +115,6 @@ void	transform_linked_list(t_cmdl **cmds)
 			tmp = node->next;
 			save->content = join_array(save->content, tmp->content);
 			node->next = tmp->next;
-			transform_array(node->content);
 		}
 		else if (node->next && (node->type == e_cmd
 				|| node->type == e_builtin) && node->next->type == e_redirect)
