@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:06:35 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/23 13:26:42 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/23 17:17:07 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,6 +113,7 @@ char	*change_value_expand(char *str, t_envp *envlst);
 char	**echeck_for_spliting(char **content);
 int		inside_quotes(char *str, char astrict);
 void	reserve_env(char *cwd);
+void	transform_array(char **content);
 
 // this for execution part
 

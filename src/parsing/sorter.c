@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sorter.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 18:41:27 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/23 13:20:09 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/23 17:17:25 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,4 +67,16 @@ void	reserve_env(char *cwd)
 	value = ft_strdupm("1");
 	node = ft_lstnew_env(key, value);
 	ft_env(node, 0);
+}
+
+void	transform_array(char **content)
+{
+	int	i;
+
+	i = 1;
+	while (content[i])
+	{
+		content[i] = NULL;
+		i++;
+	}
 }

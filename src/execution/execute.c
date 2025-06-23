@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execute.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 00:05:22 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/23 13:38:35 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/23 17:09:05 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	redirections(t_cmdl *cmdl, int is_exit)
 	while (cmdl && statu == 0)
 	{
 		if (cmdl->next != NULL && cmdl->next->type == e_file \
-		&& cmdl->next->content[1] != NULL)
+		&& (cmdl->next->content == NULL || cmdl->next->content[1] != NULL))
 			return (ft_cerror ("bash: ", "ambiguous redirect", 1, is_exit), -1);
 		if (cmdl->type == e_redirect && cmdl->token_type == e_in)
 			statu = reader(cmdl, is_exit);
@@ -71,7 +71,7 @@ int	run_cmd(t_cmdl *cmdl, char **cmd_args, t_pid **pids)
 	pid = fork();
 	if (pid == 0)
 	{
-		if (cmd_args[0] == NULL)
+		if (cmd_args == NULL || cmd_args[0] == NULL)
 			ft_error(NULL, 0, 1);
 		redirections(cmdl, 1);
 		cmd = validate_cmd(cmd_args[0]);

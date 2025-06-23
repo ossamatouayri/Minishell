@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_export_split.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/31 09:36:20 by aabouriz          #+#    #+#             */
-/*   Updated: 2025/06/23 13:29:39 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/23 14:08:41 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,27 @@ static size_t	ft_count_words(char const *s, char c)
 	return (counter);
 }
 
+static void	copy_word(char const *s, char c, char *word)
+{
+	int	counter;
+
+	counter = 0;
+	while (s[counter] && s[counter] != c && s[counter] != '=')
+	{
+		word[counter] = s[counter];
+		counter++;
+	}
+	if (s[counter] == '=')
+	{
+		while (s[counter])
+		{
+			word[counter] = s[counter];
+			counter++;
+		}
+	}
+	word[counter] = '\0';
+}
+
 static char	*dup_word(char const *s, char c)
 {
 	char	*word;
@@ -47,15 +68,7 @@ static char	*dup_word(char const *s, char c)
 	word = (char *)ft_malloc(counter + 1, 0);
 	if (!word)
 		return (NULL);
-	counter = 0;
-	while (s[counter] && s[counter] != c && s[counter++] != '=')
-		word[counter] = s[counter];
-	if (s[counter] == '=')
-	{
-		while (s[counter++])
-			word[counter] = s[counter];
-	}
-	word[counter] = '\0';
+	copy_word(s, c, word);
 	return (word);
 }
 

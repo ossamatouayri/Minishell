@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:28:24 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/18 18:52:01 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/23 17:16:22 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,6 +116,7 @@ void	transform_linked_list(t_cmdl **cmds)
 			tmp = node->next;
 			save->content = join_array(save->content, tmp->content);
 			node->next = tmp->next;
+			transform_array(node->content);
 		}
 		else if (node->next && (node->type == e_cmd
 				|| node->type == e_builtin) && node->next->type == e_redirect)

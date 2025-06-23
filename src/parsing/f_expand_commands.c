@@ -6,7 +6,7 @@
 /*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/19 16:10:17 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/19 17:42:56 by ostouayr         ###   ########.fr       */
+/*   Updated: 2025/06/23 13:55:24 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ void	f_expand_commands(t_cmdl **cmds, t_envp *envlst)
 		else if (search_for_dollar(node->content))
 		{
 			node->content = expand_values(node->content, envlst);
-			if (node->type == e_builtin || node->builtin_type == e_export)
+			if (node->type == e_builtin && node->builtin_type == e_export)
 				node->content = echeck_for_spliting(node->content);
 			else
 				node->content = check_for_spliting(node->content);

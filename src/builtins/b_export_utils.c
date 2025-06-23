@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_export_utils.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ostouayr <ostouayr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 15:41:23 by blessed           #+#    #+#             */
-/*   Updated: 2025/06/23 12:59:09 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/23 14:00:46 by ostouayr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,7 @@ void	creat_var(char *arg)
 
 	if (!ft_str_isalnum(arg, ft_strlen(arg)))
 	{
+		printf ("-> %s\n", arg);
 		ft_putendl_fd("Error: export: non valid identifier", 2);
 		g_exit_statu = 1;
 		return ;
@@ -90,6 +91,7 @@ void	update_env(char *arg)
 
 	if (!ft_isalnum(arg[0]) || ft_isdigit(arg[0]))
 	{
+		printf ("-> %s\n", arg);
 		ft_putendl_fd("Error: export: non valid identifier", 2);
 		g_exit_statu = 1;
 		return ;
