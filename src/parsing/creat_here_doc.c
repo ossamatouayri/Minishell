@@ -6,7 +6,7 @@
 /*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 21:46:25 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/07 17:00:56 by aabouriz         ###   ########.fr       */
+/*   Updated: 2025/06/24 13:46:03 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,11 @@ char	*creat_new_delimiter(char *delimiter)
 	{
 		if (delimiter[i] == '\'' || delimiter[i] == '\"')
 			quote = delimiter[i++];
-		while (delimiter[i] && delimiter[i] != quote)
+		while (delimiter[i] && delimiter[i] != quote && \
+		!(quote == '\0' && (delimiter[i] == '\'' || delimiter[i] == '\"')))
 			new[j++] = delimiter[i++];
-		if (delimiter[i])
+		if (delimiter[i] && \
+		!(quote == '\0' && (delimiter[i] == '\'' || delimiter[i] == '\"')))
 			i++;
 	}
 	return (new);
@@ -46,7 +48,7 @@ int	open_her_doc(char *delimiter, int pid, int stat)
 	char	*file_name;
 
 	file_name = generate_file_name();
-	fd = open(file_name, O_CREAT | O_EXCL, 0600);
+	fd = open(file_name, O_RDWR | O_CREAT | O_EXCL, 0600);
 	if (fd == -1)
 		return (-1);
 	new = creat_new_delimiter(delimiter);

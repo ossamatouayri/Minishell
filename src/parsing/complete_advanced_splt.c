@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complete_advanced_splt.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blessed <blessed@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aabouriz <aabouriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/23 15:17:19 by ostouayr          #+#    #+#             */
-/*   Updated: 2025/06/06 12:29:32 by blessed          ###   ########.fr       */
+/*   Updated: 2025/06/24 14:31:32 by aabouriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ int	complet_count_words(char *str, int *i, int *len, int *op)
 			*i = *i + 1;
 		else if (str[*i] == '|' && str[*i + 1] == '|')
 			*i = *i + 1;
-		if (*i && (checksep(str[*i], "()&") || (str[*i] != str[*i - 1])))
+		if (*i && (checksep(str[*i], "()&|") || (str[*i] != str[*i - 1])))
 			*op = 0;
 		if (*op == 0)
 			*len = *len + 1;
